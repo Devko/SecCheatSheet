@@ -2,7 +2,7 @@
   "name": "seccheatsheet",
   "owner": { "name": "Devko" },
   "metadata": {
-    "description": "Plugins built on the Security Cheat Sheets: https://devko.github.io/SecCheatSheet/"
+    "description": "Plugins built on the Security Cheat Sheets: https://sheets.einblick.dev/"
   },
   "plugins": [
     {

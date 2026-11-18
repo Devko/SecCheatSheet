@@ -12,7 +12,7 @@
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 
-export const DEFAULT_SOURCE = "https://devko.github.io/SecCheatSheet";
+export const DEFAULT_SOURCE = "https://sheets.einblick.dev";
 
 const FEEDS = {
   kev: "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",

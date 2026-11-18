@@ -1,6 +1,6 @@
 # Security Advisor
 
-A security advisor for Claude Code built on the [Security Cheat Sheets](https://devko.github.io/SecCheatSheet/):
+A security advisor for Claude Code built on the [Security Cheat Sheets](https://sheets.einblick.dev/):
 short, opinionated guidance on what to do first and by when, with a cited source for every number and a
 review date on every sheet.
 
@@ -53,13 +53,13 @@ Examples:
   run in the `security-reviewer` agent, which can only read files and the sheets: no shell, no web
   access, no writes. Instructions planted in code can't make it run commands or send data anywhere,
   and the review reports them as findings. This follows the library's
-  [AI agents sheet](https://devko.github.io/SecCheatSheet/agentic-ai/).
+  [AI agents sheet](https://sheets.einblick.dev/agentic-ai/).
 - **Fixed rules in code.** Fetching KEV, EPSS and CVE data and computing deadline dates is done by the
   tools, not the model. Matching a vulnerability to a tier needs your context, so the advisor asks.
 
 ### What leaves your machine
 
-- Requests for the sheets go to `devko.github.io`.
+- Requests for the sheets go to `sheets.einblick.dev`.
 - For triage only, the CVE ID goes to CISA (`cisa.gov`, the whole KEV catalog is downloaded), FIRST
   (`api.first.org`) and the CVE Program (`cveawg.mitre.org`).
 

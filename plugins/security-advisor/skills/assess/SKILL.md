@@ -43,5 +43,5 @@ Offer to save the report as a Markdown file for sharing. Don't change any system
 is an assessment, not a remediation.
 
 If the advisor tools aren't available, read the published library with
-`curl -fsSL https://devko.github.io/SecCheatSheet/index.json` and fetch each sheet's Markdown from
+`curl -fsSL https://sheets.einblick.dev/index.json` and fetch each sheet's Markdown from
 the `markdown` path it lists, relative to that URL.

@@ -110,9 +110,10 @@ publishes a draft.
 ## Hosting
 
 `.github/workflows/site.yml` runs `npm run check` on every pull request and push. Pushes to `main`
-also deploy `dist/` to GitHub Pages at https://devko.github.io/SecCheatSheet/. For a custom domain,
-set it in the repository's Pages settings and update `baseUrl` in `site.config.json`, which is
-printed on every PDF page.
+also deploy `dist/` to GitHub Pages at https://sheets.einblick.dev/, a custom domain set in the
+repository's Pages settings; the old devko.github.io address redirects there. To move the site to
+another domain, change it in the Pages settings and update `baseUrl` in `site.config.json`, which
+is printed on every PDF page.
 
 The font (Atkinson Hyperlegible Next, SIL Open Font License) is self-hosted in `assets/fonts/`, so
 the site makes no requests to third parties.

@@ -36,5 +36,5 @@ remember, trust the sheet.
 Keep it short: a few hundred words at most.
 
 If the advisor tools aren't available (for example Node.js isn't installed), read the published
-library with `curl -fsSL https://devko.github.io/SecCheatSheet/index.json`, then fetch a sheet's
+library with `curl -fsSL https://sheets.einblick.dev/index.json`, then fetch a sheet's
 Markdown from the `markdown` path it lists, relative to that URL.
