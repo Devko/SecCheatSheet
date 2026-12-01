@@ -8,8 +8,8 @@
   "short": "Give every service account, app secret and API key an owner and a rotation date, and cap Entra app secrets at 180 days.",
   "answer": "Within 90 days, list every service account, app registration, API key and token with an owner and a rotation date, and block or cap new secrets in policy. Then replace each static secret with a managed identity or federation wherever the platform supports it, and rotate the rest on a schedule your policies enforce.",
   "audience": "IT, cloud and security teams on Microsoft 365, Azure, AWS or Google Cloud, with or without on-premises Active Directory",
-  "version": "1.1",
-  "lastReviewed": "2026-11-05",
+  "version": "1.2",
+  "lastReviewed": "2026-12-01",
   "reviewEveryDays": 30,
   "blocks": [
     {
@@ -86,7 +86,7 @@
       "navTitle": "Active Directory",
       "items": [
         "**Prefer gMSAs and dMSAs.** A Windows Server 2025 dMSA replaces a service account and disables its password, so every machine using it must support dMSA[^dmsa]. Keep user accounts out of privileged groups[^svcuser].",
-        "**Patch BadSuccessor.** With a Windows Server 2025 DC, the right to create a dMSA in an OU let users take over any account. Users outside Domain Admins held it in 91% of environments Akamai examined[^akamai]. Install the August 2025 fix (CVE-2025-53779)[^msrc], limit dMSA creation to trusted admins and audit events 5137 and 5136[^akamai].",
+        "**Patch BadSuccessor.** With a Windows Server 2025 DC, the right to create a dMSA in an OU let users take over any account. Users outside Domain Admins held the permissions for the attack in 91% of environments Akamai examined[^akamai]. Install the August 2025 fix (CVE-2025-53779)[^msrc], limit dMSA creation to trusted admins and audit events 5137 and 5136[^akamai].",
         "**Guard the KDS root key as Tier 0.** Whoever reads it can compute gMSA and dMSA passwords offline, unlogged by default. Audit reads of `msKds-RootKeyData`[^semperis]."
       ]
     },
@@ -185,6 +185,11 @@
     }
   ],
   "changes": [
+    {
+      "date": "2026-12-01",
+      "version": "1.2",
+      "text": "Corrected the BadSuccessor figure: Akamai found that users outside Domain Admins held the permissions needed for the attack in 91% of environments, not specifically the right to create a dMSA. Reviewed all sources; no new guidance since the last review."
+    },
     {
       "date": "2026-11-05",
       "version": "1.1",
