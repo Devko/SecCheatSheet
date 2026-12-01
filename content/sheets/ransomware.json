@@ -8,8 +8,8 @@
   "short": "Keep one backup copy attackers can't delete and time a full restore at least once a year.",
   "answer": "Keep at least one backup copy that your everyday admin accounts can't delete, and restore your most critical systems from it in a timed test this quarter. Judge every other ransomware measure by whether it keeps attackers away from your backups, identity systems and hypervisors or shortens that measured restore time.",
   "audience": "IT and security teams in small and mid-size organizations, including those on Microsoft 365",
-  "version": "1.1",
-  "lastReviewed": "2026-11-05",
+  "version": "1.2",
+  "lastReviewed": "2026-12-01",
   "reviewEveryDays": 30,
   "blocks": [
     {
@@ -191,6 +191,11 @@
     }
   ],
   "changes": [
+    {
+      "date": "2026-12-01",
+      "version": "1.2",
+      "text": "Reviewed; no changes needed."
+    },
     {
       "date": "2026-11-05",
       "version": "1.1",
