@@ -8,8 +8,8 @@
   "short": "Wall off management and backups first, block SMB and RDP between workstations, and scan from a user laptop every quarter.",
   "answer": "This quarter, move hypervisor, backup and device management into a zone reachable only from admin workstations, and block SMB, RDP and WinRM between workstations with the host firewall. Then put a default-deny firewall between users and servers one zone at a time, and count a rule as working only once you have tested it from a user's laptop.",
   "audience": "IT and network teams with flat or lightly segmented office networks, on-premises servers, some cloud and, in some cases, OT or building systems",
-  "version": "1.1",
-  "lastReviewed": "2026-11-05",
+  "version": "1.2",
+  "lastReviewed": "2026-12-01",
   "reviewEveryDays": 30,
   "blocks": [
     {
@@ -79,7 +79,7 @@
         "**Backups.** Non-routable VLANs, with console access only from a PAW and with phishing-resistant MFA[^mandiant]. The ransomware sheet covers the copy attackers can't delete.",
         "**Identity.** Domain controllers and certificate authorities, both Tier 0 for Mandiant[^mandiant]. Clients get the directory ports they need, including RPC on TCP 49152-65535[^adfw]; admin protocols come only from PAWs.",
         "**Servers.** Group them by application and data sensitivity, and keep development apart from production[^cisams].",
-        "**Guest, IoT, printers and building systems.** Give them dedicated segments, as BSI requires for guest access and devices you don't control well[^bsi], with access only to the internet or the one server they report to. The 2026 DBIR recounts the Akira group encrypting network shares from an unsecured webcam, unseen by Windows EDR[^dbir].",
+        "**Guest, IoT, printers and building systems.** Give them dedicated segments, as BSI requires for guest access and devices you don't control well[^bsi], with access only to the internet or the one server they report to. The 2026 DBIR recounts the Akira group encrypting ESXi shares from an unsecured webcam, unseen by Windows EDR[^dbir].",
         "**Cloud.** Give each tier its own security group that accepts traffic only from the group in front of it, and remove the allow-all outbound rule that new AWS security groups start with[^awssg]. Keep Kubernetes API servers on private endpoints[^mandiant]."
       ]
     },
@@ -180,6 +180,11 @@
     }
   ],
   "changes": [
+    {
+      "date": "2026-12-01",
+      "version": "1.2",
+      "text": "Corrected one detail: the 2026 DBIR says the Akira group encrypted VMware ESXi shares from an unsecured webcam, not network shares in general. Reviewed all sources; no new guidance since the last review."
+    },
     {
       "date": "2026-11-05",
       "version": "1.1",
