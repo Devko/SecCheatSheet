@@ -8,8 +8,8 @@
   "short": "Tie three to five measurable bets to the business plan and a numeric risk appetite on one page; management signs it and reviews it every year.",
   "answer": "Within six weeks, write a one-page strategy that ties three to five measurable security bets to the business plan, your crown jewels and a risk appetite in numbers, and have the management body approve it in a minuted decision. Review it every year before the budget, and sooner when an incident, acquisition, new law or new threat breaks one of its assumptions.",
   "audience": "Heads of security, CISOs and IT leads who own security, and the managing directors and boards who approve the strategy, especially in EU organizations with NIS2, BSIG or DORA duties",
-  "version": "1.0",
-  "lastReviewed": "2026-11-05",
+  "version": "1.1",
+  "lastReviewed": "2026-12-01",
   "reviewEveryDays": 30,
   "blocks": [
     {
@@ -184,6 +184,11 @@
     }
   ],
   "changes": [
+    {
+      "date": "2026-12-01",
+      "version": "1.1",
+      "text": "Reviewed; no changes needed."
+    },
     {
       "date": "2026-11-05",
       "version": "1.0",
