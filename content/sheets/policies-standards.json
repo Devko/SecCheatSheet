@@ -8,8 +8,8 @@
   "short": "Keep one signed security policy, an acceptable use page and six topic policies of testable rules, each backed by a setting, and review them yearly.",
   "answer": "This quarter, cut your security documents to one management-approved information security policy, an acceptable use page and about six topic policies of short, testable \"must\" rules, each with an owner and, wherever possible, a setting that enforces it. Review them at least yearly and after significant incidents or changes by checking each rule against the live settings, and keep one mapping table so the same set serves ISO 27001, Grundschutz++ and NIS2 audits.",
   "audience": "Heads of security, CISOs and IT leads who write security policies, and the managing directors who approve them, especially under NIS2 or the BSIG",
-  "version": "1.0",
-  "lastReviewed": "2026-11-05",
+  "version": "1.1",
+  "lastReviewed": "2026-12-01",
   "reviewEveryDays": 30,
   "blocks": [
     {
@@ -207,6 +207,11 @@
     }
   ],
   "changes": [
+    {
+      "date": "2026-12-01",
+      "version": "1.1",
+      "text": "Reviewed; no changes needed."
+    },
     {
       "date": "2026-11-05",
       "version": "1.0",
