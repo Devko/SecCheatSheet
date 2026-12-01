@@ -8,8 +8,8 @@
   "short": "Manage Edge and Chrome centrally, force every update to apply within 72 hours and allow sign-in only with work accounts.",
   "answer": "This month, put Edge and Chrome under central management, force every update to apply within 72 hours and allow browser sign-in only with work accounts. Judge every other browser setting by whether it keeps stolen sessions, unmanaged devices or unapproved AI tools away from company data.",
   "audience": "IT and security teams managing Windows and Mac computers, especially on Microsoft 365 or Google Workspace",
-  "version": "1.0",
-  "lastReviewed": "2026-11-05",
+  "version": "1.1",
+  "lastReviewed": "2026-12-01",
   "reviewEveryDays": 30,
   "blocks": [
     {
@@ -172,6 +172,11 @@
     }
   ],
   "changes": [
+    {
+      "date": "2026-12-01",
+      "version": "1.1",
+      "text": "Reviewed; no changes needed."
+    },
     {
       "date": "2026-11-05",
       "version": "1.0",
