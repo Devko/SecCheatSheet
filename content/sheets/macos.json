@@ -8,8 +8,8 @@
   "short": "Enroll every Mac through Apple Business so it can't leave management, and enforce macOS updates within 7 days, or 72 hours when exploited.",
   "answer": "This quarter, enroll every company Mac through Apple Business with locked enrollment, enforce macOS updates with a 7-day deadline and give users standard accounts with FileVault keys escrowed. Then push your EDR's extensions and permissions so users can't remove them, and judge the rest by whether it would stop a pasted Terminal command.",
   "audience": "IT and security teams managing company Macs with Intune, Jamf or another MDM",
-  "version": "1.0",
-  "lastReviewed": "2026-11-05",
+  "version": "1.1",
+  "lastReviewed": "2026-12-01",
   "reviewEveryDays": 30,
   "blocks": [
     {
@@ -74,7 +74,7 @@
       "title": "Versions and updates in November 2026",
       "navTitle": "Versions",
       "items": [
-        "**Three versions still get fixes.** On 26 October 2026, Apple patched macOS 27.2, Tahoe 26.7.2 and Sequoia 15.8.2; Sonoma's last OS fix came on 6 August[^appsec]. Older versions don't get every fix[^aboutsu], so set an end date for Sequoia.",
+        "**Three versions still get fixes.** On 9 November 2026, Apple patched macOS 27.2.1, Tahoe 26.7.3 and Sequoia 15.8.3; Sonoma's last OS fix came on 6 August[^appsec]. Older versions don't get every fix[^aboutsu], so set an end date for Sequoia.",
         "**Intel Macs can't move to macOS 27.** It runs only on Apple silicon[^appsec]. Budget replacements now: the BSI says Macs without security updates shouldn't be used[^bsi].",
         "**Keep security data updates on.** Force automatic security updates, which carry XProtect and Gatekeeper data. Background Security Improvements apply only to the latest minor version, so a deferral delays them too[^enforce].",
         "**Warn users about the deadline.** When it passes, macOS quits open apps, even with unsaved documents, and restarts if needed[^enforce]. Announce the date a week ahead."
@@ -179,6 +179,11 @@
   ],
   "changes": [
     {
+      "date": "2026-12-01",
+      "version": "1.1",
+      "text": "Updated the patch levels: on 9 November 2026 Apple released macOS 27.2.1, Tahoe 26.7.3 and Sequoia 15.8.3, after the 26 October releases the sheet named (Apple security releases page). Sonoma's last fix is still 6 August 2026. Intune pages (update enforcement, LAPS, Setup Assistant authentication, Platform SSO) re-read, no other changes."
+    },
+    {
       "date": "2026-11-05",
       "version": "1.0",
       "text": "Published after a copy edit and a source-by-source fact check, which aligned the update deadline for exploited flaws with the browsers sheet, scoped Microsoft's stealer figures and the paste warning to what the sources say and narrowed the Intune enrollment change to authentication."
@@ -250,7 +255,7 @@
       "id": "appsec",
       "title": "Apple security releases",
       "publisher": "Apple Support",
-      "date": "30 Oct 2026",
+      "date": "18 Nov 2026",
       "url": "https://support.apple.com/en-us/100100"
     },
     {
