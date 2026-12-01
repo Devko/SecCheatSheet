@@ -8,8 +8,8 @@
   "short": "Move staff Wi-Fi to device certificates (EAP-TLS) within 6 months; since October 2026 Windows blocks automatic MS-CHAPv2 sign-in.",
   "answer": "Move staff Wi-Fi to EAP-TLS with a certificate on every managed device within six months, and give guests and devices that can't do 802.1X their own SSIDs and VLANs now. Judge every other measure by whether a stolen password, a copied MAC address or a laptop plugged into a meeting-room port still reaches more than the internet.",
   "audience": "IT and network teams running office, warehouse and plant networks, especially with Microsoft Intune and Entra ID",
-  "version": "1.1",
-  "lastReviewed": "2026-11-05",
+  "version": "1.2",
+  "lastReviewed": "2026-12-01",
   "reviewEveryDays": 30,
   "blocks": [
     {
@@ -187,6 +187,11 @@
   ],
   "changes": [
     {
+      "date": "2026-12-01",
+      "version": "1.2",
+      "text": "Replaced the Wi-Fi 7 source link, which now redirects to a general page, with Microsoft's Wi-Fi protection page. No other changes needed."
+    },
+    {
       "date": "2026-11-05",
       "version": "1.1",
       "text": "Added that Intune's Windows Wi-Fi template has no WPA3 setting, so WPA3-Enterprise needs an imported XML profile."
@@ -324,10 +329,10 @@
     },
     {
       "id": "wifi7",
-      "title": "Windows 11 security book: Network security",
+      "title": "Wi-Fi protection (WPA3, OWE, Wi-Fi 7)",
       "publisher": "Microsoft Learn",
-      "date": "13 Nov 2025",
-      "url": "https://learn.microsoft.com/en-us/windows/security/book/operating-system-security-network-security"
+      "date": "checked 1 Dec 2026",
+      "url": "https://learn.microsoft.com/en-us/windows/security/operating-system-security/network-security/wi-fi-protection"
     },
     {
       "id": "blastradius",
@@ -368,7 +373,7 @@
       "id": "kev",
       "title": "Known Exploited Vulnerabilities Catalog",
       "publisher": "CISA",
-      "date": "checked 5 Nov 2026",
+      "date": "version 2026.11.30",
       "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
     },
     {
