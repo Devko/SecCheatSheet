@@ -8,8 +8,8 @@
   "short": "Give staff one approved AI tool and make every AI app retrieve only what the user can already see.",
   "answer": "Before real data goes into AI, give staff one approved tool with clear rules on what may go in, and make every AI app retrieve only what the person asking can already see. Judge every other input by who could have written it and what the app could leak or do if it carried instructions.",
   "audience": "Teams that build or run LLM apps and teams that govern staff use of AI",
-  "version": "1.0",
-  "lastReviewed": "2026-11-02",
+  "version": "1.1",
+  "lastReviewed": "2026-12-01",
   "reviewEveryDays": 30,
   "blocks": [
     {
@@ -178,6 +178,11 @@
     }
   ],
   "changes": [
+    {
+      "date": "2026-12-01",
+      "version": "1.1",
+      "text": "Reviewed; no changes needed."
+    },
     {
       "date": "2026-11-02",
       "version": "1.0",
