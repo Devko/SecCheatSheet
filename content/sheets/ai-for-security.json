@@ -8,8 +8,8 @@
   "short": "Start with one frequent task you can check quickly, in an approved tool, and keep it read-only.",
   "answer": "Start with one high-volume task whose output an analyst can check in minutes, such as phishing triage, alert summaries or query writing, and run it read-only in a tool approved for that data. Add the next use case only after you have measured accuracy and time saved against your own baseline.",
   "audience": "SOC, security engineering and GRC teams starting to use AI",
-  "version": "1.1",
-  "lastReviewed": "2026-11-05",
+  "version": "1.2",
+  "lastReviewed": "2026-12-01",
   "reviewEveryDays": 30,
   "blocks": [
     {
@@ -172,6 +172,11 @@
     }
   ],
   "changes": [
+    {
+      "date": "2026-12-01",
+      "version": "1.2",
+      "text": "Reviewed; no changes needed."
+    },
     {
       "date": "2026-11-05",
       "version": "1.1",
