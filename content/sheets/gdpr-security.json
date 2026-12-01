@@ -8,8 +8,8 @@
   "short": "Require MFA on every remote login, link each processing record to its systems and keep dated proof that you test your measures.",
   "answer": "This quarter, require MFA on every remote, partner and admin login, and link each entry in your Article 30 records to the systems, processors and measures that protect it. Judge every other measure by the harm a breach would do to the people concerned and by what the state of the art offers, because in a damages claim you must prove your measures were appropriate[^c340].",
   "audience": "IT, security and data protection teams in companies in Germany and the EU",
-  "version": "1.1",
-  "lastReviewed": "2026-11-05",
+  "version": "1.2",
+  "lastReviewed": "2026-12-01",
   "reviewEveryDays": 30,
   "blocks": [
     {
@@ -125,7 +125,7 @@
       "items": [
         "**The SDM logging module was rewritten.** Building block 43 v2.0, valid since 1 June 2026, asks for an organization-wide logging concept[^b43].",
         "**Fixed steps for cross-border cases.** For cases opened after 2 April 2027, you get preliminary findings and three to six weeks to reply[^proc].",
-        "**Fewer firms may need records.** The Omnibus IV deal would exempt firms under 1,000 staff except for high-risk processing[^pe790]; Parliament's indicative plenary date is 23 November 2026[^oeil130]. The Digital Omnibus is still a proposal[^oeil360]."
+        "**Fewer firms may need records.** The Omnibus IV deal would exempt firms under 1,000 staff except for high-risk processing[^pe790]; Parliament adopted it on 24 November 2026, and the Council still has to adopt it[^oeil130]. The Digital Omnibus is still a proposal[^oeil360]."
       ]
     },
     {
@@ -187,6 +187,11 @@
   ],
   "changes": [
     {
+      "date": "2026-12-01",
+      "version": "1.2",
+      "text": "Omnibus IV: updated the status. Parliament adopted the agreed text on 24 November 2026 (the sheet had said 23 November was planned); the Council has yet to adopt it. The Digital Omnibus is still awaiting a committee decision. Other sources re-checked, no other changes."
+    },
+    {
       "date": "2026-11-05",
       "version": "1.1",
       "text": "Stated Parliament's 23 November 2026 date for Omnibus IV as the indicative plenary date it is."
@@ -231,7 +236,7 @@
     { "id": "dskmail", "title": "OH E-Mail", "publisher": "DSK", "date": "16 Jun 2021", "url": "https://www.datenschutzkonferenz-online.de/media/oh/20210616_orientierungshilfe_e_mail_verschluesselung.pdf" },
     { "id": "dskmuss", "title": "DSFA-Muss-Liste, V1.1", "publisher": "DSK", "date": "17 Oct 2018", "url": "https://www.datenschutzkonferenz-online.de/media/ah/20181017_ah_DSK_DSFA_Muss-Liste_Version_1.1_Deutsch.pdf" },
     { "id": "pe790", "title": "Omnibus IV provisional agreement, PE790.249", "publisher": "European Parliament", "date": "26 Jun 2026", "url": "https://www.europarl.europa.eu/RegData/commissions/econ/inag/2026/06-26/CJ58_AG(2026)790249_EN.pdf" },
-    { "id": "oeil130", "title": "2025/0130(COD), Omnibus IV", "publisher": "European Parliament", "date": "checked 5 Nov 2026", "url": "https://oeil.europarl.europa.eu/oeil/en/procedure-file?reference=2025/0130(COD)" },
-    { "id": "oeil360", "title": "2025/0360(COD), Digital Omnibus", "publisher": "European Parliament", "date": "checked 5 Nov 2026", "url": "https://oeil.europarl.europa.eu/oeil/en/procedure-file?reference=2025/0360(COD)" }
+    { "id": "oeil130", "title": "2025/0130(COD), Omnibus IV", "publisher": "European Parliament", "date": "checked 1 Dec 2026", "url": "https://oeil.europarl.europa.eu/oeil/en/procedure-file?reference=2025/0130(COD)" },
+    { "id": "oeil360", "title": "2025/0360(COD), Digital Omnibus", "publisher": "European Parliament", "date": "checked 1 Dec 2026", "url": "https://oeil.europarl.europa.eu/oeil/en/procedure-file?reference=2025/0360(COD)" }
   ]
 }
