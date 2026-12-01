@@ -8,8 +8,8 @@
   "short": "Back each questionnaire answer with evidence, call the insurer before any responder and read five clauses before renewal.",
   "answer": "Before your next renewal, check every questionnaire answer against your systems and keep the evidence, because a wrong answer can cost you the cover. Then read the wording on war, provider outages, ransom, payment fraud and fines, and set the limits and the indemnity period from your measured recovery time.",
   "audience": "IT, security, finance and risk leads in EU organizations buying, renewing or claiming on cyber insurance, especially in Germany",
-  "version": "1.0",
-  "lastReviewed": "2026-11-05",
+  "version": "1.1",
+  "lastReviewed": "2026-12-01",
   "reviewEveryDays": 30,
   "blocks": [
     {
@@ -210,6 +210,11 @@
     }
   ],
   "changes": [
+    {
+      "date": "2026-12-01",
+      "version": "1.1",
+      "text": "Reviewed; no changes needed."
+    },
     {
       "date": "2026-11-05",
       "version": "1.0",

@@ -8,8 +8,8 @@
   "short": "List the processes that can't stop for a week, give each a written workaround and exercise the plan at least once a year.",
   "answer": "This quarter, list the processes that would do serious harm if stopped for a week, set up a crisis team with deputies and a channel outside your own IT, and give each process a one-page workaround. Then run a tabletop and a technical failover at least once a year, and let the measured recovery times decide what to fix next.",
   "audience": "IT, security, risk and operations leads in EU organizations of any size, including those under NIS2 or DORA",
-  "version": "1.1",
-  "lastReviewed": "2026-11-05",
+  "version": "1.2",
+  "lastReviewed": "2026-12-01",
   "reviewEveryDays": 30,
   "blocks": [
     {
@@ -195,6 +195,11 @@
     }
   ],
   "changes": [
+    {
+      "date": "2026-12-01",
+      "version": "1.2",
+      "text": "Reviewed; no changes needed."
+    },
     {
       "date": "2026-11-05",
       "version": "1.1",

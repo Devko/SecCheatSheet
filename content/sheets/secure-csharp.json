@@ -6,10 +6,10 @@
   "capability": "coding/csharp",
   "title": "C# and .NET: which APIs and defaults turn into vulnerabilities?",
   "short": "Move off .NET 8 and 9 before support ends on 10 November 2026, never let data pick the type it deserializes into, and require authentication by default.",
-  "answer": "Move every app off .NET 8 and 9 to .NET 10.0.14 or later now, as both lose support on 10 November 2026[^support][^oob], and before your next release remove `BinaryFormatter` and set a fallback authorization policy. Judge everything else by whether outside data can pick a type, reach SQL, a command line, a path, a URL or raw HTML, or skip an authorization check.",
+  "answer": "Move every app off .NET 8 and 9, which lost support on 10 November 2026, to .NET 10.0.15 or later now[^support][^net10015], and before your next release remove `BinaryFormatter` and set a fallback authorization policy. Judge everything else by whether outside data can pick a type, reach SQL, a command line, a path, a URL or raw HTML, or skip an authorization check.",
   "audience": "Developers and tech leads writing production C# on .NET and ASP.NET Core, including legacy .NET Framework code, and the security people who review it",
-  "version": "1.1",
-  "lastReviewed": "2026-11-05",
+  "version": "1.2",
+  "lastReviewed": "2026-12-01",
   "reviewEveryDays": 30,
   "blocks": [
     {
@@ -20,7 +20,7 @@
       "items": [
         {
           "title": "Move to .NET 10 and patch every month.",
-          "text": ".NET 8 and 9 lose support on 10 November 2026; .NET 10 is supported until 14 November 2028[^support]. Run 10.0.14 or later[^oob] and patch within the patching sheet's deadlines."
+          "text": ".NET 8 and 9 lost support on 10 November 2026; .NET 10 is supported until 14 November 2028[^support]. Run 10.0.15 or later[^net10015] and patch within the patching sheet's deadlines."
         },
         {
           "title": "Deserialize only into types you name.",
@@ -102,8 +102,8 @@
       "title": "What changed in 2026",
       "navTitle": "What changed",
       "items": [
-        "**.NET 8 and 9 reach end of support on 10 November**[^support], and .NET Framework 4.6.2 on 12 January 2027[^fwlife].",
-        "**October's two .NET 10 releases fixed 46 CVEs,** including critical Kestrel request smuggling (CVE-2026-88092)[^net1013][^kestrel]. Two fixes were complete only in 10.0.14[^oob].",
+        "**.NET 8 and 9 reached end of support on 10 November**[^support], and .NET Framework 4.6.2 on 12 January 2027[^fwlife].",
+        "**.NET 10's October and November releases fixed 63 CVEs,** among them critical Kestrel request smuggling[^net1013][^kestrel]. November's CVE-2026-118741 hits Identity scaffolding, so rebuild apps generated earlier[^net10015].",
         "**Data Protection let attackers forge auth cookies** in the NuGet package 10.0.0 to 10.0.6, mainly outside the shared framework on Linux and macOS (CVE-2026-40372). If you ran it exposed, rotate the key ring and tokens issued meanwhile[^dataprot]."
       ]
     },
@@ -146,7 +146,7 @@
         {
           "title": "Existing codebase",
           "items": [
-            "Leave .NET 8 and 9 now; move .NET Framework 4.6.2 to 4.8 or 4.8.1 before 12 January 2027[^fwlife].",
+            "Move off .NET 8 and 9, now unsupported; move .NET Framework 4.6.2 to 4.8 or 4.8.1 before 12 January 2027[^fwlife].",
             "Set `<NuGetAuditMode>all</NuGetAuditMode>` in `Directory.Build.props`."
           ]
         },
@@ -162,6 +162,11 @@
     }
   ],
   "changes": [
+    {
+      "date": "2026-12-01",
+      "version": "1.2",
+      "text": ".NET 8 and 9 are now out of support, so the wording is past tense. The target patch level moved from 10.0.14 to 10.0.15, and the November update's 17 CVEs, including the Identity scaffolding flaw, are noted."
+    },
     {
       "date": "2026-11-05",
       "version": "1.1",
@@ -199,6 +204,13 @@
       "publisher": "Microsoft",
       "date": "13 Oct 2026",
       "url": "https://github.com/dotnet/core/blob/main/release-notes/10.0/10.0.13/10.0.13.md"
+    },
+    {
+      "id": "net10015",
+      "title": ".NET 10.0.15 release notes",
+      "publisher": "Microsoft (dotnet/core)",
+      "date": "10 Nov 2026",
+      "url": "https://github.com/dotnet/core/blob/main/release-notes/10.0/10.0.15/10.0.15.md"
     },
     {
       "id": "oob",

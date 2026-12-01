@@ -8,8 +8,8 @@
   "short": "Set RPO and RTO per system with its owner, back up SaaS data and configuration too, and restore something every month.",
   "answer": "This quarter, agree with each system's owner how much data it may lose and how long it may be down, and check that your backups cover every system, SaaS service and configuration, with one copy outside each provider's account. Then restore something every month, from single files to whole systems and SaaS apps, and treat any target you haven't met in a test as unmet.",
   "audience": "IT teams in small, mid-size and large organizations with on-premises servers, virtualization, Microsoft 365 or Google Workspace, other SaaS and cloud workloads",
-  "version": "1.0",
-  "lastReviewed": "2026-11-04",
+  "version": "1.1",
+  "lastReviewed": "2026-12-01",
   "reviewEveryDays": 30,
   "blocks": [
     {
@@ -76,7 +76,7 @@
       "items": [
         "**SaaS beyond mail and files.** CRM, ticketing, wikis, HR, finance. Atlassian's backup add-on keeps copies only 30 days[^atlbackup].",
         "**Repositories and CI.** GitHub's migration archives skip LFS objects, discussions and packages, and GitHub has no supported way to restore them[^ghbackup]. Self-managed GitLab backups omit `gitlab-secrets.json`, which holds the key to 2FA data and CI/CD variables[^gitlab].",
-        "**Tenant configuration.** Microsoft Graph can snapshot Microsoft 365 tenant settings, but deletes each snapshot after 7 days[^tcm]. Export them.",
+        "**Tenant configuration.** Microsoft Graph can snapshot Microsoft 365 tenant settings, but deletes each snapshot after 7 days[^tcm]. Export them. Microsoft 365 Backup now has a preview that backs up Entra users, groups, apps and Conditional Access policies daily for 30 days[^m365new].",
         "**BitLocker keys.** Deleting an Entra device deletes them for good[^stale].",
         "**Network configs and the admin vault.** Export DNS zones and device configs after each change, and keep an encrypted vault export offline."
       ]
@@ -187,6 +187,11 @@
     }
   ],
   "changes": [
+    {
+      "date": "2026-12-01",
+      "version": "1.1",
+      "text": "Added Microsoft 365 Backup's Entra Backup and Recovery Premium preview (20 November 2026): daily backups of directory objects, 30 days. Other sources re-checked; no other change."
+    },
     {
       "date": "2026-11-04",
       "version": "1.0",
@@ -308,7 +313,7 @@
       "id": "m365new",
       "title": "What's new in Microsoft 365 Backup",
       "publisher": "Microsoft Learn",
-      "date": "4 Nov 2026",
+      "date": "23 Nov 2026",
       "url": "https://learn.microsoft.com/en-us/microsoft-365/backup/backup-whats-new"
     },
     {

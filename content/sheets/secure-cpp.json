@@ -8,8 +8,8 @@
   "short": "Ship every build with the OpenSSF hardening flags and a bounds-checked standard library (0.3% overhead at Google), fuzz parsers under ASan and write new components in a memory-safe language.",
   "answer": "Before your next release, build with the OpenSSF hardening flags and a bounds-checked standard library, and run tests and fuzzers under ASan and UBSan in CI. Write new components in a memory-safe language, and judge each change by whether it checks the size, owner and lifetime of memory that outside data reaches.",
   "audience": "Developers and tech leads maintaining production C and C++, and the security people who review it",
-  "version": "1.0",
-  "lastReviewed": "2026-11-05",
+  "version": "1.1",
+  "lastReviewed": "2026-12-01",
   "reviewEveryDays": 30,
   "blocks": [
     {
@@ -103,7 +103,7 @@
       "items": [
         "**GCC 16 (30 April) zero-initializes locals under `-std=c++26`** and now defaults to `-std=gnu++20`[^gcc16][^gccopt].",
         "**Clang 23 added `-Wlifetime-safety`,** which detects use after free within a function. Add it to CI[^clang23].",
-        "**OpenSSL published 63 CVEs in 2026, against 6 in 2025;** all three High ones are memory-safety bugs[^openssl]. 3.0 and 3.6 are now out of support; 3.5 is supported until April 2030, 4.0 until May 2027[^opensslrel].",
+        "**OpenSSL published 75 CVEs in 2026, against 6 in 2025;** all three High ones are memory-safety bugs[^openssl]. 3.0 and 3.6 are now out of support; 3.5 is supported until April 2030, 4.0 until May 2027, 4.1 until November 2027[^opensslrel].",
         "**CISA added an exploited Brotli overflow on 27 October.** Update every copy, vendored ones too, to 1.0.10, 1.1.1 or 1.2.1[^cvebrotli][^kev]."
       ]
     },
@@ -162,6 +162,11 @@
     }
   ],
   "changes": [
+    {
+      "date": "2026-12-01",
+      "version": "1.1",
+      "text": "Updated OpenSSL's 2026 CVE count from 63 to 75 after three Low-severity advisories in November, and added OpenSSL 4.1 to the supported versions."
+    },
     {
       "date": "2026-11-05",
       "version": "1.0",

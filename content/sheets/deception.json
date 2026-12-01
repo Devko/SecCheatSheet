@@ -8,8 +8,8 @@
   "short": "Plant five decoys on the paths intruders take, route every trip to someone on call and test each one quarterly.",
   "answer": "This month, plant decoys on the paths intruders take first, such as a Kerberoastable honeytoken account, a fake password file on a share and fake cloud keys on admin and developer machines, and route every trip to whoever handles high-severity alerts at night. Treat each trip as an intrusion until you can name the person or tool that caused it.",
   "audience": "IT and security teams in small and mid-size organizations, especially on Active Directory, Microsoft 365 and AWS",
-  "version": "1.0",
-  "lastReviewed": "2026-11-05",
+  "version": "1.1",
+  "lastReviewed": "2026-12-01",
   "reviewEveryDays": 30,
   "blocks": [
     {
@@ -184,6 +184,11 @@
     }
   ],
   "changes": [
+    {
+      "date": "2026-12-01",
+      "version": "1.1",
+      "text": "Reviewed; no changes needed."
+    },
     {
       "date": "2026-11-05",
       "version": "1.0",

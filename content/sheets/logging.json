@@ -8,8 +8,8 @@
   "short": "Send identity, cloud and server logs to a store your admins can't erase, keep 12 months and prove monthly that your alerts fire.",
   "answer": "This month, send Entra, Microsoft 365, cloud and server logs to a store that your everyday admin accounts can't change or delete, and keep 12 months of them, the first 6 searchable, matching the new baseline for US federal agencies[^m2614]. Then alert on the few events that are rarely harmless, give each alert a named owner and deputy, and prove every month that the alerts still reach them.",
   "audience": "IT and security teams in small and mid-size organizations without a 24/7 SOC, many on Microsoft 365 and Entra ID with some on-premises servers and cloud workloads",
-  "version": "1.0",
-  "lastReviewed": "2026-11-04",
+  "version": "1.1",
+  "lastReviewed": "2026-12-01",
   "reviewEveryDays": 30,
   "blocks": [
     {
@@ -178,6 +178,11 @@
     }
   ],
   "changes": [
+    {
+      "date": "2026-12-01",
+      "version": "1.1",
+      "text": "Reviewed; no changes needed. Re-read OMB M-26-14 (12 months retained, 6 searchable; M-21-31 rescinded), CISA's August 2026 Logging Reference Architecture, the LME retirement notice (22 May 2026), the Azure Activity log (90 days) and the built-in Sysmon page; all still match. No new CISA or NCSC logging guidance found since 5 November."
+    },
     {
       "date": "2026-11-04",
       "version": "1.0",

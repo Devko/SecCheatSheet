@@ -8,8 +8,8 @@
   "short": "Make new package versions wait 3 days, lock every GitHub Action to a commit and publish without long-lived tokens.",
   "answer": "This month, make new package versions wait three days before they install, lock every GitHub Action to a commit and replace long-lived publishing and cloud tokens with trusted publishing and OIDC. Judge every other control by whether it keeps credentials away from code you didn't write, or tells you within an hour where a bad version ran.",
   "audience": "Development, platform and DevOps teams that build and ship software, including small teams on GitHub",
-  "version": "1.2",
-  "lastReviewed": "2026-11-05",
+  "version": "1.3",
+  "lastReviewed": "2026-12-01",
   "reviewEveryDays": 30,
   "blocks": [
     {
@@ -150,6 +150,11 @@
     }
   ],
   "changes": [
+    {
+      "date": "2026-12-01",
+      "version": "1.3",
+      "text": "Reviewed; no changes needed."
+    },
     {
       "date": "2026-11-05",
       "version": "1.2",

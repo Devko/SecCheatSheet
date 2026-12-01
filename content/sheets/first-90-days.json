@@ -8,8 +8,8 @@
   "short": "Listen and fix five basics in month one, measure in month two, and get a strategy and roadmap approved by day 90.",
   "answer": "In your first 30 days, find out who decides, which laws and promises bind you and whom to call, and fix five basics that need no strategy. Build the first risk register and a light maturity assessment in month two, and bring a strategy draft, operating model and first roadmap to management for approval by day 90.",
   "audience": "New heads of security, CISOs and information security officers (ISBs), IT leads who take over security, and the managing directors they report to",
-  "version": "1.1",
-  "lastReviewed": "2026-11-05",
+  "version": "1.2",
+  "lastReviewed": "2026-12-01",
   "reviewEveryDays": 30,
   "blocks": [
     {
@@ -201,6 +201,11 @@
     }
   ],
   "changes": [
+    {
+      "date": "2026-12-01",
+      "version": "1.2",
+      "text": "Reviewed; no changes needed. All sources still resolve. BSI NIS-2 figures (20,141 registrations at 30 Sep 2026), the closed registration deadline, ELSTER certificate steps and the KRITIS umbrella act status (scope ordinance still in preparation) match the BSI and BBK pages."
+    },
     {
       "date": "2026-11-05",
       "version": "1.1",

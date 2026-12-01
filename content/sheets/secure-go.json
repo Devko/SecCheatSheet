@@ -5,11 +5,11 @@
   "order": 39,
   "capability": "coding/go",
   "title": "Go: which habits still turn into vulnerabilities?",
-  "short": "Rebuild every binary with Go 1.27.3 or 1.26.10 now and on each point release, gate CI on govulncheck and gosec, and put a timeout and a size limit on every request.",
-  "answer": "Before your next release, rebuild every Go binary with Go 1.27.3 or 1.26.10, as Go 1.25 is unsupported[^policy][^release], and make `govulncheck` and `gosec` required CI checks. Judge everything else by whether outside data can reach SQL, a shell, a template, a path or a URL unchecked, or hold memory, a connection or a goroutine without a limit.",
+  "short": "Rebuild every binary with Go 1.27.4 or 1.26.11 now and on each point release, gate CI on govulncheck and gosec, and put a timeout and a size limit on every request.",
+  "answer": "Before your next release, rebuild every Go binary with Go 1.27.4 or 1.26.11, as Go 1.25 is unsupported[^policy][^release], and make `govulncheck` and `gosec` required CI checks. Judge everything else by whether outside data can reach SQL, a shell, a template, a path or a URL unchecked, or hold memory, a connection or a goroutine without a limit.",
   "audience": "Developers and tech leads writing production Go services and tools, and the security people who review them",
-  "version": "1.1",
-  "lastReviewed": "2026-11-05",
+  "version": "1.2",
+  "lastReviewed": "2026-12-01",
   "reviewEveryDays": 30,
   "blocks": [
     {
@@ -20,7 +20,7 @@
       "items": [
         {
           "title": "Run a supported Go and rebuild on every point release.",
-          "text": "Only the two newest major releases get security fixes[^policy]: today 1.27.3 and 1.26.10[^release]. Rebuild to apply them; `go version -m` shows which Go built a binary[^emudhra]."
+          "text": "Only the two newest major releases get security fixes[^policy]: today 1.27.4 and 1.26.11[^release]. Rebuild to apply them; `go version -m` shows which Go built a binary[^emudhra]."
         },
         {
           "title": "Make govulncheck and gosec required checks.",
@@ -140,7 +140,7 @@
         {
           "title": "New project",
           "items": [
-            "For services, run `go get go@1.27.3` after `go mod init`, which writes an older `go` line[^go126], and use `encoding/json/v2` and `os.Root` from the start.",
+            "For services, run `go get go@1.27.4` after `go mod init`, which writes an older `go` line[^go126], and use `encoding/json/v2` and `os.Root` from the start.",
             "Give each `http.Server` timeouts, and put `http.NewCrossOriginProtection().Handler` in front of the mux against CSRF[^nethttp].",
             "Make `govulncheck`, `gosec` and `go test -race` required checks."
           ]
@@ -165,6 +165,11 @@
     }
   ],
   "changes": [
+    {
+      "date": "2026-12-01",
+      "version": "1.2",
+      "text": "Raised the rebuild target to Go 1.27.4 and 1.26.11, released 10 November with security fixes to cgo, the go command, the compiler, the linker and net/http."
+    },
     {
       "date": "2026-11-05",
       "version": "1.1",
@@ -193,7 +198,7 @@
       "id": "release",
       "title": "Release History",
       "publisher": "Go",
-      "date": "checked 5 Nov 2026",
+      "date": "checked 1 Dec 2026",
       "url": "https://go.dev/doc/devel/release"
     },
     {
@@ -221,7 +226,7 @@
       "id": "govulncheck",
       "title": "govulncheck command",
       "publisher": "Go",
-      "date": "v1.9.0, 11 Oct 2026",
+      "date": "v1.10.0, 17 Nov 2026",
       "url": "https://pkg.go.dev/golang.org/x/vuln/cmd/govulncheck"
     },
     {

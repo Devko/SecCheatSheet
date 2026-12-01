@@ -8,8 +8,8 @@
   "short": "Map every control to dated evidence and an owner, and sample your own controls each quarter so auditors find nothing new.",
   "answer": "This quarter, build one evidence register that ties each control to its evidence, owner, location and refresh date, and name one coordinator for every auditor request. Then sample your own controls each quarter and close every finding with a root cause, an owner and a date: ISO certifiers, TISAX, the BSI and DORA all ask for causes and deadlines[^eafaq][^tph][^bsioh][^rts].",
   "audience": "Security, ISMS and IT leads preparing for ISO 27001, TISAX, BSI, DORA, customer and data protection audits",
-  "version": "1.0",
-  "lastReviewed": "2026-11-05",
+  "version": "1.1",
+  "lastReviewed": "2026-12-01",
   "reviewEveryDays": 30,
   "blocks": [
     {
@@ -24,7 +24,7 @@
         },
         {
           "title": "Plan three years of audits at once.",
-          "text": "ISO 27001 brings surveillance audits in years one and two and recertification in year three[^eafaq]. KRITIS proofs[^bsig] and TISAX labels[^tph] run on 3-year cycles. Book auditors early."
+          "text": "ISO 27001 brings surveillance audits in years one and two and recertification in year three[^eafaq]. KRITIS proofs[^bsig] and TISAX labels[^tph] run on 3-year cycles. TISAX assessments ordered from 1 January 2027 use ISA2027[^isa27]. Book auditors early."
         },
         {
           "title": "Route every request through one coordinator.",
@@ -245,6 +245,11 @@
   ],
   "changes": [
     {
+      "date": "2026-12-01",
+      "version": "1.1",
+      "text": "Added that TISAX assessments ordered from 1 January 2027 use the new VDA ISA2027 catalogue (ENX, published 1 July 2026). All other sources re-checked; no other change."
+    },
+    {
       "date": "2026-11-05",
       "version": "1.0",
       "text": "Published after a copy edit and a source-by-source fact check, which based the ISO 27001 cycle on European Accreditation's quotes of ISO/IEC 17021-1, corrected the BSI's powers and fines for KRITIS and important entities, narrowed TISAX temporary labels and DORA audit duties and added Compliance Manager licensing."
@@ -374,6 +379,13 @@
       "publisher": "AWS",
       "date": "checked 5 Nov 2026",
       "url": "https://docs.aws.amazon.com/audit-manager/latest/userguide/audit-manager-availability-change.html"
+    },
+    {
+      "id": "isa27",
+      "title": "10 Years of TISAX: VDA ISA2027 Released",
+      "publisher": "ENX",
+      "date": "1 Jul 2026",
+      "url": "https://enx.com/news/ISA2027"
     }
   ]
 }

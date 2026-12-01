@@ -8,8 +8,8 @@
   "short": "List every Tier 0 account, app and server, keep fewer than five Global Administrators and make other admin roles time-limited.",
   "answer": "This quarter, find every account, app and server that can control Active Directory or Entra ID, and cut it to a few dedicated admin accounts that hold their roles only while activated. Guard the sync servers, certificate authorities and apps that can change those accounts as strictly as the accounts.",
   "audience": "IT and security teams running Active Directory, Microsoft Entra ID or both, with Azure and Microsoft 365 admin roles",
-  "version": "1.0",
-  "lastReviewed": "2026-11-04",
+  "version": "1.1",
+  "lastReviewed": "2026-12-01",
   "reviewEveryDays": 30,
   "blocks": [
     {
@@ -182,6 +182,11 @@
     }
   ],
   "changes": [
+    {
+      "date": "2026-12-01",
+      "version": "1.1",
+      "text": "Reviewed; no changes needed."
+    },
     {
       "date": "2026-11-04",
       "version": "1.0",

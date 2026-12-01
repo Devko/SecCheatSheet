@@ -8,8 +8,8 @@
   "short": "Report about seven outcome measures on one page each quarter, each with its coverage, target and the decision you need.",
   "answer": "This quarter, pick about seven measures tied to how attacks start, count each one against your full inventory and have management agree a target and tolerance for each. Then report them on one page every quarter with trend, target and the decision you need, and drop any measure that hasn't changed a decision in a year.",
   "audience": "CISOs and security and IT leads in EU organizations who report to management and boards, including management bodies with NIS2 or DORA duties",
-  "version": "1.0",
-  "lastReviewed": "2026-11-05",
+  "version": "1.1",
+  "lastReviewed": "2026-12-01",
   "reviewEveryDays": 30,
   "blocks": [
     {
@@ -189,6 +189,11 @@
     }
   ],
   "changes": [
+    {
+      "date": "2026-12-01",
+      "version": "1.1",
+      "text": "Reviewed; no changes needed."
+    },
     {
       "date": "2026-11-05",
       "version": "1.0",

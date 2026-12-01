@@ -6,10 +6,10 @@
   "capability": "coding/java",
   "title": "Java: which APIs and framework defaults turn into vulnerabilities?",
   "short": "Never let outside data name the class it becomes, keep input out of queries and expressions, and move off Spring Boot 3.5, whose free fixes ended in June 2026.",
-  "answer": "Before your next release, move to JDK 25 or 21 and Spring Boot 4.1[^sbsupport], stop deserializing outside data into classes it names, and require Find Security Bugs or CodeQL in CI. Judge everything else by whether outside data can pick a class, become SQL, an expression or a command, reach an XML parser, a path or a URL, or slip past an authorization rule.",
+  "answer": "Before your next release, move to JDK 25 or 21 and Spring Boot 4.2 or 4.1[^sbsupport], stop deserializing outside data into classes it names, and require Find Security Bugs or CodeQL in CI. Judge everything else by whether outside data can pick a class, become SQL, an expression or a command, reach an XML parser, a path or a URL, or slip past an authorization rule.",
   "audience": "Developers and tech leads writing production Java, including Spring Boot services, and the security people who review it",
-  "version": "1.1",
-  "lastReviewed": "2026-11-05",
+  "version": "1.2",
+  "lastReviewed": "2026-12-01",
   "reviewEveryDays": 30,
   "blocks": [
     {
@@ -20,7 +20,7 @@
       "items": [
         {
           "title": "Stay on supported lines and take every update.",
-          "text": "OpenJDK ships fixes each January, April, July and October, plus three extra releases in 2026[^ojvuln]. Spring Boot 3.5 lost free fixes in June 2026, 4.0 loses them in December and 4.1 in July 2027[^sbsupport]. Patch within the patching sheet's deadlines."
+          "text": "OpenJDK ships fixes each January, April, July and October, plus four extra releases in 2026[^ojvuln]. Spring Boot 3.5 lost free fixes in June 2026, 4.0 loses them in December, 4.1 in July 2027 and 4.2, released on 19 November, in December 2027[^sbsupport]. Patch within the patching sheet's deadlines."
         },
         {
           "title": "Never let outside data name the class.",
@@ -132,7 +132,7 @@
         {
           "title": "New project",
           "items": [
-            "Start on JDK 25 and Spring Boot 4.1, with `.anyRequest().denyAll()` as the last rule.",
+            "Start on JDK 25 and Spring Boot 4.2, with `.anyRequest().denyAll()` as the last rule.",
             "Set `jdk.serialFilter=!*` and `jdk.xml.dtd.support=deny` if nothing needs serialization or DTDs.",
             "Bind every request to a record and keep entities out of controllers."
           ]
@@ -157,6 +157,11 @@
     }
   ],
   "changes": [
+    {
+      "date": "2026-12-01",
+      "version": "1.2",
+      "text": "Added Spring Boot 4.2, released on 19 November with free fixes to December 2027, as the line to start on, and counted OpenJDK's fourth extra 2026 release, of 17 November."
+    },
     {
       "date": "2026-11-05",
       "version": "1.1",
@@ -192,7 +197,7 @@
       "id": "ojvuln",
       "title": "OpenJDK Vulnerability Advisories",
       "publisher": "OpenJDK",
-      "date": "updated 24 Oct 2026",
+      "date": "updated 23 Nov 2026",
       "url": "https://openjdk.org/groups/vulnerability/advisories/"
     },
     {
@@ -206,7 +211,7 @@
       "id": "sbsupport",
       "title": "Spring Boot: support",
       "publisher": "Spring",
-      "date": "checked 5 Nov 2026",
+      "date": "checked 1 Dec 2026",
       "url": "https://spring.io/projects/spring-boot#support"
     },
     {

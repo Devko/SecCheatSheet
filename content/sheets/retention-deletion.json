@@ -8,8 +8,8 @@
   "short": "Give every record type a period (in Germany 10 years for books, 8 for vouchers, 6 for letters) and delete whatever has expired each January.",
   "answer": "By January 2027, write a retention schedule that gives every record type a reason, a period and a start event, and set Microsoft 365, Google Workspace and your business systems to delete automatically when the period ends. Keep data past its period only under a documented hold, and make sure backups and other hidden copies run out on the same schedule.",
   "audience": "IT, security, data protection and compliance leads in EU organizations, especially in Germany, on Microsoft 365 or Google Workspace",
-  "version": "1.1",
-  "lastReviewed": "2026-11-05",
+  "version": "1.2",
+  "lastReviewed": "2026-12-01",
   "reviewEveryDays": 30,
   "blocks": [
     {
@@ -152,7 +152,7 @@
       "items": [
         "**The EDPB reported on erasure.** Its February report on 764 controllers found missing procedures, unclear periods and patchy backup deletion[^cef25].",
         "**Pay records may need longer.** The EU pay transparency directive, due by 7 June 2026, gives equal pay claims at least 3 years from when the worker can know of the breach[^ptd]. Check your national law.",
-        "**Holds don't save unpaid OneDrives.** Since July 2026, an unlicensed OneDrive without billing can be deleted after 365 days, even on hold[^odunlic].",
+        "**Holds don't save unpaid OneDrives.** The 365-day clock for unlicensed OneDrives without billing started on 1 July 2026. From 1 July 2027 at the earliest, they can be deleted, even on hold[^odunlic].",
         "**Anonymization has a test.** The EDPB's July 2026 draft checks record isolation, linkage and inference; anonymizing without deleting the original doesn't help storage limitation[^anon].",
         "**Priority cleanup overrides holds.** The E5 feature[^purviewsd] needs three approvals for mailbox items since July 2026, and a preview since August deletes SharePoint and OneDrive files past the recycle bins[^whatsnew]."
       ]
@@ -213,6 +213,11 @@
     }
   ],
   "changes": [
+    {
+      "date": "2026-12-01",
+      "version": "1.2",
+      "text": "Corrected the unpaid OneDrive deadline: Microsoft's current page says the 365-day clock began on 1 July 2026 and deletion risk starts no earlier than 1 July 2027 for accounts unlicensed before July 2026."
+    },
     {
       "date": "2026-11-05",
       "version": "1.1",

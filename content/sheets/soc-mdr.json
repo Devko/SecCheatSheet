@@ -8,8 +8,8 @@
   "short": "Have alerts handled 24/7 by someone allowed to isolate devices and disable accounts, and plant a test attack every quarter.",
   "answer": "This quarter, make sure someone can contain a high-severity alert within an hour, day or night, usually by buying managed detection and response (MDR) with written authority to isolate devices and disable accounts. Judge any provider by planted tests and the alerts it closed, not by its monthly report.",
   "audience": "IT and security leads in small and mid-size organizations, many in Germany and the EU, deciding whether to build a SOC, buy managed detection and response or combine both, and larger organizations reviewing a provider",
-  "version": "1.0",
-  "lastReviewed": "2026-11-05",
+  "version": "1.1",
+  "lastReviewed": "2026-12-01",
   "reviewEveryDays": 30,
   "blocks": [
     {
@@ -190,6 +190,11 @@
     }
   ],
   "changes": [
+    {
+      "date": "2026-12-01",
+      "version": "1.1",
+      "text": "Reviewed; no changes needed."
+    },
     {
       "date": "2026-11-05",
       "version": "1.0",

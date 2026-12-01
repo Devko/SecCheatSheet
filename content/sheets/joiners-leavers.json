@@ -8,8 +8,8 @@
   "short": "Drive accounts from HR dates, cut every access on the last day, and review guests and dormant accounts every quarter.",
   "answer": "Feed hire, move and leave dates from HR into Entra ID, or into Google Workspace through your identity provider, this quarter, and on each last day disable the account and revoke its sessions. Then chase what the directory doesn't reach: apps outside SSO, shared passwords and keys, and guests, contractors and service accounts without an owner and an end date.",
   "audience": "IT, HR-IT and security teams, mostly on Microsoft Entra ID and Microsoft 365, some on Google Workspace",
-  "version": "1.0",
-  "lastReviewed": "2026-11-04",
+  "version": "1.1",
+  "lastReviewed": "2026-12-01",
   "reviewEveryDays": 30,
   "blocks": [
     {
@@ -174,6 +174,11 @@
     }
   ],
   "changes": [
+    {
+      "date": "2026-12-01",
+      "version": "1.1",
+      "text": "Reviewed; no changes needed. Microsoft Learn pages updated after the last review (lifecycle workflow tasks and templates, licensing fundamentals, app provisioning, remove-former-employee steps) were re-read and still support every claim that cites them, including the 15-day access package removal, the TAP start at the hire date, the 24-hour block warning and the 20 to 40 minute provisioning cycle."
+    },
     {
       "date": "2026-11-04",
       "version": "1.0",

@@ -8,8 +8,8 @@
   "short": "Gate every phone in Conditional Access this month; block iOS more than one major release behind and Android older than 14.",
   "answer": "This month, require a compliant device or Intune app protection for every phone that reaches work data, and set a date to block iOS older than the previous major release and Android older than 14. Then manage company phones fully, protect only work apps on personal ones and harden high-risk users' phones.",
   "audience": "IT teams of any size in the EU and Germany managing company phones and work data on personal ones, mostly with Intune, some with Jamf or Google",
-  "version": "1.1",
-  "lastReviewed": "2026-11-05",
+  "version": "1.2",
+  "lastReviewed": "2026-12-01",
   "reviewEveryDays": 30,
   "blocks": [
     {
@@ -75,7 +75,7 @@
       "navTitle": "Updates",
       "items": [
         "**Enforce iPhone updates with declarative management.** Use Intune's **Software Update Enforce Latest** with a delay of a few days. It needs device or automated enrollment[^ddm]; elsewhere, block access.",
-        "**Move every iPhone off iOS 18.** Apple's October 2026 iOS 18 update covered only the iPhone XS, XS Max, XR and iPad 7th generation[^appsec].",
+        "**Move every iPhone off iOS 18.** Apple's latest iOS 18 update covers only the iPhone XS, XS Max, XR and iPad 7th generation[^appsec].",
         "**Set an Android patch floor you can keep.** Check that your devices get updates first[^byodand], then block patches older than 6 months and tighten toward 90 days.",
         "**Buy for the support period, retire on time.** For phones placed on the EU market since 20 June 2025, makers that issue OS updates must offer them for at least 5 years after the model leaves the market[^eco]. The BSI requires replacing devices that no longer get updates[^bsi]."
       ]
@@ -185,6 +185,11 @@
   ],
   "changes": [
     {
+      "date": "2026-12-01",
+      "version": "1.2",
+      "text": "Updated the iOS 18 line: Apple's latest iOS 18 release (18.7.12, 9 November 2026) still covers only the iPhone XS, XS Max, XR and iPad 7th generation, so the advice to move other iPhones off iOS 18 stands. Refreshed three source dates."
+    },
+    {
       "date": "2026-11-05",
       "version": "1.1",
       "text": "Reviewed for company readers: lost phones are locked in Intune or have work data wiped instead of using consumer Find My pages, company phones block resets through MDM restrictions instead of user-enabled theft protection, and Access Now is dropped because it serves civil society only."
@@ -282,7 +287,7 @@
       "id": "andrestr",
       "title": "Android device restrictions",
       "publisher": "Microsoft Learn",
-      "date": "2 Oct 2026",
+      "date": "12 Nov 2026",
       "url": "https://learn.microsoft.com/en-us/intune/device-configuration/templates/ref-device-restrictions-android-enterprise"
     },
     {
@@ -317,7 +322,7 @@
       "id": "appsec",
       "title": "Apple security releases",
       "publisher": "Apple Support",
-      "date": "30 Oct 2026",
+      "date": "9 Nov 2026",
       "url": "https://support.apple.com/en-us/100100"
     },
     {
@@ -352,7 +357,7 @@
       "id": "gwsgov",
       "title": "Government-backed attack alerts",
       "publisher": "Google Workspace Help",
-      "date": "updated 26 Oct 2026",
+      "date": "updated 10 Nov 2026",
       "url": "https://knowledge.workspace.google.com/admin/reports/government-backed-attack-alerts"
     },
     {

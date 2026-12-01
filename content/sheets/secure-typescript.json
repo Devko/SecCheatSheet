@@ -8,8 +8,8 @@
   "short": "Parse every input with a runtime schema, make `any` a lint error and check authorization in each handler, not only in middleware.",
   "answer": "Before your next release, parse every untrusted input with a runtime schema, make typescript-eslint's type-aware `no-unsafe-*` rules errors and check authorization in each handler, not only in middleware. Judge everything else by whether outside data can reach a shell, a query, a file path, a URL, an object merge, `eval` or raw HTML unchecked.",
   "audience": "Developers and tech leads writing production TypeScript for Node.js servers and React front ends, and the security people who review it",
-  "version": "1.1",
-  "lastReviewed": "2026-11-05",
+  "version": "1.2",
+  "lastReviewed": "2026-12-01",
   "reviewEveryDays": 30,
   "blocks": [
     {
@@ -117,7 +117,7 @@
         "**React Server Components had a second critical bug.** An unauthenticated remote code execution flaw, exploitable only in rare cases, was fixed on 14 October in 19.0.9, 19.1.10, 19.2.9 and 19.3.1[^rscoct].",
         "**Next.js shipped more middleware bypasses and critical fixes.** Five middleware or proxy bypasses came in May and July, and five critical remote code execution fixes from August to October[^nextadv]. Run at least 16.4.1 or 15.5.28[^nextsvg].",
         "**TypeScript turned `strict` on by default.** TypeScript 6.0 did so in March[^ts6]. TypeScript 7.0, the native compiler, has no API until 7.1, so typescript-eslint needs TypeScript 6 alongside[^ts7].",
-        "**Node.js 20 reached end of life on 30 April.** Node.js 26 has been Active LTS since 28 October, and 22 ends on 30 April 2027[^noderel].",
+        "**Node.js 20 reached end of life on 30 April.** Node.js 26 has been Active LTS since 28 October, and 22 ends on 30 April 2027[^noderel]. The 11 November security release fixed seven High flaws in HTTP/2, TLS and HTTP parsing; update to 22.23.5, 24.22.3 or 26.13.1[^nodenov].",
         "**Trusted Types work in every major browser.** They became Baseline in February[^mdntt], and React passes `TrustedHTML` to the DOM unchanged[^reactdom]."
       ],
       "span": "full"
@@ -157,6 +157,11 @@
     }
   ],
   "changes": [
+    {
+      "date": "2026-12-01",
+      "version": "1.2",
+      "text": "Added the 11 November Node.js security release (seven High flaws in HTTP/2, TLS and HTTP parsing; fixed in 22.23.5, 24.22.3 and 26.13.1) to the changes list, because servers on older patch levels are affected. Other sources rechecked; no other change was needed."
+    },
     {
       "date": "2026-11-05",
       "version": "1.1",
@@ -327,6 +332,13 @@
       "publisher": "Node.js",
       "date": "21 Oct 2026",
       "url": "https://nodejs.org/en/blog/vulnerability/october-2026-security-releases"
+    },
+    {
+      "id": "nodenov",
+      "title": "November 2026 security releases",
+      "publisher": "Node.js",
+      "date": "11 Nov 2026",
+      "url": "https://nodejs.org/en/blog/vulnerability/november-2026-security-releases"
     },
     {
       "id": "nodeloop",

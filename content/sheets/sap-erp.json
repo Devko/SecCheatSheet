@@ -8,8 +8,8 @@
   "short": "Patch SAP and Oracle every month, exploited flaws on exposed systems within 72 hours, and keep SAP support packages under 24 months old.",
   "answer": "This month, take every ERP web component that doesn't need to be public off the internet, and apply each month's SAP Security Notes and Oracle patches within the patching sheet's deadlines. Then close the paths inside (RFC gateway, trusted connections, standard users, SAP_ALL in production) and keep the Security Audit Log on and in your SIEM, so someone reviews every emergency and admin session.",
   "audience": "SAP Basis, security and IT teams running SAP ECC, S/4HANA, RISE or BTP, and teams running Oracle or Microsoft ERP systems",
-  "version": "1.0",
-  "lastReviewed": "2026-11-05",
+  "version": "1.1",
+  "lastReviewed": "2026-12-01",
   "reviewEveryDays": 30,
   "blocks": [
     {
@@ -74,6 +74,7 @@
         "**SAP Visual Composer, CVE-2025-31324 and -42999.** Ransomware used both uploader flaws; in KEV since 29 April and 15 May 2025[^kev].",
         "**Oracle EBS, CVE-2025-61882.** Google saw likely zero-day attacks from 9 August 2025 and data theft[^gtigebs]; in KEV since 6 October[^kev].",
         "**Oracle PeopleSoft, CVE-2026-35273.** ShinyHunters exploited it from 27 May 2026, before Oracle's 10 June alert[^gtigps]; in KEV since 12 June[^kev].",
+        "**SAP NetWeaver Enterprise Portal, CVE-2025-42884.** An unauthenticated query-injection flaw; in KEV since 20 November 2026[^kev].",
         "**Oracle Payments in EBS, CVE-2026-46817.** An unauthenticated takeover rated 9.8, fixed on 28 May 2026[^oracspu]; in KEV since 15 July[^kev]."
       ]
     },
@@ -141,7 +142,7 @@
       "navTitle": "Changed in 2026",
       "items": [
         "**Oracle patches monthly.** Critical Security Patch Updates, first on 28 May, now fill the months between quarterly updates[^oraalerts].",
-        "**SAP's own npm packages were poisoned.** Malicious CAP database packages and MTA Build Tool versions appeared in April[^sapapr26]. See the supply-chain sheet.",
+        "**Four CVSS 10.0 notes on 10 November.** They cover the ABAP Internet Communication Manager, Web Dispatcher, Gateway and the SAML2 service provider[^sapnov26]. Patch internet-facing systems first.",
         "**ECC on RISE until 2035.** Since 13 October, the transition option may run to the end of 2035, with further prerequisites[^transopt]."
       ]
     },
@@ -199,6 +200,11 @@
   ],
   "changes": [
     {
+      "date": "2026-12-01",
+      "version": "1.1",
+      "text": "Added CVE-2025-42884, which CISA listed as exploited on 20 November, and SAP's November Patch Day, which rated four notes 10.0 in Web Dispatcher, Gateway, ICM and SAML2, with a source. Cut the April npm-package item to stay at two pages; the supply-chain sheet covers it."
+    },
+    {
       "date": "2026-11-05",
       "version": "1.0",
       "text": "Published after a copy edit and a source-by-source fact check, which aligned SAP patch deadlines with the patching sheet, added the second exploited Visual Composer flaw, scoped dual control and outbound blocking to what SAP and Google say and marked our trusted RFC rule as an extension of BSI's."
@@ -225,13 +231,6 @@
       "url": "https://support.sap.com/en/alm/solution-manager/integrated-tools/system-recommendations.html"
     },
     {
-      "id": "sapapr26",
-      "title": "SAP Patch Day, April 2026",
-      "publisher": "SAP Support",
-      "date": "Apr 2026",
-      "url": "https://support.sap.com/en/my-support/knowledge-base/security-notes-news/april-2026.html"
-    },
-    {
       "id": "sapoct26",
       "title": "SAP Patch Day, October 2026",
       "publisher": "SAP Support",
@@ -239,10 +238,17 @@
       "url": "https://support.sap.com/en/my-support/knowledge-base/security-notes-news/october-2026.html"
     },
     {
+      "id": "sapnov26",
+      "title": "SAP Patch Day, November 2026",
+      "publisher": "SAP Support",
+      "date": "10 Nov 2026",
+      "url": "https://support.sap.com/en/my-support/knowledge-base/security-notes-news/november-2026.html"
+    },
+    {
       "id": "kev",
       "title": "Known Exploited Vulnerabilities Catalog",
       "publisher": "CISA",
-      "date": "version 2026.11.04",
+      "date": "version 2026.11.27",
       "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
     },
     {

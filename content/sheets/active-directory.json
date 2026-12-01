@@ -8,8 +8,8 @@
   "short": "Run a free AD assessment this month, close every path an ordinary user has to Domain Admin, and rotate krbtgt every six months.",
   "answer": "This month, run PingCastle or Defender for Identity on every domain and close what lets any user reach Domain Admin: weak certificate templates, unconstrained delegation, loose permissions and a machine account quota above 0. Then retire NTLM, RC4 and stale accounts behind audit logs, and reassess quarterly.",
   "audience": "IT and security teams running Active Directory, with or without Entra Connect or Cloud Sync",
-  "version": "1.0",
-  "lastReviewed": "2026-11-05",
+  "version": "1.1",
+  "lastReviewed": "2026-12-01",
   "reviewEveryDays": 30,
   "blocks": [
     {
@@ -99,7 +99,7 @@
       "items": [
         "**Log NTLM for the whole domain.** Check that **Log Enhanced Domain-wide NTLM Logs** is on for DCs. Events 4030 to 4033 show NTLM and NTLMv1 use; Server 2019 and 2022 got them in October 2026[^ntlmaudit].",
         "**Restrict it in stages.** After the audit, deny NTLM on CA, Entra Connect and Cloud Sync servers first, as Microsoft advises[^kb5005413][^connectprereq][^cloudsync]. Then deny it domain-wide with **Restrict NTLM** and server exceptions.",
-        "**Get ready for NTLM off by default** in the next major Windows Server release[^ntlmoff].",
+        "**Fix unsigned NTLM clients before May 2027.** Windows clients offer NTLM signing by default since 10 November 2026, and servers will require it from May 2027. Check events 4022 and 4023[^ntlmsign]. NTLM will be off by default in the next major Windows Server release[^ntlmoff].",
         "**Require LDAP signing and channel binding** once their audit events stop, as BSI expects[^bsiapp22]. Defender for Identity lists clear-text binds[^mdiacct]."
       ]
     },
@@ -137,7 +137,7 @@
         "**DCs assume AES for accounts without set encryption types** since April 2026, with no rollback since July. A DC with its own `DefaultDomainSupportedEncTypes` keeps it and logs event 205 if it allows RC4[^rc4kb].",
         "**Connect Sync tenants are moving to Cloud Sync.** Microsoft notifies each tenant of its window from July 2026, simple setups first[^entranew].",
         "**Synced users can become cloud users.** Since January 2026 you can move a user's source of authority to Entra ID[^entranew].",
-        "**Defender for Identity's v3 sensor reached CA and Entra Connect servers** in September 2026, as a preview. October brought ESC1, ESC8 and ESC11 alerts[^mdinew]."
+        "**Defender for Identity's v3 sensor now covers CA and Entra Connect servers** without Defender for Endpoint, generally available since October 2026. It added ESC1, ESC8 and ESC11 alerts[^mdinew]."
       ]
     },
     {
@@ -196,6 +196,11 @@
     }
   ],
   "changes": [
+    {
+      "date": "2026-12-01",
+      "version": "1.1",
+      "text": "Added the NTLM signing change: clients sign by default since 10 November 2026 and servers will require it from May 2027. Updated the Defender for Identity sensor note to its October general availability."
+    },
     {
       "date": "2026-11-05",
       "version": "1.0",
@@ -296,7 +301,7 @@
       "id": "mdinew",
       "title": "What's new in Microsoft Defender for Identity",
       "publisher": "Microsoft Learn",
-      "date": "28 Oct 2026",
+      "date": "19 Nov 2026",
       "url": "https://learn.microsoft.com/en-us/defender-for-identity/whats-new"
     },
     {
@@ -382,6 +387,13 @@
       "publisher": "SpecterOps",
       "date": "checked 5 Nov 2026",
       "url": "https://github.com/SpecterOps/BloodHound"
+    },
+    {
+      "id": "ntlmsign",
+      "title": "KB5135557: NTLM signing security improvements",
+      "publisher": "Microsoft Support",
+      "date": "updated 24 Nov 2026",
+      "url": "https://support.microsoft.com/help/5135557"
     }
   ]
 }

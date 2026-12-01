@@ -8,8 +8,8 @@
   "short": "Put admins on security keys or passkeys first, then retire SMS, voice and email codes for everyone else.",
   "answer": "Require phishing-resistant sign-in (security keys, passkeys, Windows Hello for Business or certificates) for every admin first, and secure account recovery before you enforce it. Then move each remaining group to the strongest method its devices support, and give SMS, voice and email codes an end date.",
   "audience": "IT and security teams, especially on Microsoft 365 and Microsoft Entra ID",
-  "version": "1.1",
-  "lastReviewed": "2026-11-05",
+  "version": "1.2",
+  "lastReviewed": "2026-12-01",
   "reviewEveryDays": 30,
   "blocks": [
     {
@@ -139,8 +139,7 @@
       "items": [
         "**Synced passkeys are generally available in Entra ID.** Since March 2026, passkey profiles set the allowed passkey types, attestation and authenticator models per group[^entranew].",
         "**Account recovery with Verified ID is generally available in Entra ID.** Since May 2026[^vidnew], users who have lost every method can recover their account through a government ID check[^verifiedid].",
-        "**The UK NCSC now recommends passkeys wherever a service supports them.** It announced the change in April 2026 and counts FIDO2 sign-in with user verification as MFA[^ncscpasskeys].",
-        "**Azure requires MFA for changes made from scripts and tools.** Enforcement for Azure CLI, PowerShell, SDKs and REST APIs began rolling out in October 2025, and tenants could postpone it until 1 July 2026[^mandmfa]."
+        "**Entra retires Microsoft-provided SMS and voice codes on 1 February 2027.** Users on SMS or voice are prompted to register a passkey. Keeping those methods after that needs a partner carrier you pay[^entradefault]."
       ]
     },
     {
@@ -169,6 +168,11 @@
     }
   ],
   "changes": [
+    {
+      "date": "2026-12-01",
+      "version": "1.2",
+      "text": "Added Microsoft's 1 February 2027 retirement of SMS and voice code delivery in Entra, replacing the Azure MFA postponement item whose date passed. Dropped the NCSC passkeys item for space."
+    },
     {
       "date": "2026-11-05",
       "version": "1.1",
@@ -295,7 +299,7 @@
       "id": "vidnew",
       "title": "What's new for Microsoft Entra Verified ID",
       "publisher": "Microsoft Learn",
-      "date": "8 Oct 2026",
+      "date": "26 Nov 2026",
       "url": "https://learn.microsoft.com/en-us/entra/verified-id/whats-new"
     },
     {
@@ -306,18 +310,18 @@
       "url": "https://learn.microsoft.com/en-us/entra/identity/authentication/concept-authentication-verified-id"
     },
     {
-      "id": "ncscpasskeys",
-      "title": "Passkeys are more secure than traditional ways to log in",
-      "publisher": "NCSC (UK)",
-      "date": "23 Apr 2026",
-      "url": "https://www.ncsc.gov.uk/blogs/passkeys-are-more-secure-than-traditional-ways-to-log-in"
-    },
-    {
       "id": "ncscanti",
       "title": "Avoiding MFA anti-patterns",
       "publisher": "NCSC (UK)",
       "date": "version 2.0, 26 Sep 2024",
       "url": "https://www.ncsc.gov.uk/collection/mfa-for-your-corporate-online-services/avoiding-mfa-anti-patterns"
+    },
+    {
+      "id": "entradefault",
+      "title": "Passkeys are the default authentication method in Entra ID",
+      "publisher": "Microsoft Security",
+      "date": "13 Jul 2026",
+      "url": "https://microsoft.com/en-us/security/blog/2026/07/13/microsoft-entra-id-security-updates-passkeys-are-the-default-authentication-method-in-entra-id/"
     },
     {
       "id": "scatspider",

@@ -8,8 +8,8 @@
   "short": "Train five behaviors, make reporting one click and blameless, and track time to report instead of click rates.",
   "answer": "This quarter, pick a few behaviors per role, starting with reporting at once and confirming payment and reset requests by call-back, turn on one-click reporting in Outlook and Teams, and book management's NIS2 training if your organization is in scope. Judge every other awareness measure by whether more people report, and sooner, not by click rates.",
   "audience": "Security, IT and HR leads in EU organizations of any size, many in Germany, who run or buy security awareness programs, including management training under NIS2",
-  "version": "1.0",
-  "lastReviewed": "2026-11-05",
+  "version": "1.1",
+  "lastReviewed": "2026-12-01",
   "reviewEveryDays": 30,
   "blocks": [
     {
@@ -189,6 +189,11 @@
     }
   ],
   "changes": [
+    {
+      "date": "2026-12-01",
+      "version": "1.1",
+      "text": "Reviewed; no changes needed."
+    },
     {
       "date": "2026-11-05",
       "version": "1.0",

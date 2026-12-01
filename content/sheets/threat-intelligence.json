@@ -8,8 +8,8 @@
   "short": "Subscribe to CERT-Bund, the KEV catalogs and your vendors' advisories, and give every warning that matches your inventory an owner and a decision within one working day, the same day if it is exploited and exposed.",
   "answer": "This month, write down the products, suppliers and sector you need warnings about, and subscribe to the free sources that cover them: CERT-Bund's WID, CISA's and ENISA's catalogs of exploited vulnerabilities and your vendors' advisories. Give every warning that matches your inventory an owner and a decision (patch, block, hunt or detect) within one working day, or the same day if it is exploited and exposed, and judge your intelligence by the actions it produced, not by what you read.",
   "audience": "IT and security teams in EU organizations of any size, many in Germany, from teams without analysts to those with a small SOC",
-  "version": "1.1",
-  "lastReviewed": "2026-11-05",
+  "version": "1.2",
+  "lastReviewed": "2026-12-01",
   "reviewEveryDays": 30,
   "blocks": [
     {
@@ -195,6 +195,11 @@
   ],
   "changes": [
     {
+      "date": "2026-12-01",
+      "version": "1.2",
+      "text": "Reviewed; no changes needed."
+    },
+    {
       "date": "2026-11-05",
       "version": "1.1",
       "text": "Reviewed for company readers: small teams outside Germany now ask their national CERT what it shares with companies, since some CERT communities serve only public bodies."
@@ -306,7 +311,7 @@
       "id": "misp",
       "title": "MISP",
       "publisher": "MISP Project",
-      "date": "2.5.50, 9 Oct 2026",
+      "date": "2.5.53, 23 Nov 2026",
       "url": "https://www.misp-project.org/"
     },
     {

@@ -8,8 +8,8 @@
   "short": "Pick one baseline per server platform, audit each risky change for two to four weeks, enforce in rings and check drift weekly.",
   "answer": "This quarter, pick one published baseline per server platform, remove default and shared credentials and switch off the legacy protocols that relay attacks need, auditing each change before you enforce it. Then apply the baseline from code to every new and existing server and compare live settings with it every week, so drift becomes a finding with an owner.",
   "audience": "IT and platform teams running Windows and Linux servers, hypervisors, databases and other server software, on premises or on IaaS",
-  "version": "1.1",
-  "lastReviewed": "2026-11-05",
+  "version": "1.2",
+  "lastReviewed": "2026-12-01",
   "reviewEveryDays": 30,
   "blocks": [
     {
@@ -101,8 +101,7 @@
       "span": "full",
       "items": [
         "**The Windows Server 2025 baseline turned on NTLM auditing** in version 2602, published in February 2026. It says to audit SMB clients on member servers before requiring signing or EPA[^wsbase2602].",
-        "**The 2011 Secure Boot certificates expired.** Servers without the 2023 certificates still boot but get no new boot-level protections[^secureboot].",
-        "**Broadcom's 9.1 hardening guide came out in June 2026,** for VCF and vSphere Foundation 9.1, with PowerCLI audit and remediation scripts[^vcfscg].",
+        "**vCenter's authentication bypass is exploited.** CVE-2026-123890 (9.8, no workaround) is in CISA's KEV[^kev]; update to 9.1.1.0200, 9.0.2.0200 or 8.0 U3m[^vmsa0009].",
         "**NTLM is going away in stages.** October 2026 updates added enhanced NTLM auditing to Server 2019 and 2022[^ntlmaudit] and block NTLMv1-derived single sign-on by default on Server 2025[^ntlmv1]. Microsoft plans to disable network NTLM by default in the next major Windows Server release[^ntlmoff]."
       ]
     },
@@ -124,8 +123,7 @@
       "items": [
         "**Enforcing signing before auditing.** Once LDAP signing is required, domain controllers reject unsigned binds and simple binds without TLS[^ldapsign].",
         "**Two tools managing one setting.** If Group Policy and OSConfig set different values, the setting keeps flipping between them[^osconfig].",
-        "**Weakening a whole server for one device.** Turning off SMB signing for an old NAS[^smb1] or using RHEL's LEGACY crypto policy[^rhel] weakens every other connection.",
-        "**Leaving old VMs on the datastore.** UNC3944 used an orphaned VM to read a domain controller's disk[^gtigvs]. Delete retired disks."
+        "**Weakening a whole server for one device.** Turning off SMB signing for an old NAS[^smb1] or using RHEL's LEGACY crypto policy[^rhel] weakens every other connection."
       ]
     },
     {
@@ -164,6 +162,11 @@
   ],
   "changes": [
     {
+      "date": "2026-12-01",
+      "version": "1.2",
+      "text": "Added the vCenter authentication bypass (CVE-2026-123890), exploited and listed by CISA on 20 November, with Broadcom's fixed versions. Cut three weaker items (the Secure Boot certificate expiry, the Broadcom 9.1 guide release and orphaned VMs) to stay at two pages."
+    },
+    {
       "date": "2026-11-05",
       "version": "1.1",
       "text": "Reviewed for company readers: clarified what CIS counts as commercial use and that Ubuntu Pro is free only for personal use."
@@ -180,6 +183,20 @@
     }
   ],
   "sources": [
+    {
+      "id": "kev",
+      "title": "Known Exploited Vulnerabilities Catalog",
+      "publisher": "CISA",
+      "date": "version 2026.11.27",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+    },
+    {
+      "id": "vmsa0009",
+      "title": "VMSA-2026-0009: VMware vCenter authentication bypass",
+      "publisher": "Broadcom",
+      "date": "19 Nov 2026, updated 20 Nov 2026",
+      "url": "https://support.broadcom.com/web/ecx/support-content-notification/-/external/content/SecurityAdvisories/0/39495"
+    },
     {
       "id": "sct",
       "title": "Microsoft Security Compliance Toolkit",
@@ -305,13 +322,6 @@
       "publisher": "Microsoft Learn",
       "date": "26 May 2026",
       "url": "https://learn.microsoft.com/en-us/defender-vulnerability-management/tvm-security-baselines"
-    },
-    {
-      "id": "secureboot",
-      "title": "KB5062710: Secure Boot certificate expiration and CA updates",
-      "publisher": "Microsoft Support",
-      "date": "updated 18 May 2026",
-      "url": "https://support.microsoft.com/en-us/servicing/os/secure-boot/2025/06/windows-secure-boot-certificate-expiration-and-ca-updates"
     },
     {
       "id": "rhel",
