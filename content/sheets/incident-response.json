@@ -8,8 +8,8 @@
   "short": "Check today that your audit log is on; in an incident, isolate rather than wipe and export the logs within the first hours.",
   "answer": "This month, confirm that Microsoft 365 auditing is on, keep sign-in logs for at least a year and agree who leads, who decides and whom you call. When something looks wrong, isolate accounts and devices without wiping them, export the logs in the first hours and, if the GDPR requires it, notify within 72 hours[^edpb].",
   "audience": "IT and security teams in small and mid-size organizations without a 24/7 SOC, many on Microsoft 365 and Entra ID",
-  "version": "1.1",
-  "lastReviewed": "2026-11-05",
+  "version": "1.2",
+  "lastReviewed": "2026-12-01",
   "reviewEveryDays": 30,
   "blocks": [
     {
@@ -28,7 +28,7 @@
         },
         {
           "title": "Set up a channel the attacker can't read.",
-          "text": "Email and Teams may be down or untrusted, so agree a secure alternative and keep an offline contact list for staff, suppliers and partners[^ncscpeople]. Microsoft's own security operations team uses a separate, non-production Microsoft 365 tenant[^msir]."
+          "text": "Email and Teams may be down or untrusted, so agree a secure alternative and keep an offline contact list for staff, suppliers and partners[^ncscpeople]."
         },
         {
           "title": "Decide now who may pull the plug.",
@@ -60,7 +60,7 @@
         },
         {
           "title": "Export the logs now.",
-          "text": "Search the audit logs from just before the first suspicious activity, without filtering by activity at first[^compromised]. On Entra ID Free, sign-ins older than 7 days are already gone[^entralogs]. Keep the original phishing email with its headers[^msir]."
+          "text": "Search the audit logs from just before the first suspicious activity, without filtering by activity at first[^compromised]. On Entra ID Free, sign-ins older than 7 days are already gone[^entralogs]. Keep the original phishing email with its headers."
         },
         {
           "title": "Call your responders, insurer and lawyer before big changes.",
@@ -68,7 +68,7 @@
         },
         {
           "title": "One account or a wider intrusion?",
-          "text": "Lock a single compromised account at once (see below). If the attacker has admin rights, plan one coordinated cleanup: partial remediation often tips the attacker off[^msir], and they likely hold other credentials[^cisatech]."
+          "text": "Lock a single compromised account at once (see below). If the attacker has admin rights, plan one coordinated cleanup[^msir]; they likely hold other credentials[^cisatech]."
         },
         {
           "title": "Which clocks have started?",
@@ -108,8 +108,8 @@
       "title": "What you can skip",
       "items": [
         "**Rewriting your plan to NIST's new model.** SP 800-61 Rev. 3 maps incident response to the CSF 2.0 functions, but NIST says to use whichever life cycle model suits you[^sp80061]. Names, numbers and authority matter more.",
-        "**Buying tools during the incident.** Microsoft sees tools bought under pressure go unused and advises deferring any you can't deploy during the investigation[^msir].",
-        "**Imaging every machine.** Analyze the systems the attacker used or changed[^msir]. NIST notes that most malware incidents won't be prosecuted, so formal chain of custody isn't always used[^sp80061].",
+        "**Improvising automation mid-incident.** Microsoft advises tested automation for repeatable actions and human oversight for disruptive ones[^msir]. Run the playbook you rehearsed.",
+        "**Imaging every machine.** Focus the investigation on what affects containment and recovery[^msir]. NIST notes that most malware incidents won't be prosecuted, so formal chain of custody isn't always used[^sp80061].",
         "**Naming the attacker.** Attribution rarely changes the first day's actions. Spend the time on which accounts, devices and data are involved."
       ]
     },
@@ -120,9 +120,9 @@
       "navTitle": "Mistakes",
       "items": [
         "**Wiping before collecting evidence.** It loses memory and other host artifacts, and the attacker may notice and change tactics[^cisatech]. You may then be unable to show what was taken.",
-        "**Tipping off the attacker.** Don't upload samples to online scanners, which attackers watch[^msir], or ping and browse their servers[^cisatech].",
+        "**Tipping off the attacker.** Don't ping or browse their servers[^cisatech].",
         "**Fixing only the symptom.** Blocking an IP address without learning what the malware is and how it got in lets the attacker keep access[^cisatech].",
-        "**Resetting every password at once.** Reset the accounts you know are compromised first, then others in stages[^msir].",
+        "**Resetting every password at once.** Reset the accounts you know are compromised first, then sequence the rest[^msir].",
         "**Waiting for the forensic report to notify.** Start the short initial investigation at once; detail can follow in a phased notification[^edpb]."
       ]
     },
@@ -161,6 +161,11 @@
     }
   ],
   "changes": [
+    {
+      "date": "2026-12-01",
+      "version": "1.2",
+      "text": "Microsoft rewrote its incident response overview page (9 Nov 2026) and it no longer supports six claims, so they were removed or reworded: the separate non-production tenant, tools bought under pressure, uploading samples to online scanners, partial remediation tipping off the attacker, staged password resets and analyzing only the systems the attacker used. Replaced with statements the new page supports: coordinated cleanup, a focused investigation, sequenced recovery and tested automation. Other sources re-checked, no other changes."
+    },
     {
       "date": "2026-11-05",
       "version": "1.1",
@@ -229,9 +234,9 @@
     },
     {
       "id": "msir",
-      "title": "Incident response overview",
+      "title": "Plan and run SecOps incident operations",
       "publisher": "Microsoft Learn",
-      "date": "6 Nov 2024",
+      "date": "9 Nov 2026",
       "url": "https://learn.microsoft.com/en-us/security/operations/incident-response-overview"
     },
     {
