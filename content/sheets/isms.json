@@ -8,8 +8,8 @@
   "short": "Certify only what customers or regulators ask for, scope all relevant operations and review risks with management at least once a year.",
   "answer": "Decide this quarter which evidence your customers and regulators actually ask for, such as an ISO/IEC 27001:2022 certificate or a TISAX label, because NIS2 and the German BSIG require documented measures, not a certificate[^bsiiso]. Then scope the ISMS to all the regulated entity's relevant operations, let your risk register choose the controls and have management decide on the remaining risks at least once a year.",
   "audience": "Security, compliance and IT leads in EU organizations, especially in Germany, deciding whether and how to build an ISMS",
-  "version": "1.1",
-  "lastReviewed": "2026-11-05",
+  "version": "1.2",
+  "lastReviewed": "2026-12-01",
   "reviewEveryDays": 30,
   "blocks": [
     {
@@ -220,6 +220,11 @@
     }
   ],
   "changes": [
+    {
+      "date": "2026-12-01",
+      "version": "1.2",
+      "text": "Reviewed; no changes needed. The BSI Grundschutz++ milestone plan (as of October 2026: certification applications from 1 January 2027, IT-Grundschutz certifiable until 30 November 2031), the ENX notes on ISA2027 and ISA6 (initial ISA6 assessments until March 2027) and the ISO/IEC 27001:2022 edition (no new edition) still match the sheet."
+    },
     {
       "date": "2026-11-05",
       "version": "1.1",
