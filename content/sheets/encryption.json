@@ -8,8 +8,8 @@
   "short": "Automate certificate renewal before the 100-day limit on 15 March 2027, and inventory your cryptography for the post-quantum move.",
   "answer": "Automate renewal of every public TLS certificate before the maximum lifetime drops to 100 days on 15 March 2027[^br], and inventory your cryptography this quarter so data that must stay secret for ten years or more gets hybrid post-quantum key exchange first. Then judge each measure by who can use the key, and whether you could still decrypt if it were deleted.",
   "audience": "IT, security and platform teams in EU organizations that run TLS, certificates, disk and database encryption, cloud key management and secrets",
-  "version": "1.0",
-  "lastReviewed": "2026-11-04",
+  "version": "1.1",
+  "lastReviewed": "2026-12-01",
   "reviewEveryDays": 30,
   "blocks": [
     {
@@ -207,6 +207,11 @@
     }
   ],
   "changes": [
+    {
+      "date": "2026-12-01",
+      "version": "1.1",
+      "text": "Reviewed; no changes needed."
+    },
     {
       "date": "2026-11-04",
       "version": "1.0",
