@@ -8,8 +8,8 @@
   "short": "Publish a disclosure policy, block secrets at push and fix reported flaws within 90 days, or 7 if exploited.",
   "answer": "This quarter, publish a vulnerability disclosure policy with a security.txt contact, block secrets at push and make review plus one precise static analysis check required before merge. Judge every other practice by whether it removes a whole class of bug by default or leaves evidence that a customer or regulator can check.",
   "audience": "Engineering leads, product security teams and developers who build and run their own software, from small product teams to regulated enterprises",
-  "version": "1.2",
-  "lastReviewed": "2026-11-05",
+  "version": "1.3",
+  "lastReviewed": "2026-12-01",
   "reviewEveryDays": 30,
   "blocks": [
     {
@@ -36,7 +36,7 @@
         },
         {
           "title": "Fix by exploitation and publish what you fixed.",
-          "text": "Ship fixes within 90 days of a report, or 7 once exploited, per Google Project Zero[^p0]. Issue a CVE with CWE and CPE for each critical or high flaw that's exploited or that users must patch[^pledge]."
+          "text": "Ship fixes within 90 days of a report, or 7 once exploited, per Google Project Zero, which cuts its window to 60 days on 2 February 2027[^p0]. Issue a CVE with CWE and CPE for each critical or high flaw that's exploited or that users must patch[^pledge]."
         }
       ]
     },
@@ -172,6 +172,11 @@
     }
   ],
   "changes": [
+    {
+      "date": "2026-12-01",
+      "version": "1.3",
+      "text": "Noted that Google Project Zero cuts its disclosure window from 90 to 60 days on 2 February 2027. Reviewed the other sources; SSDF 1.2 is still a draft."
+    },
     {
       "date": "2026-11-05",
       "version": "1.2",
