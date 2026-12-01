@@ -8,8 +8,8 @@
   "short": "Confine `unsafe` to a few reviewed modules, turn on overflow checks in release builds and keep attacker input away from panics.",
   "answer": "Before your next release, forbid `unsafe` where you don't need it, run the rest under Miri, turn on release overflow checks and keep untrusted input away from panics. Judge everything else by whether it guards what the compiler can't check: `unsafe` code, FFI, sizes and paths from input, and code that runs at build time.",
   "audience": "Developers and tech leads writing production Rust, and the security people who review it",
-  "version": "1.0",
-  "lastReviewed": "2026-11-03",
+  "version": "1.1",
+  "lastReviewed": "2026-12-01",
   "reviewEveryDays": 30,
   "blocks": [
     {
@@ -105,7 +105,7 @@
       "navTitle": "What changed",
       "items": [
         "**Build-time malware hit a popular crate.** On 20 August, malicious `arrayref` 0.3.10, `internment` 0.8.7 and `append-only-vec` 0.1.9 were online for up to 107 minutes. Check `~/.cargo/registry/cache`[^arrayref].",
-        "**Cargo gets cooldowns.** Rust 1.100, due 12 November, will add `registry.global-min-publish-age`, which skips newer versions not yet in `Cargo.lock`[^cargocl]. Set it in `.cargo/config.toml` to the supply-chain sheet's `\"3 days\"`.",
+        "**Cargo has cooldowns.** Rust 1.100, released 12 November, added `registry.global-min-publish-age`, which skips versions newer than that and not yet in `Cargo.lock`[^cargocl]. Set it in `.cargo/config.toml` to the supply-chain sheet's `\"3 days\"`.",
         "**Miri copied every environment variable into `target/`** until the 22 September nightly, exposing CI secrets to pull requests that read the cache[^mirileak]. Clear it and rotate them."
       ]
     },
@@ -164,6 +164,11 @@
     }
   ],
   "changes": [
+    {
+      "date": "2026-12-01",
+      "version": "1.1",
+      "text": "Cargo's cooldown setting is no longer upcoming: Rust 1.100 shipped it on 12 November, so the changes list now says to set it. The source's checked date is updated. The Rust and RustSec sources were rechecked and no other change was needed."
+    },
     {
       "date": "2026-11-03",
       "version": "1.0",
@@ -362,7 +367,7 @@
       "id": "cargocl",
       "title": "Cargo Book: Changelog",
       "publisher": "Rust",
-      "date": "checked 3 Nov 2026",
+      "date": "checked 1 Dec 2026",
       "url": "https://doc.rust-lang.org/nightly/cargo/CHANGELOG.html"
     },
     {
