@@ -8,8 +8,8 @@
   "short": "Publish four labels with a default and stop card numbers and IBANs from leaving by email or sharing links.",
   "answer": "Tighten sharing links first, then use what Microsoft 365 E3 includes: four manually applied sensitivity labels and DLP policies for payment cards, IBANs and national ID numbers in email, SharePoint and OneDrive[^purviewsd]. Buy E5 or an add-on only for a specific gap, such as automatic labeling, DLP for Teams chats or endpoints, or keeping Copilot away from labeled files[^purviewsd].",
   "audience": "IT and security teams on Microsoft 365, including in the EU",
-  "version": "1.0",
-  "lastReviewed": "2026-11-02",
+  "version": "1.1",
+  "lastReviewed": "2026-12-01",
   "reviewEveryDays": 30,
   "blocks": [
     {
@@ -146,6 +146,11 @@
     }
   ],
   "changes": [
+    {
+      "date": "2026-12-01",
+      "version": "1.1",
+      "text": "Reviewed; no changes needed."
+    },
     {
       "date": "2026-11-02",
       "version": "1.0",
