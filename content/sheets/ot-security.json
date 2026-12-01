@@ -8,8 +8,8 @@
   "short": "This month, take every PLC and HMI off the internet, change default passwords and keep offline copies of controller logic.",
   "answer": "This month, close port forwards and modems that reach your controllers from the internet, put vendor access behind your own gateway with MFA, and change every default or shared password. Then route remote access through one broker in the OT DMZ, keep verified offline copies of controller logic and rehearse running the plant by hand.",
   "audience": "IT/OT security, engineering and plant operations leads at EU manufacturers, utilities, water and building operators, including KRITIS and NIS2 entities in Germany",
-  "version": "1.1",
-  "lastReviewed": "2026-11-05",
+  "version": "1.2",
+  "lastReviewed": "2026-12-01",
   "reviewEveryDays": 30,
   "blocks": [
     {
@@ -211,6 +211,11 @@
     }
   ],
   "changes": [
+    {
+      "date": "2026-12-01",
+      "version": "1.2",
+      "text": "Reviewed; no changes needed."
+    },
     {
       "date": "2026-11-05",
       "version": "1.1",
