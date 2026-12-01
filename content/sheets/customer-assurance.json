@@ -8,8 +8,8 @@
   "short": "Answer every questionnaire from one dated evidence pack within five working days, and mark planned controls as planned.",
   "answer": "This quarter, build one dated evidence pack and one answer library in a standard format such as the CSA CAIQ, and let nothing go out without security's approval. Answer only what is true today, mark planned controls with a date, and accept the clauses NIS2, DORA and the GDPR require while you negotiate how they work.",
   "audience": "Sales, security, legal and IT leads at companies that sell to other businesses, especially to EU customers under NIS2 or DORA",
-  "version": "1.0",
-  "lastReviewed": "2026-11-05",
+  "version": "1.1",
+  "lastReviewed": "2026-12-01",
   "reviewEveryDays": 30,
   "blocks": [
     {
@@ -208,6 +208,11 @@
     }
   ],
   "changes": [
+    {
+      "date": "2026-12-01",
+      "version": "1.1",
+      "text": "Reviewed; no changes needed."
+    },
     {
       "date": "2026-11-05",
       "version": "1.0",
