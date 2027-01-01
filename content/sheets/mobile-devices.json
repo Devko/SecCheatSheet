@@ -8,8 +8,8 @@
   "short": "Gate every phone in Conditional Access this month; block iOS more than one major release behind and Android older than 14.",
   "answer": "This month, require a compliant device or Intune app protection for every phone that reaches work data, and set a date to block iOS older than the previous major release and Android older than 14. Then manage company phones fully, protect only work apps on personal ones and harden high-risk users' phones.",
   "audience": "IT teams of any size in the EU and Germany managing company phones and work data on personal ones, mostly with Intune, some with Jamf or Google",
-  "version": "1.1",
-  "lastReviewed": "2026-11-05",
+  "version": "1.2",
+  "lastReviewed": "2027-01-01",
   "reviewEveryDays": 30,
   "blocks": [
     {
@@ -75,7 +75,7 @@
       "navTitle": "Updates",
       "items": [
         "**Enforce iPhone updates with declarative management.** Use Intune's **Software Update Enforce Latest** with a delay of a few days. It needs device or automated enrollment[^ddm]; elsewhere, block access.",
-        "**Move every iPhone off iOS 18.** Apple's October 2026 iOS 18 update covered only the iPhone XS, XS Max, XR and iPad 7th generation[^appsec].",
+        "**Move every iPhone off iOS 18.** Apple's December 2026 iOS 18 update covered only the iPhone XS, XS Max, XR and iPad 7th generation[^appsec].",
         "**Set an Android patch floor you can keep.** Check that your devices get updates first[^byodand], then block patches older than 6 months and tighten toward 90 days.",
         "**Buy for the support period, retire on time.** For phones placed on the EU market since 20 June 2025, makers that issue OS updates must offer them for at least 5 years after the model leaves the market[^eco]. The BSI requires replacing devices that no longer get updates[^bsi]."
       ]
@@ -184,6 +184,11 @@
     }
   ],
   "changes": [
+    {
+      "date": "2027-01-01",
+      "version": "1.2",
+      "text": "Updated the iOS 18 note to Apple's 21 December 2026 update, which still covers only the iPhone XS, XS Max, XR and iPad 7th generation, and moved the Android patch-floor source to the December 2026 bulletin, which still covers Android 14 to 17. Other sources rechecked and unchanged."
+    },
     {
       "date": "2026-11-05",
       "version": "1.1",
@@ -317,7 +322,7 @@
       "id": "appsec",
       "title": "Apple security releases",
       "publisher": "Apple Support",
-      "date": "30 Oct 2026",
+      "date": "21 Dec 2026",
       "url": "https://support.apple.com/en-us/100100"
     },
     {
@@ -343,10 +348,10 @@
     },
     {
       "id": "asb",
-      "title": "Android Security Bulletin, November 2026",
+      "title": "Android Security Bulletin, December 2026",
       "publisher": "Android Open Source Project",
-      "date": "2 Nov 2026",
-      "url": "https://source.android.com/docs/security/bulletin/2026/2026-11-01"
+      "date": "7 Dec 2026",
+      "url": "https://source.android.com/docs/security/bulletin/2026/2026-12-01"
     },
     {
       "id": "gwsgov",
