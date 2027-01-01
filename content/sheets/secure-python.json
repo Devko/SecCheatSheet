@@ -8,7 +8,7 @@
   "short": "Keep pickle-based loaders away from outside data, pass data as arguments instead of code, and move off Python 3.10, unsupported since 1 October 2026.",
   "answer": "Before your next release, move off Python 3.10 and older[^versions], keep pickle-based loaders away from outside data, and run Ruff's `S` rules and `pip-audit` in CI. Judge everything else by whether input stays data: never code, a shell command, SQL text, a template or a path outside the directory you meant.",
   "audience": "Developers and tech leads writing production Python, and the security people who review it",
-  "version": "1.2",
+  "version": "1.3",
   "lastReviewed": "2027-01-01",
   "reviewEveryDays": 30,
   "blocks": [
@@ -105,7 +105,7 @@
       "navTitle": "What changed",
       "items": [
         "**Python 3.10 is end of life.** Support ended on 1 October 2026, and 3.15.0 shipped on 9 October[^versions].",
-        "**A CA compromise reached Python's trust stores.** After October's emSign incident, install certifi 2026.10.19, pip 26.2.2 and uv 0.13.6 or later in every virtual environment, move to Python 3.11.18, 3.12.16, 3.13.18, 3.14.10 or 3.15.2 and rebuild images without cached layers[^emudhra]."
+        "**A CA compromise reached Python's trust stores.** After October's emSign incident, install certifi 2026.10.19, pip 26.2.2 and uv 0.13.6 or later in every virtual environment, move to Python 3.11.18, 3.12.16, 3.13.18, 3.14.10 or 3.15.2 and rebuild images without cached layers[^emudhra]. The PSF rates pip before 26.2.2 critical (CVE-2026-133949)[^secann]."
       ]
     },
     {
@@ -164,6 +164,11 @@
     }
   ],
   "changes": [
+    {
+      "date": "2027-01-01",
+      "version": "1.3",
+      "text": "Added that the PSF rates pip before 26.2.2 critical (CVE-2026-133949)."
+    },
     {
       "date": "2027-01-01",
       "version": "1.2",
