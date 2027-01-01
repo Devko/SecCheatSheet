@@ -169,7 +169,7 @@
     {
       "date": "2027-01-01",
       "version": "1.2",
-      "text": "Aligned two statements with their sources: Citrix's kill commands follow the upgrade for CVE-2025-5349 and CVE-2025-5777 together, and the NCSC says covert networks make static IP blocklists ineffective but does not address country blocking. Ivanti, CISA, Fortinet, M-Trends, DBIR and Google sources re-checked; no new exploited-device guidance since November."
+      "text": "Aligned two statements with their sources: Citrix's kill commands follow the upgrade for CVE-2025-5349 and CVE-2025-5777 together, and the NCSC says covert networks make static IP blocklists ineffective but does not address country blocking. Ivanti, CISA, Fortinet, M-Trends, DBIR and Google sources re-checked. Other source links were opened; not every claim was re-read."
     },
     {
       "date": "2026-11-05",

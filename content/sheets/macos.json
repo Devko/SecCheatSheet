@@ -181,7 +181,7 @@
     {
       "date": "2027-01-01",
       "version": "1.1",
-      "text": "Updated the patch status to the 21 December 2026 releases (macOS 27.3.1, Tahoe 26.7.5, Sequoia 15.8.5, Sonoma 14.8.10), since Sonoma received a fix after the earlier note, and noted that macOS 27.3 locks Accessibility granted by MDM. Other sources rechecked and unchanged."
+      "text": "Updated the patch status to the 21 December 2026 releases (macOS 27.3.1, Tahoe 26.7.5, Sequoia 15.8.5, Sonoma 14.8.10), since Sonoma received a fix after the earlier note, and noted that macOS 27.3 locks Accessibility granted by MDM. Other source links were opened; not every claim was re-read."
     },
     {
       "date": "2026-11-05",

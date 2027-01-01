@@ -189,7 +189,7 @@
     {
       "date": "2027-01-01",
       "version": "1.1",
-      "text": "Reviewed. OAuth 2.1 is still a draft, now at version 18 (11 December 2026). Re-checked the CISA KEV entries cited (Versa, GitLab, SimpleHelp, Langflow, JFrog, LiteLLM); all match. No other changes needed."
+      "text": "Reviewed. OAuth 2.1 is still a draft, now at version 18 (11 December 2026). Re-checked the CISA KEV entries cited (Versa, GitLab, SimpleHelp, Langflow, JFrog, LiteLLM); all match. Other source links were opened; not every claim was re-read."
     },
     {
       "date": "2026-11-04",

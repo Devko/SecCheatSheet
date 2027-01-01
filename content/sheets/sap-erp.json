@@ -8,7 +8,7 @@
   "short": "Patch SAP and Oracle every month, exploited flaws on exposed systems within 72 hours, and keep SAP support packages under 24 months old.",
   "answer": "This month, take every ERP web component that doesn't need to be public off the internet, and apply each month's SAP Security Notes and Oracle patches within the patching sheet's deadlines. Then close the paths inside (RFC gateway, trusted connections, standard users, SAP_ALL in production) and keep the Security Audit Log on and in your SIEM, so someone reviews every emergency and admin session.",
   "audience": "SAP Basis, security and IT teams running SAP ECC, S/4HANA, RISE or BTP, and teams running Oracle or Microsoft ERP systems",
-  "version": "1.1",
+  "version": "1.2",
   "lastReviewed": "2027-01-01",
   "reviewEveryDays": 30,
   "blocks": [
@@ -75,6 +75,7 @@
         "**Oracle EBS, CVE-2025-61882.** Google saw likely zero-day attacks from 9 August 2025 and data theft[^gtigebs]; in KEV since 6 October[^kev].",
         "**Oracle PeopleSoft, CVE-2026-35273.** ShinyHunters exploited it from 27 May 2026, before Oracle's 10 June alert[^gtigps]; in KEV since 12 June[^kev].",
         "**Oracle Payments in EBS, CVE-2026-46817.** An unauthenticated takeover rated 9.8, fixed on 28 May 2026[^oracspu]; in KEV since 15 July[^kev].",
+        "**SAP NetWeaver Enterprise Portal, CVE-2025-42884.** An unauthenticated query-injection flaw; in KEV since 20 November 2026[^kev].",
         "**SAP NetWeaver AS ABAP, CVE-2026-120017.** A SAML2 service provider flaw rated 10.0, fixed by note 3849308 in November 2026[^sapnov26]; in KEV since 16 December, where CISA says it can let an unauthenticated attacker impersonate privileged users[^kev]. Apply the note and review sign-ins since November."
       ]
     },
@@ -142,7 +143,7 @@
       "navTitle": "Changed in 2026",
       "items": [
         "**Oracle patches monthly.** Critical Security Patch Updates, first on 28 May, now fill the months between quarterly updates[^oraalerts].",
-        "**SAP's own npm packages were poisoned.** Malicious CAP database packages and MTA Build Tool versions appeared in April[^sapapr26]. See the supply-chain sheet.",
+        "**November brought four CVSS 10.0 notes.** They cover the Internet Communication Manager, Web Dispatcher, Gateway and the SAML2 service provider[^sapnov26]. Patch internet-facing systems first.",
         "**ECC on RISE until 2035.** Since 13 October, the transition option may run to the end of 2035, with further prerequisites[^transopt]."
       ]
     },
@@ -201,6 +202,11 @@
   "changes": [
     {
       "date": "2027-01-01",
+      "version": "1.2",
+      "text": "Added CVE-2025-42884, in KEV since 20 November 2026, and SAP's four CVSS 10.0 notes of 10 November. Dropped the April npm item, which the supply-chain sheet covers."
+    },
+    {
+      "date": "2027-01-01",
       "version": "1.1",
       "text": "Added the exploited SAP NetWeaver AS ABAP SAML2 flaw CVE-2026-120017 (note 3849308, CVSS 10.0, November Patch Day), which CISA added to KEV on 16 December 2026. Refreshed the KEV catalog version."
     },
@@ -229,13 +235,6 @@
       "publisher": "SAP",
       "date": "checked 5 Nov 2026",
       "url": "https://support.sap.com/en/alm/solution-manager/integrated-tools/system-recommendations.html"
-    },
-    {
-      "id": "sapapr26",
-      "title": "SAP Patch Day, April 2026",
-      "publisher": "SAP Support",
-      "date": "Apr 2026",
-      "url": "https://support.sap.com/en/my-support/knowledge-base/security-notes-news/april-2026.html"
     },
     {
       "id": "sapnov26",

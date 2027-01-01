@@ -6,9 +6,9 @@
   "capability": "exposure/websites",
   "title": "Websites and CMS: who patches your site, and how fast?",
   "short": "Turn on automatic updates and admin MFA, and move off PHP 8.2 and Drupal 10, which lost security support in December 2026.",
-  "answer": "This week, move every site off PHP 8.2 and Drupal 10, which lost security support in December, and patch Drupal core for the exploited flaws CISA added since November. This month, turn on automatic updates for core, plugins and themes, require MFA for every admin, and write down who patches and who restores the site when it is hacked.",
+  "answer": "This week, patch every site: PHP to 8.3.38, 8.4.29 or 8.5.14 and Drupal to 11.4.15, 11.5.1 or 12.0.1, because attackers are exploiting both. This month, move off PHP 8.2 and Drupal 10, which lost security support in December, turn on automatic updates for core, plugins and themes, require MFA for every admin, and write down who patches and who restores the site when it is hacked.",
   "audience": "Marketing, IT and security teams that run company websites and online shops, alone or with an agency or hoster",
-  "version": "1.2",
+  "version": "1.3",
   "lastReviewed": "2027-01-01",
   "reviewEveryDays": 30,
   "blocks": [
@@ -126,8 +126,7 @@
         "**Drupal.** Drupal 7 ended on 5 Jan 2025. Drupal 10 ended on 11 Dec 2026, after 12.0 shipped[^drupalsched].",
         "**TYPO3.** Only v14 and v13 get free fixes[^typo3versions]. v12 lost them on 30 Apr 2026; paid ELTS runs to 30 Apr 2029, or 2030 via a TYPO3 partner[^typo3v12].",
         "**Joomla.** 5.x gets security fixes until 12 Oct 2027, 6.x until 16 Oct 2029[^joomla].",
-        "**WordPress.** Only the newest version is actively supported[^wp714].",
-        "**Shopware.** Its security plugin covers only versions still in support[^swsec]."
+        "**WordPress.** Only the newest version is actively supported[^wp714]."
       ]
     },
     {
@@ -136,10 +135,11 @@
       "title": "What changed in 2026",
       "navTitle": "What changed",
       "items": [
-        "**PHP needed an emergency patch.** On 21 Oct 2026, PHP fixed two critical unauthenticated code execution flaws[^phpsa]. CISA listed both as exploited on 26 Oct[^kev]. Check each site's PHP against its Linux distribution's patched package[^bsiphp].",
+        "**PHP needed an emergency patch.** Two unauthenticated code execution flaws fixed on 21 Oct[^phpsa] are exploited[^kev]; the 17 Dec releases fix more[^phpcl]. Linux distributions ship their own patched packages[^bsiphp].",
         "**WordPress core entered CISA's KEV catalog.** Four core flaws were added from July to November 2026[^kev].",
-        "**Hosting panels were exploited.** CISA lists a cPanel login bypass used in ransomware attacks, and a LiteSpeed cPanel plugin flaw that gave any cPanel user root[^kev].",
-        "**Other platforms too.** CISA added four Drupal core flaws, in May and from 24 November to 17 December, including one that allows remote code execution, and a TYPO3 CMS flaw on 30 November. It also listed flaws in two Joomla extensions in June and July, and three Adobe Commerce flaws since September[^kev]."
+        "**Hosting panels were exploited,** including a cPanel login bypass used in ransomware attacks[^kev].",
+        "**Drupal is under attack.** Attacks on `install.php` began on 19 Nov[^drupal017]: secure the installer. December's fix closes another exploited flaw[^drupal020].",
+        "**Other platforms too.** CISA listed flaws in five Joomla extensions, Adobe Commerce[^kev] and TYPO3: update to 14.3.12, 13.4.40 or 12.4.52 ELTS[^typo3sa]."
       ]
     },
     {
@@ -202,6 +202,11 @@
   "changes": [
     {
       "date": "2027-01-01",
+      "version": "1.3",
+      "text": "Put patching before migration and named the fixed PHP, Drupal and TYPO3 versions. Added the Drupal installer attacks. Corrected an error in version 1.2: CISA lists five exploited Joomla extensions, not two."
+    },
+    {
+      "date": "2027-01-01",
       "version": "1.2",
       "text": "PHP 8.2 and Drupal 10 have now lost security support (Drupal 10 on 11 December, not 9). Added CISA's November and December Drupal core and TYPO3 KEV entries, corrected the Joomla extension count to two, and moved the first action from planning to leaving these versions."
     },
@@ -222,6 +227,34 @@
     }
   ],
   "sources": [
+    {
+      "id": "drupal017",
+      "title": "SA-CORE-2026-017: Drupal installer",
+      "publisher": "Drupal Security Team",
+      "date": "18 Nov 2026",
+      "url": "https://www.drupal.org/sa-core-2026-017"
+    },
+    {
+      "id": "drupal020",
+      "title": "SA-CORE-2026-020: Drupal JSON:API",
+      "publisher": "Drupal Security Team",
+      "date": "16 Dec 2026",
+      "url": "https://www.drupal.org/sa-core-2026-020"
+    },
+    {
+      "id": "phpcl",
+      "title": "PHP 8 ChangeLog",
+      "publisher": "PHP",
+      "date": "17 Dec 2026",
+      "url": "https://www.php.net/ChangeLog-8.php"
+    },
+    {
+      "id": "typo3sa",
+      "title": "TYPO3-CORE-SA-2026-029",
+      "publisher": "TYPO3",
+      "date": "17 Nov 2026",
+      "url": "https://news.typo3.com/security/advisory/typo3-core-sa-2026-029"
+    },
     {
       "id": "wpauto",
       "title": "Plugin and themes auto-updates",
@@ -333,13 +366,6 @@
       "publisher": "TYPO3 docs",
       "date": "checked 5 Nov 2026",
       "url": "https://docs.typo3.org/m/typo3/reference-coreapi/main/en-us/Security/Versions/Index.html"
-    },
-    {
-      "id": "swsec",
-      "title": "Security Plugin",
-      "publisher": "Shopware docs",
-      "date": "checked 5 Nov 2026",
-      "url": "https://developer.shopware.com/docs/guides/hosting/installation-updates/security-plugin.html"
     },
     {
       "id": "bsiphp",

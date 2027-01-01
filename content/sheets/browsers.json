@@ -175,7 +175,7 @@
     {
       "date": "2027-01-01",
       "version": "1.1",
-      "text": "Replaced the Edge browsing-with-Copilot claim: Microsoft moved that page to Copilot Cowork, made AllowBrowsingWithCopilot obsolete and now uses CopilotCoworkToolActionsEnabled and a tenant setting. Other sources rechecked; no other changes needed."
+      "text": "Replaced the Edge browsing-with-Copilot claim: Microsoft moved that page to Copilot Cowork, made AllowBrowsingWithCopilot obsolete and now uses CopilotCoworkToolActionsEnabled and a tenant setting. Other source links were opened; not every claim was re-read."
     },
     {
       "date": "2026-11-05",
