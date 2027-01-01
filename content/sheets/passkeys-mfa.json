@@ -8,8 +8,8 @@
   "short": "Put admins on security keys or passkeys first, then retire SMS, voice and email codes for everyone else.",
   "answer": "Require phishing-resistant sign-in (security keys, passkeys, Windows Hello for Business or certificates) for every admin first, and secure account recovery before you enforce it. Then move each remaining group to the strongest method its devices support, and give SMS, voice and email codes an end date.",
   "audience": "IT and security teams, especially on Microsoft 365 and Microsoft Entra ID",
-  "version": "1.1",
-  "lastReviewed": "2026-11-05",
+  "version": "1.2",
+  "lastReviewed": "2027-01-01",
   "reviewEveryDays": 30,
   "blocks": [
     {
@@ -28,7 +28,7 @@
         },
         {
           "title": "Move everyone else off phishable methods.",
-          "text": "Adversary-in-the-middle phishing relays passwords and MFA codes to the real sign-in page and captures the session cookie. It made up 44.6% of the phishing techniques Microsoft identified from July 2025 to June 2026[^mddr]. Retire SMS, voice and email codes first, then push and app codes."
+          "text": "Adversary-in-the-middle phishing relays passwords and MFA codes to the real sign-in page and captures the session cookie. It made up 44.6% of the phishing techniques Microsoft identified from July 2025 to June 2026[^mddr]. Retire SMS, voice and email codes first, then push and app codes. Microsoft's own SMS and voice codes end on 1 February 2027[^smsretire]."
         },
         {
           "title": "Block legacy authentication.",
@@ -127,7 +127,7 @@
         "**Service accounts.** Move scripts that sign in as users to managed identities or service principals, which mandatory MFA doesn't cover[^mandmfa].",
         "**Emergency access accounts.** Keep at least two, with security keys or certificates that differ from your normal admin methods. Exclude them from blocking policies, alert on every sign-in and test them at least every 90 days[^breakglass].",
         "**Shared devices and mailboxes.** Use security keys on shared PCs, since Windows Hello for Business isn't meant for kiosks with a shared account[^deploy]. Block sign-in for shared mailbox accounts.",
-        "**Guests.** They can't register passkeys in your tenant[^passkeys], so require MFA and decide in cross-tenant access settings which home tenants' MFA you trust."
+        "**Guests.** Guests whose credentials live in your tenant can register passkeys; guests from other tenants can't[^passkeys]. Require MFA and decide in cross-tenant access settings which home tenants' MFA you trust."
       ]
     },
     {
@@ -137,10 +137,8 @@
       "navTitle": "What changed",
       "span": "full",
       "items": [
-        "**Synced passkeys are generally available in Entra ID.** Since March 2026, passkey profiles set the allowed passkey types, attestation and authenticator models per group[^entranew].",
         "**Account recovery with Verified ID is generally available in Entra ID.** Since May 2026[^vidnew], users who have lost every method can recover their account through a government ID check[^verifiedid].",
-        "**The UK NCSC now recommends passkeys wherever a service supports them.** It announced the change in April 2026 and counts FIDO2 sign-in with user verification as MFA[^ncscpasskeys].",
-        "**Azure requires MFA for changes made from scripts and tools.** Enforcement for Azure CLI, PowerShell, SDKs and REST APIs began rolling out in October 2025, and tenants could postpone it until 1 July 2026[^mandmfa]."
+        "**Microsoft retires its own SMS and voice codes.** Passkeys became the Entra default in September 2026. From 1 February 2027 (1 July for Global Administrators and external users), users with only SMS or voice must register a passkey to sign in[^smsretire]."
       ]
     },
     {
@@ -169,6 +167,11 @@
     }
   ],
   "changes": [
+    {
+      "date": "2027-01-01",
+      "version": "1.2",
+      "text": "Added Microsoft's retirement of its own SMS and voice codes (1 February 2027 for most users, 1 July 2027 for Global Administrators and external users) from Microsoft Learn. Corrected the guest rule: guests whose credentials live in your tenant can register passkeys. Dropped the Azure MFA item (over 12 months old) and the synced passkeys GA item, already covered in the Entra ID section, and the NCSC passkeys item, which changes no action."
+    },
     {
       "date": "2026-11-05",
       "version": "1.1",
@@ -285,13 +288,6 @@
       "url": "https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/security-emergency-access"
     },
     {
-      "id": "entranew",
-      "title": "Microsoft Entra releases and announcements",
-      "publisher": "Microsoft Learn",
-      "date": "26 Jun 2026",
-      "url": "https://learn.microsoft.com/en-us/entra/fundamentals/whats-new"
-    },
-    {
       "id": "vidnew",
       "title": "What's new for Microsoft Entra Verified ID",
       "publisher": "Microsoft Learn",
@@ -306,13 +302,6 @@
       "url": "https://learn.microsoft.com/en-us/entra/identity/authentication/concept-authentication-verified-id"
     },
     {
-      "id": "ncscpasskeys",
-      "title": "Passkeys are more secure than traditional ways to log in",
-      "publisher": "NCSC (UK)",
-      "date": "23 Apr 2026",
-      "url": "https://www.ncsc.gov.uk/blogs/passkeys-are-more-secure-than-traditional-ways-to-log-in"
-    },
-    {
       "id": "ncscanti",
       "title": "Avoiding MFA anti-patterns",
       "publisher": "NCSC (UK)",
@@ -325,6 +314,13 @@
       "publisher": "CISA, FBI and partners",
       "date": "updated 29 Jul 2025",
       "url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa23-320a"
+    },
+    {
+      "id": "smsretire",
+      "title": "Passkeys by default and SMS and voice retirement",
+      "publisher": "Microsoft Learn",
+      "date": "updated 23 Dec 2026",
+      "url": "https://learn.microsoft.com/en-us/entra/identity/authentication/concept-sms-voice-retirement"
     }
   ]
 }
