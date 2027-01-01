@@ -8,8 +8,8 @@
   "short": "Exploited and internet-facing: contain in 24 hours, patch within 72.",
   "answer": "If a vulnerability is being exploited and the system is reachable from the internet, contain it within 24 hours and patch within 72. Schedule everything else by exploitation and exposure, not by CVSS score alone.",
   "audience": "IT and security teams of any size",
-  "version": "1.2",
-  "lastReviewed": "2026-11-05",
+  "version": "1.3",
+  "lastReviewed": "2027-01-01",
   "reviewEveryDays": 30,
   "blocks": [
     {
@@ -57,7 +57,7 @@
           "fix": "90d"
         }
       ],
-      "caption": "Log scale. Of the 884 vulnerabilities VulnCheck first saw exploited in 2025, 29% were exploited on or before the day their CVE was published[^vulncheck], so the first tier starts with containment. For comparison, from December 2026 CISA's BOD 26-04 requires US federal agencies to fix the highest-risk cases within 3 days and any other known-exploited flaw within 14 days[^bod2604]; PCI DSS allows 1 month for critical patches[^pci]."
+      "caption": "Log scale. Of the 884 vulnerabilities VulnCheck first saw exploited in 2025, 29% were exploited on or before the day their CVE was published[^vulncheck], so the first tier starts with containment. For comparison, since December 2026 CISA's BOD 26-04 requires US federal agencies to fix the highest-risk cases within 3 days and any other known-exploited flaw within 14 days[^bod2604]; PCI DSS allows 1 month for critical patches[^pci]."
     },
     {
       "type": "ranked",
@@ -117,7 +117,7 @@
       "title": "What changed in 2026",
       "navTitle": "What changed",
       "items": [
-        "**CISA replaced BOD 22-01** with BOD 26-04 in June 2026. From December 2026, federal deadlines depend on exposure, exploitation, automatability and impact, and the highest-risk cases get 3 days[^bod2604].",
+        "**CISA replaced BOD 22-01** with BOD 26-04 in June 2026. Since December 2026, federal deadlines depend on exposure, exploitation, automatability and impact, and the highest-risk cases get 3 days[^bod2604].",
         "**NVD stopped enriching every CVE.** Since April 2026 it prioritizes KEV entries, software the US government uses and critical software[^nvd]. Take severity from the vendor or CNA, and combine it with KEV and EPSS.",
         "**EPSS moved to version 5** on 15 June 2026[^epss]. Recheck any score thresholds you tuned on older versions.",
         "**EU reporting duties for manufacturers started** on 11 September 2026 under the Cyber Resilience Act[^cra]."
@@ -239,6 +239,11 @@
   ],
   "changes": [
     {
+      "date": "2027-01-01",
+      "version": "1.3",
+      "text": "BOD 26-04's Phase III deadline (180 days after 10 June 2026) has now passed, so the sheet says 'since December 2026' instead of 'from'. Updated the KEV count to 1,883 entries on 31 Dec 2026. Other figures rechecked; no other changes."
+    },
+    {
       "date": "2026-11-05",
       "version": "1.2",
       "text": "Stated the scope of the DBIR's 31% figure: breaches with a known initial access vector, excluding errors and misuse."
@@ -299,7 +304,7 @@
       "id": "kev",
       "title": "Known Exploited Vulnerabilities Catalog",
       "publisher": "CISA",
-      "date": "1,766 entries on 30 Oct 2026",
+      "date": "1,883 entries on 31 Dec 2026",
       "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
     },
     {
