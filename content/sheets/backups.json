@@ -191,7 +191,7 @@
     {
       "date": "2027-01-01",
       "version": "1.1",
-      "text": "Added Microsoft Entra Backup and Recovery Premium (preview since 20 November 2026) to what changed. All other sources rechecked; Microsoft 365 Backup claims still match."
+      "text": "Added Microsoft Entra Backup and Recovery Premium (preview since 20 November 2026) to what changed. Microsoft 365 Backup claims still match. Other source links were opened; not every claim was re-read."
     },
     {
       "date": "2026-11-04",

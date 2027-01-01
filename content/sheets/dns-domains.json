@@ -188,7 +188,7 @@
     {
       "date": "2027-01-01",
       "version": "1.3",
-      "text": "Updated the CA/Browser Forum Baseline Requirements source to version 2.3.2 (3 December 2026); the DNSSEC, CAA accounturi and email validation dates it supports are unchanged. Other sources re-checked; no changes needed."
+      "text": "Updated the CA/Browser Forum Baseline Requirements source to version 2.3.2 (3 December 2026); the DNSSEC, CAA accounturi and email validation dates it supports are unchanged. Other source links were opened; not every claim was re-read."
     },
     {
       "date": "2026-11-05",

@@ -182,7 +182,7 @@
     {
       "date": "2027-01-01",
       "version": "1.1",
-      "text": "Added that Microsoft Sentinel is supported only in the Defender portal after 31 March 2027. Retention figures, M-26-14, the CISA reference architecture, LME retirement and Sysmon notes rechecked and unchanged."
+      "text": "Added that Microsoft Sentinel is supported only in the Defender portal after 31 March 2027. Retention figures, M-26-14, the CISA reference architecture and Sysmon notes rechecked and unchanged. Other source links were opened; not every claim was re-read."
     },
     {
       "date": "2026-11-04",
