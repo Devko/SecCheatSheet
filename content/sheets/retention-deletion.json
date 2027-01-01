@@ -6,10 +6,10 @@
   "capability": "data/retention",
   "title": "Retention and deletion: how long must you keep data, and can you prove you deleted the rest?",
   "short": "Give every record type a period (in Germany 10 years for books, 8 for vouchers, 6 for letters) and delete whatever has expired each January.",
-  "answer": "By January 2027, write a retention schedule that gives every record type a reason, a period and a start event, and set Microsoft 365, Google Workspace and your business systems to delete automatically when the period ends. Keep data past its period only under a documented hold, and make sure backups and other hidden copies run out on the same schedule.",
+  "answer": "This quarter, write a retention schedule that gives every record type a reason, a period and a start event, and set Microsoft 365, Google Workspace and your business systems to delete automatically when the period ends. Keep data past its period only under a documented hold, and make sure backups and other hidden copies run out on the same schedule.",
   "audience": "IT, security, data protection and compliance leads in EU organizations, especially in Germany, on Microsoft 365 or Google Workspace",
-  "version": "1.1",
-  "lastReviewed": "2026-11-05",
+  "version": "1.2",
+  "lastReviewed": "2027-01-01",
   "reviewEveryDays": 30,
   "blocks": [
     {
@@ -213,6 +213,11 @@
     }
   ],
   "changes": [
+    {
+      "date": "2027-01-01",
+      "version": "1.2",
+      "text": "Changed the answer's deadline from \"By January 2027\", which has arrived, to \"This quarter\". No source changed."
+    },
     {
       "date": "2026-11-05",
       "version": "1.1",
