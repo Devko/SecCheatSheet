@@ -8,7 +8,7 @@
   "short": "Put admins on security keys or passkeys first, then retire SMS, voice and email codes for everyone else.",
   "answer": "Require phishing-resistant sign-in (security keys, passkeys, Windows Hello for Business or certificates) for every admin first, and secure account recovery before you enforce it. Then move each remaining group to the strongest method its devices support, and give SMS, voice and email codes an end date.",
   "audience": "IT and security teams, especially on Microsoft 365 and Microsoft Entra ID",
-  "version": "1.2",
+  "version": "1.3",
   "lastReviewed": "2027-01-01",
   "reviewEveryDays": 30,
   "blocks": [
@@ -138,7 +138,7 @@
       "span": "full",
       "items": [
         "**Account recovery with Verified ID is generally available in Entra ID.** Since May 2026[^vidnew], users who have lost every method can recover their account through a government ID check[^verifiedid].",
-        "**Microsoft retires its own SMS and voice codes.** Passkeys became the Entra default in September 2026. From 1 February 2027 (1 July for Global Administrators and external users), users with only SMS or voice must register a passkey to sign in[^smsretire]."
+        "**Microsoft retires its own SMS and voice codes.** Passkeys became the Entra default in September 2026. From 1 February 2027 (1 July for Global Administrators and external users), users with only SMS or voice must register a passkey to sign in, unless you contract your own telephony provider[^smsretire]."
       ]
     },
     {
@@ -167,6 +167,11 @@
     }
   ],
   "changes": [
+    {
+      "date": "2027-01-01",
+      "version": "1.3",
+      "text": "Added the exception to Microsoft's SMS and voice retirement: you can contract your own telephony provider."
+    },
     {
       "date": "2027-01-01",
       "version": "1.2",
