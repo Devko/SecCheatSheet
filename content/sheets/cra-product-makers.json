@@ -8,8 +8,8 @@
   "short": "Report exploited flaws within 24 hours now, and give every product a risk assessment, SBOM, support period and CE marking by 11 December 2027.",
   "answer": "Be ready now to report an actively exploited vulnerability or severe incident in any product on the EU market within 24 hours. Before 11 December 2027, give every product a class, a support period, a risk assessment, an SBOM and technical documentation, so it can carry the CE marking.",
   "audience": "Companies that make, import or distribute hardware or software sold in the EU, and open-source stewards",
-  "version": "1.0",
-  "lastReviewed": "2026-11-05",
+  "version": "1.1",
+  "lastReviewed": "2027-01-01",
   "reviewEveryDays": 30,
   "blocks": [
     {
@@ -78,7 +78,7 @@
         "**Important, class I.** 19 categories, such as identity and access management, browsers, password managers, antivirus, VPNs, operating systems, routers and smart home security products. Self-assess only by fully applying a cited harmonized standard, common specification or EU certificate at level substantial; otherwise use a notified body[^cra].",
         "**Important, class II.** Hypervisors, container runtimes, firewalls, intrusion detection and prevention systems and tamper-resistant chips. Always third party[^cra].",
         "**Critical.** Hardware security boxes, smart meter gateways and smartcards: EU certification where a delegated act requires it, otherwise as class II[^cra]. The class of the whole product counts, not that of its components[^guide].",
-        "**Check which standards are cited.** Only standards cited in the Official Journal give presumption of conformity[^cra]. ETSI's approval of its 17 product-specific drafts ends between mid-September and mid-November 2026, by product[^etsi]."
+        "**Check which standards are cited.** Only standards cited in the Official Journal give presumption of conformity[^cra]. ETSI's approval of its 17 product-specific drafts was due to end between mid-September and mid-November 2026, by vertical[^etsi]."
       ]
     },
     {
@@ -184,8 +184,8 @@
       "span": "full",
       "items": [
         "**Reporting went live on 11 September.** ENISA's platform is English only, has no API yet, and its 72-hour counter can show reports overdue early[^srpfaq].",
-        "**Draft Commission guidance, 27 July.** It explains scope, open source, substantial modification and support periods, and isn't binding[^guide].",
-        "**Germany is naming the BSI.** A bill the Bundestag passed on 15 October would make it market surveillance authority[^bthib][^brdrs].",
+        "**Commission guidance, 27 July.** Final since 17 November, it explains scope, open source, substantial modification and support periods, and isn't binding[^guide].",
+        "**Germany is naming the BSI.** The Bundestag passed an act on 15 October and the Bundesrat on 20 November making it market surveillance authority[^brdrs][^bregde].",
         "**Radio equipment moves to the CRA.** The radio equipment cybersecurity delegated act is repealed from 11 December 2027[^dr339]."
       ]
     },
@@ -225,6 +225,11 @@
   ],
   "changes": [
     {
+      "date": "2027-01-01",
+      "version": "1.1",
+      "text": "Commission guidance is now final (C/2026/6013, 17 November 2026) and replaces the draft source. The Bundesrat passed the German CRA act on 20 November. ETSI's approval window has closed."
+    },
+    {
       "date": "2026-11-05",
       "version": "1.0",
       "text": "Published after a copy edit and a source-by-source fact check, which confirmed the small-maker fines exemption in the July 2025 corrigendum, added component due diligence, a non-public SBOM and the Bundestag's 15 October vote, and separated BSI recommendations from CRA duties."
@@ -252,10 +257,10 @@
     },
     {
       "id": "guide",
-      "title": "Draft Commission guidance on the application of the CRA, annex to C(2026) 5252",
+      "title": "Commission guidance on the CRA, C/2026/6013",
       "publisher": "European Commission",
-      "date": "27 Jul 2026",
-      "url": "https://ec.europa.eu/newsroom/dae/redirection/document/131456"
+      "date": "17 Nov 2026",
+      "url": "https://ec.europa.eu/newsroom/dae/redirection/document/131455"
     },
     {
       "id": "ir2392",
@@ -307,18 +312,18 @@
       "url": "https://www.etsi.org/newsroom/press-releases/etsi-launches-approval-process-for-17-european-standards-supporting-the-cyber-resilience-act/"
     },
     {
-      "id": "bthib",
-      "title": "Ausschuss billigt Gesetzentwurf zu Cyberresilienz-Verordnung",
-      "publisher": "Deutscher Bundestag",
-      "date": "14 Oct 2026",
-      "url": "https://www.bundestag.de/1224738"
-    },
-    {
       "id": "brdrs",
       "title": "Gesetzesbeschluss zur Cyberresilienz-Verordnung, Drucksache 621/26",
       "publisher": "Bundesrat",
       "date": "30 Oct 2026",
       "url": "https://dserver.bundestag.de/brd/2026/0621-26.pdf"
+    },
+    {
+      "id": "bregde",
+      "title": "Cyberresilienz: Bundesrat beschließt",
+      "publisher": "Die Bundesregierung",
+      "date": "20 Nov 2026",
+      "url": "https://www.bundesregierung.de/breg-de/service/fragen-und-anworten/cyberresilienz-2426502"
     },
     {
       "id": "dr339",

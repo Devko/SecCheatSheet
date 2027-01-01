@@ -8,8 +8,8 @@
   "short": "Name one accountable person for each of six core security processes and fit the whole operating model on two pages.",
   "answer": "This quarter, write down on two pages who decides, who does the work and who checks it for six core processes, from patching to exceptions, and have management approve it. Buy the work wherever that is cheaper, but keep decisions, risk acceptance and supplier oversight with your own named people.",
   "audience": "Heads of security and CISOs, IT leads who own security, and the managing directors they report to",
-  "version": "1.0",
-  "lastReviewed": "2026-11-05",
+  "version": "1.1",
+  "lastReviewed": "2027-01-01",
   "reviewEveryDays": 30,
   "blocks": [
     {
@@ -210,6 +210,11 @@
   ],
   "changes": [
     {
+      "date": "2027-01-01",
+      "version": "1.1",
+      "text": "Reviewed; no changes needed. Corrected the ENISA source title to name guidance v1.0 and mapping table v1.2. Checked that no NIS2 or 2024/2690 amendment affects the advice."
+    },
+    {
       "date": "2026-11-05",
       "version": "1.0",
       "text": "Published after a copy edit and a source-by-source fact check, which labeled every Regulation 2024/2690 rule as applying to digital providers, quoted the IIA's July 2026 position on the three lines exactly and narrowed the NCSC sourcing advice to SOCs."
@@ -246,7 +251,7 @@
       "id": "bsifaq",
       "title": "Fragen und Antworten zu NIS-2",
       "publisher": "BSI",
-      "date": "checked 5 Nov 2026",
+      "date": "checked 1 Jan 2027",
       "url": "https://www.bsi.bund.de/DE/Themen/Regulierte-Wirtschaft/NIS-2-regulierte-Unternehmen/NIS-2-FAQ/NIS-2-FAQ-allgemein/FAQ-zu-NIS-2.html"
     },
     {
@@ -258,7 +263,7 @@
     },
     {
       "id": "enisatig",
-      "title": "NIS2 technical implementation guidance and mapping table v1.2",
+      "title": "NIS2 technical implementation guidance v1.0 and mapping table v1.2",
       "publisher": "ENISA",
       "date": "26 Jun 2025",
       "url": "https://www.enisa.europa.eu/publications/nis2-technical-implementation-guidance"
@@ -323,7 +328,7 @@
       "id": "owaspsc",
       "title": "Security Champions Guide",
       "publisher": "OWASP",
-      "date": "checked 5 Nov 2026",
+      "date": "checked 1 Jan 2027",
       "url": "https://securitychampions.owasp.org/"
     },
     {

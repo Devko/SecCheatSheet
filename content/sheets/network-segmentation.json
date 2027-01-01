@@ -8,8 +8,8 @@
   "short": "Wall off management and backups first, block SMB and RDP between workstations, and scan from a user laptop every quarter.",
   "answer": "This quarter, move hypervisor, backup and device management into a zone reachable only from admin workstations, and block SMB, RDP and WinRM between workstations with the host firewall. Then put a default-deny firewall between users and servers one zone at a time, and count a rule as working only once you have tested it from a user's laptop.",
   "audience": "IT and network teams with flat or lightly segmented office networks, on-premises servers, some cloud and, in some cases, OT or building systems",
-  "version": "1.1",
-  "lastReviewed": "2026-11-05",
+  "version": "1.2",
+  "lastReviewed": "2027-01-01",
   "reviewEveryDays": 30,
   "blocks": [
     {
@@ -181,6 +181,11 @@
   ],
   "changes": [
     {
+      "date": "2027-01-01",
+      "version": "1.2",
+      "text": "Reviewed; no changes needed."
+    },
+    {
       "date": "2026-11-05",
       "version": "1.1",
       "text": "Reviewed for company readers: laptop firewall rules are set from Intune or Group Policy."
@@ -292,7 +297,7 @@
       "id": "azout",
       "title": "Default outbound access in Azure",
       "publisher": "Microsoft Learn",
-      "date": "24 Jul 2026",
+      "date": "16 Dec 2026",
       "url": "https://learn.microsoft.com/en-us/azure/virtual-network/ip-services/default-outbound-access"
     },
     {

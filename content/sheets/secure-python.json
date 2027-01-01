@@ -8,8 +8,8 @@
   "short": "Keep pickle-based loaders away from outside data, pass data as arguments instead of code, and move off Python 3.10, unsupported since 1 October 2026.",
   "answer": "Before your next release, move off Python 3.10 and older[^versions], keep pickle-based loaders away from outside data, and run Ruff's `S` rules and `pip-audit` in CI. Judge everything else by whether input stays data: never code, a shell command, SQL text, a template or a path outside the directory you meant.",
   "audience": "Developers and tech leads writing production Python, and the security people who review it",
-  "version": "1.1",
-  "lastReviewed": "2026-11-05",
+  "version": "1.2",
+  "lastReviewed": "2027-01-01",
   "reviewEveryDays": 30,
   "blocks": [
     {
@@ -81,7 +81,7 @@
         "**`subprocess.run(cmd, shell=True)`.** With a shell, quoting is your job[^subprocess]. Pass a list such as `[\"convert\", src, dst]` without `shell=True`[^subprocess], and put `--` before values that may start with a dash, which programs read as options.",
         "**SQL in f-strings, `%` or `.format()`.** Pass values as parameters (`%s` in psycopg) or in a Python 3.14 `t\"...\"` string, which psycopg 3.3 parameterizes; an `f` in its place pastes values into the SQL[^psycopg]. In Django, never unpack a user-supplied dict with `**` into QuerySet methods: that still allowed SQL injection in February 2026[^djfeb].",
         "**Templates built from user input.** `render_template_string()` or `from_string()` on user text can lead to remote code execution[^owaspssti]. Pass input as variables to fixed template files, and set `autoescape=select_autoescape()`, since Jinja doesn't escape by default[^jinjaapi].",
-        "**`tarfile.extractall()`.** Pass `filter=\"data\"` before Python 3.14, which made it the default[^tarfile]. It isn't a sandbox: from June to October 2026 the PSF published seven advisories for archives that got past the filters[^secann]. Extract into a new empty directory with OS-level limits[^tarfile].",
+        "**`tarfile.extractall()`.** Pass `filter=\"data\"` before Python 3.14, which made it the default[^tarfile]. It isn't a sandbox: from June to October 2026 the PSF published seven advisories for archives that got past the filters, and another on 23 November for Windows drive-relative paths[^secann]. Extract into a new empty directory with OS-level limits[^tarfile].",
         "**`os.path.join(base, name)` and `Path(base) / name`.** An absolute `name` discards `base`[^pathlib]. Resolve the result, then check `is_relative_to(base.resolve())`; on unresolved paths that check ignores `..`[^pathlib].",
         "**`requests.get(url)` without `timeout=`, or with `verify=False`.** Requests never times out unless told to, and `verify=False` accepts any certificate. It trusts the CA list in `certifi`, so keep certifi updated[^reqadv].",
         "**`assert` for checks.** `python -O` and `PYTHONOPTIMIZE=1` skip asserts; aiohttp's POST parsing could then loop forever (CVE-2025-69227)[^aiohttpassert]. Raise exceptions for permission and input checks."
@@ -164,6 +164,11 @@
     }
   ],
   "changes": [
+    {
+      "date": "2027-01-01",
+      "version": "1.2",
+      "text": "Added the 23 November tarfile filter advisory (Windows drive-relative paths). Other checked minimum versions (Python 3.11.18 to 3.15.2, pip 26.2.2, certifi 2026.10.19) still hold."
+    },
     {
       "date": "2026-11-05",
       "version": "1.1",

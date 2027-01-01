@@ -8,8 +8,8 @@
   "short": "Subscribe to CERT-Bund, the KEV catalogs and your vendors' advisories, and give every warning that matches your inventory an owner and a decision within one working day, the same day if it is exploited and exposed.",
   "answer": "This month, write down the products, suppliers and sector you need warnings about, and subscribe to the free sources that cover them: CERT-Bund's WID, CISA's and ENISA's catalogs of exploited vulnerabilities and your vendors' advisories. Give every warning that matches your inventory an owner and a decision (patch, block, hunt or detect) within one working day, or the same day if it is exploited and exposed, and judge your intelligence by the actions it produced, not by what you read.",
   "audience": "IT and security teams in EU organizations of any size, many in Germany, from teams without analysts to those with a small SOC",
-  "version": "1.1",
-  "lastReviewed": "2026-11-05",
+  "version": "1.2",
+  "lastReviewed": "2027-01-01",
   "reviewEveryDays": 30,
   "blocks": [
     {
@@ -83,7 +83,7 @@
       "navTitle": "Free sources",
       "items": [
         "**CERT-Bund's WID.** Short advisories for organizations on the portal and by RSS[^wid], and a CSAF feed for automated matching[^widcsaf].",
-        "**CISA KEV and ENISA's EU KEV.** KEV lists 1,768 exploited vulnerabilities[^kev], EU KEV those confirmed exploited against EU entities[^enisavs].",
+        "**CISA KEV and ENISA's EU KEV.** KEV lists 1,883 exploited vulnerabilities[^kev], EU KEV those confirmed exploited against EU entities[^enisavs].",
         "**Vendor advisories** for every product on your list. NIS2's rules for digital providers name suppliers as a channel to monitor[^nis2ir].",
         "**The BSI-Portal and the ACS.** Participants get BSI security notices (BITS), warnings and daily and monthly situation reports[^acsportal].",
         "**Microsoft Defender threat analytics.** Reports show exposed devices and recommended actions, with any Defender license except Endpoint P1[^msta].",
@@ -131,7 +131,7 @@
       "title": "What changed in 2026",
       "navTitle": "What changed",
       "items": [
-        "**The ACS moved into the BSI-Portal in January 2026.** Existing participants must re-register there, with an ELSTER company login, by 31 January 2027 or lose their participation[^acsportal].",
+        "**The ACS moved into the BSI-Portal in January 2026.** Participants registered the old way must re-register there, with an ELSTER-based company account, by 30 June 2028 or lose their participation[^acsterms]. The 31 January 2027 date now applies only to INSI status[^acsterms].",
         "**ATT&CK v19 split Defense Evasion** into Stealth and Defense Impairment in April[^attack19]. Re-tag your rules. v20 added AI techniques in October[^attack20].",
         "**EU KEV will add manufacturers' reports.** The CRA has required them since 11 September 2026[^enisavs]."
       ]
@@ -195,6 +195,11 @@
   ],
   "changes": [
     {
+      "date": "2027-01-01",
+      "version": "1.2",
+      "text": "Corrected the ACS re-registration deadline: it is 30 June 2028 for participants registered the old way, and 31 January 2027 now applies only to INSI status (ACS notice of 17 December 2026). Updated the KEV count to 1,883."
+    },
+    {
       "date": "2026-11-05",
       "version": "1.1",
       "text": "Reviewed for company readers: small teams outside Germany now ask their national CERT what it shares with companies, since some CERT communities serve only public bodies."
@@ -247,6 +252,13 @@
       "url": "https://www.allianz-fuer-cybersicherheit.de/Webs/ACS/DE/Home/_/infos/20260106_BSI-Portal.html"
     },
     {
+      "id": "acsterms",
+      "title": "Aktualisierte Teilnahmebedingungen der Allianz für Cyber-Sicherheit",
+      "publisher": "BSI / ACS",
+      "date": "17 Dec 2026",
+      "url": "https://www.allianz-fuer-cybersicherheit.de/Webs/ACS/DE/Home/_/infos/20261217_Teilnahmebedingungen.html"
+    },
+    {
       "id": "bsig",
       "title": "BSIG §§ 5, 6 and 30",
       "publisher": "BMJV",
@@ -264,7 +276,7 @@
       "id": "kev",
       "title": "KEV catalog (JSON feed)",
       "publisher": "CISA",
-      "date": "version 2026.11.04",
+      "date": "version 2026.12.31",
       "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json"
     },
     {
@@ -306,7 +318,7 @@
       "id": "misp",
       "title": "MISP",
       "publisher": "MISP Project",
-      "date": "2.5.50, 9 Oct 2026",
+      "date": "3.0.1, 18 Dec 2026",
       "url": "https://www.misp-project.org/"
     },
     {

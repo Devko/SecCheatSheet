@@ -8,8 +8,8 @@
   "short": "Back each questionnaire answer with evidence, call the insurer before any responder and read five clauses before renewal.",
   "answer": "Before your next renewal, check every questionnaire answer against your systems and keep the evidence, because a wrong answer can cost you the cover. Then read the wording on war, provider outages, ransom, payment fraud and fines, and set the limits and the indemnity period from your measured recovery time.",
   "audience": "IT, security, finance and risk leads in EU organizations buying, renewing or claiming on cyber insurance, especially in Germany",
-  "version": "1.0",
-  "lastReviewed": "2026-11-05",
+  "version": "1.1",
+  "lastReviewed": "2027-01-01",
   "reviewEveryDays": 30,
   "blocks": [
     {
@@ -109,7 +109,7 @@
       "items": [
         "**BaFin restated its ransom insurance rules.** The 1 April 2026 circular keeps the conditions: cover bundled only with cyber insurance, for a year at most, with duties to keep it secret and report to the police[^bafinrs].",
         "**Fines in Germany: assume no cover.** Aon and A&O Shearman advise this until the law is clarified; defense costs can be covered[^aon].",
-        "**Cover may tighten.** EU supervisors warn of stricter underwriting and more exclusions[^esas]; firms that can't fix flaws may become less insurable[^fsi]."
+        "**Cover may tighten.** EU supervisors warn that frequent, severe AI-enabled attacks could raise insurers' claims and accumulation risks[^esas]; firms that can't fix flaws may become less insurable[^fsi]."
       ],
       "span": "full"
     },
@@ -210,6 +210,11 @@
     }
   ],
   "changes": [
+    {
+      "date": "2027-01-01",
+      "version": "1.1",
+      "text": "Corrected the ESAs claim: their autumn 2026 update warns that AI-enabled cyberattacks could raise insurers' claims and accumulation risks; it does not mention stricter underwriting or more exclusions. Other sources re-checked (BaFin circular unchanged); no new developments."
+    },
     {
       "date": "2026-11-05",
       "version": "1.0",

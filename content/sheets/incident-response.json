@@ -8,8 +8,8 @@
   "short": "Check today that your audit log is on; in an incident, isolate rather than wipe and export the logs within the first hours.",
   "answer": "This month, confirm that Microsoft 365 auditing is on, keep sign-in logs for at least a year and agree who leads, who decides and whom you call. When something looks wrong, isolate accounts and devices without wiping them, export the logs in the first hours and, if the GDPR requires it, notify within 72 hours[^edpb].",
   "audience": "IT and security teams in small and mid-size organizations without a 24/7 SOC, many on Microsoft 365 and Entra ID",
-  "version": "1.1",
-  "lastReviewed": "2026-11-05",
+  "version": "1.2",
+  "lastReviewed": "2027-01-01",
   "reviewEveryDays": 30,
   "blocks": [
     {
@@ -56,7 +56,7 @@
         },
         {
           "title": "Isolate first, and don't wipe.",
-          "text": "Disconnecting a system preserves evidence that shutting it down can lose, though shutting down may halt active processes[^ncscrec]. Defender for Endpoint, including Plan 1, isolates a device but keeps it connected to Defender, and lifts isolation after seven days[^mde]. Stop backup jobs and protect the backups from further changes[^bsitop12]."
+          "text": "Disconnecting a system preserves evidence that shutting it down can lose, though shutting down may halt active processes[^ncscrec]. Defender for Endpoint, including Plan 1, isolates a device but keeps it connected to Defender. Only isolation triggered by automatic attack disruption lifts itself after seven days[^mde]; lift a manual one yourself. Stop backup jobs and protect the backups from further changes[^bsitop12]."
         },
         {
           "title": "Export the logs now.",
@@ -161,6 +161,11 @@
     }
   ],
   "changes": [
+    {
+      "date": "2027-01-01",
+      "version": "1.2",
+      "text": "Corrected the Defender for Endpoint isolation note: only isolation triggered by automatic attack disruption lifts itself after seven days, not manual isolation (Microsoft Learn, respond-machine-alerts). Other sources re-checked; no other changes needed."
+    },
     {
       "date": "2026-11-05",
       "version": "1.1",

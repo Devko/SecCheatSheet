@@ -8,8 +8,8 @@
   "short": "Give every service account, app secret and API key an owner and a rotation date, and cap Entra app secrets at 180 days.",
   "answer": "Within 90 days, list every service account, app registration, API key and token with an owner and a rotation date, and block or cap new secrets in policy. Then replace each static secret with a managed identity or federation wherever the platform supports it, and rotate the rest on a schedule your policies enforce.",
   "audience": "IT, cloud and security teams on Microsoft 365, Azure, AWS or Google Cloud, with or without on-premises Active Directory",
-  "version": "1.1",
-  "lastReviewed": "2026-11-05",
+  "version": "1.2",
+  "lastReviewed": "2027-01-01",
   "reviewEveryDays": 30,
   "blocks": [
     {
@@ -73,7 +73,7 @@
       "items": [
         "**Azure: managed identities.** Where an app registration is unavoidable, use a managed identity as its federated credential[^mi].",
         "**Into Entra: federated credentials.** They accept tokens from GitHub Actions, Kubernetes, Google Cloud, AWS and SPIFFE[^wif].",
-        "**Into AWS: roles.** From outside AWS, use IAM Roles Anywhere with an X.509 certificate, or `AssumeRoleWithWebIdentity`[^awsbp].",
+        "**Into AWS: roles.** From outside AWS, use IAM Roles Anywhere with an X.509 certificate, or `AssumeRoleWithWebIdentity`[^awsbp]. **Out of AWS:** outbound federation issues short-lived tokens instead of stored API keys[^awsout].",
         "**Into Google Cloud: Workload Identity Federation.** Then block key creation; organizations created before 3 May 2024 may not block it by default[^gcpbase].",
         "**Secrets that must stay: your platform's store.** Key Vault, AWS Secrets Manager or Google Secret Manager, each with a rotation schedule. Key Vault can trigger rotation 30 days before expiry[^akvrot]. Encryption keys are in the encryption sheet.",
         "**Self-hosted stores: check the license.** HashiCorp Vault's Business Source License allows internal production use, but not a competing hosted or embedded paid offering[^vaultlic]. OpenBao, a fork managed by the Linux Foundation's OpenSSF[^openbao], uses the open-source MPL 2.0[^baolic]."
@@ -127,9 +127,8 @@
       "title": "What changed in 2026",
       "navTitle": "What changed",
       "items": [
-        "**Agents got their own identities.** Entra Agent ID became generally available in April 2026, and Lifecycle Workflows can hand sponsorship to a leaver's manager[^entranew]. Entra security features for agents need Agent 365[^agentid].",
-        "**CISA set credential limits.** ScubaGear 2.0 recommends app secrets of up to 180 days and certificates up to 365 (enter 181 and 366)[^scuba].",
-        "**AWS federates outward.** Since November 2025, workloads can use short-lived tokens instead of stored API keys for external services[^awsout]."
+        "**Agents got their own identities.** Entra Agent ID became generally available in April 2026. Lifecycle Workflows can hand sponsorship to a leaver's manager, and since November 2026 a lifecycle policy can disable agent identities inactive for 60 days[^entranew]. Entra security features for agents need Microsoft 365 E7 or Agent 365[^agentid].",
+        "**CISA set credential limits.** ScubaGear 2.0 recommends app secrets of up to 180 days and certificates up to 365 (enter 181 and 366)[^scuba]."
       ]
     },
     {
@@ -186,6 +185,11 @@
   ],
   "changes": [
     {
+      "date": "2027-01-01",
+      "version": "1.2",
+      "text": "Added Entra's November 2026 lifecycle policy for agent identities and the Microsoft 365 E7 licence route; moved AWS outbound federation out of 'What changed' because it is over 12 months old. Sources rechecked; no other changes."
+    },
+    {
       "date": "2026-11-05",
       "version": "1.1",
       "text": "Noted that Microsoft's pages disagree on licensing for app management policies; the sheet now attributes 'free' to Microsoft's FAQ."
@@ -227,7 +231,7 @@
     {"id": "wlfaq", "title": "Frequently asked questions about Microsoft Entra Workload ID", "publisher": "Microsoft Learn", "date": "18 Mar 2025", "url": "https://learn.microsoft.com/en-us/entra/workload-id/workload-identities-faqs"},
     {"id": "wlca", "title": "Conditional Access for workload identities", "publisher": "Microsoft Learn", "date": "24 Mar 2026", "url": "https://learn.microsoft.com/en-us/entra/identity/conditional-access/workload-identity"},
     {"id": "entranew", "title": "Microsoft Entra releases and announcements", "publisher": "Microsoft Learn", "date": "26 Jun 2026", "url": "https://learn.microsoft.com/en-us/entra/fundamentals/whats-new"},
-    {"id": "agentid", "title": "What is Microsoft Entra Agent ID?", "publisher": "Microsoft Learn", "date": "14 Apr 2026", "url": "https://learn.microsoft.com/en-us/entra/agent-id/what-is-microsoft-entra-agent-id"},
+    {"id": "agentid", "title": "What is Microsoft Entra Agent ID?", "publisher": "Microsoft Learn", "date": "updated 8 Dec 2026", "url": "https://learn.microsoft.com/en-us/entra/agent-id/what-is-microsoft-entra-agent-id"},
     {"id": "awsout", "title": "Federating AWS identities to external services (IAM User Guide)", "publisher": "AWS", "date": "checked 5 Nov 2026", "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers_outbound.html"},
     {"id": "amp", "title": "Microsoft Entra application management policy API overview", "publisher": "Microsoft Learn", "date": "13 Sep 2024", "url": "https://learn.microsoft.com/en-us/graph/api/resources/applicationauthenticationmethodpolicy"},
     {"id": "gg", "title": "The State of Secrets Sprawl 2026 (vendor research report)", "publisher": "GitGuardian", "date": "2026", "url": "https://www.gitguardian.com/state-of-secrets-sprawl-report-2026"}

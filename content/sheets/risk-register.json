@@ -8,8 +8,8 @@
   "short": "Keep 20 to 50 risks with business owners, and let no accepted risk or exception run past 12 months.",
   "answer": "This quarter, build a register of 20 to 50 risks, each tied to a service on your asset list and owned by a business owner, and have management approve who may accept which risk and for how long. Review the top ten with management every quarter, and give every accepted risk and policy exception an end date no more than 12 months out.",
   "audience": "Heads of security, CISOs and IT leads who keep the risk register, and the managing directors and business owners who accept risks, especially in EU organizations with NIS2, BSIG or DORA duties",
-  "version": "1.0",
-  "lastReviewed": "2026-11-05",
+  "version": "1.1",
+  "lastReviewed": "2027-01-01",
   "reviewEveryDays": 30,
   "blocks": [
     {
@@ -196,6 +196,11 @@
     }
   ],
   "changes": [
+    {
+      "date": "2027-01-01",
+      "version": "1.1",
+      "text": "Reviewed; no changes needed. NIST IR 8286 Rev. 1 series, BSI-Standard 300-1 and the O-RA 2.1 standard are still current."
+    },
     {
       "date": "2026-11-05",
       "version": "1.0",

@@ -8,8 +8,8 @@
   "short": "Make new package versions wait 3 days, lock every GitHub Action to a commit and publish without long-lived tokens.",
   "answer": "This month, make new package versions wait three days before they install, lock every GitHub Action to a commit and replace long-lived publishing and cloud tokens with trusted publishing and OIDC. Judge every other control by whether it keeps credentials away from code you didn't write, or tells you within an hour where a bad version ran.",
   "audience": "Development, platform and DevOps teams that build and ship software, including small teams on GitHub",
-  "version": "1.2",
-  "lastReviewed": "2026-11-05",
+  "version": "1.3",
+  "lastReviewed": "2027-01-01",
   "reviewEveryDays": 30,
   "blocks": [
     {
@@ -90,7 +90,7 @@
         "**Attacks moved into CI and release workflows.** Trivy's compromise spread through retagged actions in March[^trivy]. Mini Shai-Hulud scraped runner memory for identity tokens and swapped them for npm trusted-publisher tokens[^mitre]. In May CISA reported that a poisoned VS Code extension update led to theft of GitHub's internal repositories[^cisanx].",
         "**Safer defaults shipped.** npm 12 blocks dependency install scripts and git and URL dependencies[^npm12][^npmconfig], and since July Dependabot waits three days before version updates[^dbdefault].",
         "**GitHub Actions got lockfiles.** Since 28 October, `.github/workflows/actions.lock` pins actions to commits on Free, Team and Enterprise Cloud plans, and a **Require lockfile** policy enforces it[^lockga].",
-        "**npm is closing the token route.** Stage-only tokens hold a release until a maintainer approves it with 2FA, and npm aims to end direct publishing with bypass-2FA tokens in January 2027[^npmstage]."
+        "**npm is closing the token route.** Stage-only tokens hold a release until a maintainer approves it with 2FA, and npm plans to end direct publishing with bypass-2FA tokens on 28 February 2027[^npmfeb]."
       ]
     },
     {
@@ -150,6 +150,11 @@
     }
   ],
   "changes": [
+    {
+      "date": "2027-01-01",
+      "version": "1.3",
+      "text": "npm's end of direct publishing with bypass-2FA tokens moved to 28 February 2027 (GitHub, 14 Dec 2026)."
+    },
     {
       "date": "2026-11-05",
       "version": "1.2",
@@ -327,11 +332,11 @@
       "url": "https://github.blog/changelog/2026-10-28-github-actions-workflow-lockfiles-are-generally-available/"
     },
     {
-      "id": "npmstage",
-      "title": "Stage-only npm tokens for safer automation",
-      "publisher": "GitHub Changelog",
-      "date": "18 Sep 2026",
-      "url": "https://github.blog/changelog/2026-09-18-stage-only-npm-tokens-for-safer-automation"
+      "id": "npmfeb",
+      "title": "npm ending bypass-2FA direct publishing on Feb 28, 2027",
+      "publisher": "GitHub",
+      "date": "14 Dec 2026",
+      "url": "https://github.blog/changelog/2026-12-14-npm-ending-bypass-2fa-direct-publishing-feb-28-2027-whats-next-ga/"
     },
     {
       "id": "envs",

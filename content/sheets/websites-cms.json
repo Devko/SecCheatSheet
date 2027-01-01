@@ -5,11 +5,11 @@
   "order": 48,
   "capability": "exposure/websites",
   "title": "Websites and CMS: who patches your site, and how fast?",
-  "short": "Turn on automatic updates and admin MFA, and leave PHP 8.2 and Drupal 10 before support ends in December 2026.",
-  "answer": "This week, get every site's PHP patched for October's exploited flaws. This month, turn on automatic updates for core, plugins and themes, require MFA for every admin, plan the move off PHP 8.2 and Drupal 10, which lose support in December, and write down who patches and who restores the site when it is hacked.",
+  "short": "Turn on automatic updates and admin MFA, and move off PHP 8.2 and Drupal 10, which lost security support in December 2026.",
+  "answer": "This week, move every site off PHP 8.2 and Drupal 10, which lost security support in December, and patch Drupal core for the exploited flaws CISA added since November. This month, turn on automatic updates for core, plugins and themes, require MFA for every admin, and write down who patches and who restores the site when it is hacked.",
   "audience": "Marketing, IT and security teams that run company websites and online shops, alone or with an agency or hoster",
-  "version": "1.1",
-  "lastReviewed": "2026-11-05",
+  "version": "1.2",
+  "lastReviewed": "2027-01-01",
   "reviewEveryDays": 30,
   "blocks": [
     {
@@ -35,8 +35,8 @@
           "text": "In agency and hosting contracts, name who updates the CMS, plugins and PHP, who restores, and how fast. German law makes businesses secure web systems against unauthorized access, within reason and considering the state of the art[^tdddg]."
         },
         {
-          "title": "Leave end-of-life versions before December.",
-          "text": "PHP 8.2 loses security support on 31 December 2026[^phpver] and Drupal 10 on 9 December[^drupalsched]. Ask your hoster which PHP each site runs."
+          "title": "Move off end-of-life versions now.",
+          "text": "PHP 8.2 lost security support on 31 December 2026[^phpver] and Drupal 10 on 11 December[^drupalsched]. Ask your hoster which PHP each site runs, and move to 8.4 or newer."
         }
       ]
     },
@@ -122,8 +122,8 @@
       "title": "End-of-support dates that set your schedule",
       "navTitle": "End of support",
       "items": [
-        "**PHP.** 8.1 and older get no releases; for October's flaws, the PHP project offered only source backports[^phpsa]. 8.2 ends on 31 Dec 2026, 8.3 on 31 Dec 2027[^phpver].",
-        "**Drupal.** Drupal 7 ended on 5 Jan 2025. Drupal 10 ends on 9 Dec 2026, the week 12.0 ships[^drupalsched].",
+        "**PHP.** 8.1 and older get no releases; for October's flaws, the PHP project offered only source backports[^phpsa]. 8.2 ended on 31 Dec 2026, 8.3 ends on 31 Dec 2027[^phpver].",
+        "**Drupal.** Drupal 7 ended on 5 Jan 2025. Drupal 10 ended on 11 Dec 2026, after 12.0 shipped[^drupalsched].",
         "**TYPO3.** Only v14 and v13 get free fixes[^typo3versions]. v12 lost them on 30 Apr 2026; paid ELTS runs to 30 Apr 2029, or 2030 via a TYPO3 partner[^typo3v12].",
         "**Joomla.** 5.x gets security fixes until 12 Oct 2027, 6.x until 16 Oct 2029[^joomla].",
         "**WordPress.** Only the newest version is actively supported[^wp714].",
@@ -139,7 +139,7 @@
         "**PHP needed an emergency patch.** On 21 Oct 2026, PHP fixed two critical unauthenticated code execution flaws[^phpsa]. CISA listed both as exploited on 26 Oct[^kev]. Check each site's PHP against its Linux distribution's patched package[^bsiphp].",
         "**WordPress core entered CISA's KEV catalog.** Four core flaws were added from July to November 2026[^kev].",
         "**Hosting panels were exploited.** CISA lists a cPanel login bypass used in ransomware attacks, and a LiteSpeed cPanel plugin flaw that gave any cPanel user root[^kev].",
-        "**Other platforms too.** CISA added a Drupal core flaw in May, flaws in five Joomla extensions in June and July, and three Adobe Commerce flaws since September[^kev]."
+        "**Other platforms too.** CISA added four Drupal core flaws, in May and from 24 November to 17 December, including one that allows remote code execution, and a TYPO3 CMS flaw on 30 November. It also listed flaws in two Joomla extensions in June and July, and three Adobe Commerce flaws since September[^kev]."
       ]
     },
     {
@@ -200,6 +200,11 @@
     }
   ],
   "changes": [
+    {
+      "date": "2027-01-01",
+      "version": "1.2",
+      "text": "PHP 8.2 and Drupal 10 have now lost security support (Drupal 10 on 11 December, not 9). Added CISA's November and December Drupal core and TYPO3 KEV entries, corrected the Joomla extension count to two, and moved the first action from planning to leaving these versions."
+    },
     {
       "date": "2026-11-05",
       "version": "1.1",
@@ -310,10 +315,10 @@
     },
     {
       "id": "wp714",
-      "title": "WordPress 7.1.4 (Security Release)",
+      "title": "WordPress 7.1.5 (Security Release)",
       "publisher": "WordPress.org",
-      "date": "28 Oct 2026",
-      "url": "https://wordpress.org/news/2026/10/wordpress-7-1-4"
+      "date": "18 Nov 2026",
+      "url": "https://wordpress.org/news/2026/11/wordpress-7-1-5/"
     },
     {
       "id": "wpplugins",
@@ -396,7 +401,7 @@
       "id": "kev",
       "title": "Known Exploited Vulnerabilities Catalog",
       "publisher": "CISA",
-      "date": "version 2026.11.04",
+      "date": "version 2026.12.31",
       "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
     }
   ]

@@ -8,8 +8,8 @@
   "short": "Have alerts handled 24/7 by someone allowed to isolate devices and disable accounts, and plant a test attack every quarter.",
   "answer": "This quarter, make sure someone can contain a high-severity alert within an hour, day or night, usually by buying managed detection and response (MDR) with written authority to isolate devices and disable accounts. Judge any provider by planted tests and the alerts it closed, not by its monthly report.",
   "audience": "IT and security leads in small and mid-size organizations, many in Germany and the EU, deciding whether to build a SOC, buy managed detection and response or combine both, and larger organizations reviewing a provider",
-  "version": "1.0",
-  "lastReviewed": "2026-11-05",
+  "version": "1.1",
+  "lastReviewed": "2027-01-01",
   "reviewEveryDays": 30,
   "blocks": [
     {
@@ -24,7 +24,7 @@
         },
         {
           "title": "Authorize containment in writing.",
-          "text": "Mandiant advises remediating at initial access, before hands-on attackers arrive[^mtrends]. Pre-authorize isolating devices, disabling accounts and revoking sessions, and list what needs a call."
+          "text": "Mandiant advises treating routine malware alerts as high priority and remediating before hands-on-keyboard activity begins[^mtrends]. Pre-authorize isolating devices, disabling accounts and revoking sessions, and list what needs a call."
         },
         {
           "title": "Find out what it can't see.",
@@ -76,7 +76,7 @@
       "intro": "Add these to the five clauses in the supplier risk sheet.",
       "items": [
         "**Times from alert to containment.** In the NCSC's guide to choosing an IT provider, response time ends when work starts, and under an hour is standard for urgent issues[^ncscmsp]. For High severity, ask for work within 15 minutes and containment or a call within 60, from alert creation.",
-        "**A fallback when nobody answers.** Sophos, for one, offers to act on its own once it has phoned all your contacts without reply[^sophosmdr]. Agree the actions, exclusions and wait.",
+        "**A fallback when nobody answers.** Sophos, for one, can act on its own once it has phoned all your contacts without reply, if you opt in[^sophosmdr]. Agree the actions, exclusions and wait.",
         "**Data location.** Defender Experts keeps case notes in the EU only for tenants in the EU Data Boundary[^dexpre]. Require notice before locations change.",
         "**Your own logs.** Keep 12 months yourself, as in the logging sheet. Firewall log defaults of 7 days left gaps in Sophos's cases[^sophosaar].",
         "**Exit.** Export case history and rules written for you first: Defender Experts deletes its data within 30 days of termination[^dexpre].",
@@ -190,6 +190,11 @@
     }
   ],
   "changes": [
+    {
+      "date": "2027-01-01",
+      "version": "1.1",
+      "text": "Corrected two claims to match their sources: Mandiant advises treating routine malware alerts as high priority and remediating before hands-on-keyboard activity, and Sophos acts without your reply only if you opt in."
+    },
     {
       "date": "2026-11-05",
       "version": "1.0",

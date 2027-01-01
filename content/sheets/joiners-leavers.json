@@ -8,8 +8,8 @@
   "short": "Drive accounts from HR dates, cut every access on the last day, and review guests and dormant accounts every quarter.",
   "answer": "Feed hire, move and leave dates from HR into Entra ID, or into Google Workspace through your identity provider, this quarter, and on each last day disable the account and revoke its sessions. Then chase what the directory doesn't reach: apps outside SSO, shared passwords and keys, and guests, contractors and service accounts without an owner and an end date.",
   "audience": "IT, HR-IT and security teams, mostly on Microsoft Entra ID and Microsoft 365, some on Google Workspace",
-  "version": "1.0",
-  "lastReviewed": "2026-11-04",
+  "version": "1.1",
+  "lastReviewed": "2027-01-01",
   "reviewEveryDays": 30,
   "blocks": [
     {
@@ -110,9 +110,9 @@
       "navTitle": "What changed",
       "span": "full",
       "items": [
-        "**Unlicensed OneDrives are on a deletion clock.** Since 1 July 2026, an unpaid unlicensed OneDrive drops out of eDiscovery after 275 days and faces deletion after 365, even under a hold[^onedrive]. Move leavers' files first.",
+        "**Unlicensed OneDrives are on a deletion clock.** Since 1 July 2026, an unpaid unlicensed OneDrive drops out of eDiscovery after 275 days and faces deletion after 365, even under a hold. For accounts already unlicensed on that date, deletion risk starts no earlier than 1 July 2027[^onedrive]. Move leavers' files first.",
         "**Entra ID finds orphan accounts in apps.** Account discovery, generally available since May 2026 with ID Governance, lists them for provisioned apps[^entranew].",
-        "**Guest governance needs Azure billing.** Since early 2026, ID Governance features for guests, such as lifecycle workflows and inactive-guest reviews, need a linked Azure subscription[^entranew].",
+        "**Guest lifecycle policies are generally available.** Since November 2026, tenant-wide policies can disable or delete guests without a sponsor's attestation or recent activity, defaulting to 90 days each[^guestlcp]. They need ID Governance and an Azure subscription for guest billing[^entranew][^guestlcp].",
         "**Agents get a new sponsor when people leave.** Since May 2026, lifecycle workflows can hand a leaver's agent sponsorships to their manager, with Agent 365[^entranew][^lcwtemplates]."
       ]
     },
@@ -175,6 +175,11 @@
   ],
   "changes": [
     {
+      "date": "2027-01-01",
+      "version": "1.1",
+      "text": "Added Microsoft's generally available guest lifecycle policies (November 2026), which replace the earlier guest-billing note, and the July 2027 earliest deletion date for unlicensed OneDrives already unpaid on 1 July 2026. Other sources rechecked and unchanged."
+    },
+    {
       "date": "2026-11-04",
       "version": "1.0",
       "text": "Published after a copy edit and a source-by-source fact check, which narrowed 11 statements to what the sources say."
@@ -190,7 +195,7 @@
       "id": "govlic",
       "title": "Microsoft Entra ID Governance licensing fundamentals",
       "publisher": "Microsoft Learn",
-      "date": "29 Jul 2026",
+      "date": "8 Dec 2026",
       "url": "https://learn.microsoft.com/en-us/entra/id-governance/licensing-fundamentals"
     },
     {
@@ -211,7 +216,7 @@
       "id": "cae",
       "title": "Continuous access evaluation in Microsoft Entra",
       "publisher": "Microsoft Learn",
-      "date": "8 Apr 2026",
+      "date": "22 Sep 2026",
       "url": "https://learn.microsoft.com/en-us/entra/identity/conditional-access/concept-continuous-access-evaluation"
     },
     {
@@ -281,21 +286,21 @@
       "id": "onedrive",
       "title": "Manage unlicensed OneDrive user accounts",
       "publisher": "Microsoft Learn",
-      "date": "26 Aug 2026",
+      "date": "2 Sep 2026",
       "url": "https://learn.microsoft.com/en-us/sharepoint/unlicensed-onedrive-accounts"
     },
     {
       "id": "lcwtemplates",
       "title": "Lifecycle Workflows templates and categories",
       "publisher": "Microsoft Learn",
-      "date": "25 Apr 2026",
+      "date": "17 Nov 2026",
       "url": "https://learn.microsoft.com/en-us/entra/id-governance/lifecycle-workflow-templates"
     },
     {
       "id": "lcwtasks",
       "title": "Lifecycle Workflows tasks and definitions",
       "publisher": "Microsoft Learn",
-      "date": "25 Apr 2026",
+      "date": "17 Nov 2026",
       "url": "https://learn.microsoft.com/en-us/entra/id-governance/lifecycle-workflow-tasks"
     },
     {
@@ -316,7 +321,7 @@
       "id": "entranew",
       "title": "Microsoft Entra releases and announcements",
       "publisher": "Microsoft Learn",
-      "date": "26 Jun 2026",
+      "date": "3 Dec 2026",
       "url": "https://learn.microsoft.com/en-us/entra/fundamentals/whats-new"
     },
     {
@@ -353,6 +358,13 @@
       "publisher": "EUR-Lex",
       "date": "17 Oct 2024",
       "url": "https://eur-lex.europa.eu/eli/reg_impl/2024/2690/oj"
+    },
+    {
+      "id": "guestlcp",
+      "title": "Guest lifecycle policies in Lifecycle Workflows",
+      "publisher": "Microsoft Learn",
+      "date": "17 Nov 2026",
+      "url": "https://learn.microsoft.com/en-us/entra/id-governance/guest-lifecycle-policies"
     }
   ]
 }

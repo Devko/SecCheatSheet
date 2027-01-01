@@ -8,8 +8,8 @@
   "short": "Answer every questionnaire from one dated evidence pack within five working days, and mark planned controls as planned.",
   "answer": "This quarter, build one dated evidence pack and one answer library in a standard format such as the CSA CAIQ, and let nothing go out without security's approval. Answer only what is true today, mark planned controls with a date, and accept the clauses NIS2, DORA and the GDPR require while you negotiate how they work.",
   "audience": "Sales, security, legal and IT leads at companies that sell to other businesses, especially to EU customers under NIS2 or DORA",
-  "version": "1.0",
-  "lastReviewed": "2026-11-05",
+  "version": "1.1",
+  "lastReviewed": "2027-01-01",
   "reviewEveryDays": 30,
   "blocks": [
     {
@@ -113,7 +113,7 @@
       "title": "What changed in 2026",
       "navTitle": "What changed",
       "items": [
-        "**Germany's NIS2 law took effect on 6 December 2025.** About 29,500 companies and federal bodies have new duties[^bsifaq]. The BSI says they must bind suppliers to security requirements and may have to drop those who can't meet them[^bsilk].",
+        "**Germany's NIS2 law took effect on 6 December 2025.** About 29,500 companies and federal bodies have new duties[^bsifaq]. The BSI says they should bind suppliers to security requirements and may be unable to keep those who can't meet them[^bsilk].",
         "**C5:2026 applies from 1 June 2027.** Until then, reports dated or ending from 28 February 2027 must describe planned changes[^c5faq].",
         "**CRA duties reach suppliers.** Since 11 September 2026, manufacturers must report actively exploited vulnerabilities; from 11 December 2027 they must exercise due diligence on third-party components[^cra]."
       ]
@@ -208,6 +208,11 @@
     }
   ],
   "changes": [
+    {
+      "date": "2027-01-01",
+      "version": "1.1",
+      "text": "Corrected the BSI supplier wording: the BSI says entities should bind suppliers to security requirements and may be unable to keep those who can't meet them. Other sources re-checked; no new developments."
+    },
     {
       "date": "2026-11-05",
       "version": "1.0",

@@ -8,8 +8,8 @@
   "short": "Confine `unsafe` to a few reviewed modules, turn on overflow checks in release builds and keep attacker input away from panics.",
   "answer": "Before your next release, forbid `unsafe` where you don't need it, run the rest under Miri, turn on release overflow checks and keep untrusted input away from panics. Judge everything else by whether it guards what the compiler can't check: `unsafe` code, FFI, sizes and paths from input, and code that runs at build time.",
   "audience": "Developers and tech leads writing production Rust, and the security people who review it",
-  "version": "1.0",
-  "lastReviewed": "2026-11-03",
+  "version": "1.1",
+  "lastReviewed": "2027-01-01",
   "reviewEveryDays": 30,
   "blocks": [
     {
@@ -17,7 +17,7 @@
       "id": "first",
       "title": "If you only do five things",
       "navTitle": "Five things",
-      "intro": "Seven of the 2025 CWE Top 25 are buffer overflows, out-of-bounds access, use after free or NULL dereference[^cwe25]. Android estimates 0.2 memory-safety vulnerabilities per million lines of its Rust, based on one near-miss in about 5 million lines, against about 1,000 in its C and C++[^android]. Panics, overflow, deadlocks and logic errors remain[^refnot].",
+      "intro": "Five of the 2026 CWE Top 25 are buffer overflows, out-of-bounds access or use after free[^cwe25]. Android estimates 0.2 memory-safety vulnerabilities per million lines of its Rust, based on one near-miss in about 5 million lines, against about 1,000 in its C and C++[^android]. Panics, overflow, deadlocks and logic errors remain[^refnot].",
       "items": [
         {
           "title": "Forbid unsafe code wherever you can.",
@@ -105,7 +105,7 @@
       "navTitle": "What changed",
       "items": [
         "**Build-time malware hit a popular crate.** On 20 August, malicious `arrayref` 0.3.10, `internment` 0.8.7 and `append-only-vec` 0.1.9 were online for up to 107 minutes. Check `~/.cargo/registry/cache`[^arrayref].",
-        "**Cargo gets cooldowns.** Rust 1.100, due 12 November, will add `registry.global-min-publish-age`, which skips newer versions not yet in `Cargo.lock`[^cargocl]. Set it in `.cargo/config.toml` to the supply-chain sheet's `\"3 days\"`.",
+        "**Cargo has cooldowns.** Rust 1.100 (12 November) stabilized `registry.global-min-publish-age`, which skips newer versions not yet in `Cargo.lock`[^cargocl]. Set it in `.cargo/config.toml` to the supply-chain sheet's `\"3 days\"`. `cargo install` ignores it, so pin a version[^rust100].",
         "**Miri copied every environment variable into `target/`** until the 22 September nightly, exposing CI secrets to pull requests that read the cache[^mirileak]. Clear it and rotate them."
       ]
     },
@@ -165,6 +165,11 @@
   ],
   "changes": [
     {
+      "date": "2027-01-01",
+      "version": "1.1",
+      "text": "Updated the CWE Top 25 count to the 2026 list (5 memory-safety weaknesses). Cargo dependency cooldowns (`registry.global-min-publish-age`) are now stable in Rust 1.100, so the item no longer says 'due'."
+    },
+    {
       "date": "2026-11-03",
       "version": "1.0",
       "text": "Published after a copy edit and a source-by-source fact check, which corrected 2 fixes and narrowed 9 statements to what the sources say."
@@ -178,10 +183,10 @@
   "sources": [
     {
       "id": "cwe25",
-      "title": "2025 CWE Top 25 Most Dangerous Software Weaknesses",
+      "title": "2026 CWE Top 25 Most Dangerous Software Weaknesses",
       "publisher": "MITRE",
-      "date": "updated 15 Dec 2025",
-      "url": "https://cwe.mitre.org/top25/archive/2025/2025_cwe_top25.html"
+      "date": "updated 15 Dec 2026",
+      "url": "https://cwe.mitre.org/top25/archive/2026/2026_cwe_top25.html"
     },
     {
       "id": "android",
@@ -378,6 +383,13 @@
       "publisher": "Ferrous Systems",
       "date": "checked 3 Nov 2026",
       "url": "https://ferrocene.dev/"
+    },
+    {
+      "id": "rust100",
+      "title": "Announcing Rust 1.100.0",
+      "publisher": "Rust Blog",
+      "date": "12 Nov 2026",
+      "url": "https://blog.rust-lang.org/2026/11/12/Rust-1.100.0/"
     }
   ]
 }

@@ -8,8 +8,8 @@
   "short": "Within 30 days, name a head of security with a deputy and a direct line to management, outside IT operations.",
   "answer": "Within 30 days, have management appoint a head of security or information security officer (ISB) in writing, with a deputy and a direct line to the managing directors, outside IT operations. Then hire in the order your risks need, describe roles with ECSF profiles, and buy work that can't keep a person busy.",
   "audience": "Managing directors, heads of security and IT leads who also own security, in small and mid-size companies and regulated organizations",
-  "version": "1.0",
-  "lastReviewed": "2026-11-05",
+  "version": "1.1",
+  "lastReviewed": "2027-01-01",
   "reviewEveryDays": 30,
   "blocks": [
     {
@@ -137,7 +137,7 @@
         "**German duties apply.** Since 6 December 2025, BSIG § 38 has management implement and oversee the measures[^bsig]. The BSI's new curriculum recommends confirming the ISB or CISO line within 2 to 6 weeks of the first training[^bsicurr].",
         "**Grundschutz++ names the conflicts.** BSI-Standard 300-1 of 20 October 2026 asks for roles with defined qualifications and no IT lead versus ISB or DPO versus ISB conflicts[^std3001].",
         "**Germany plans to drop its national DPO rule.** On 4 December 2025, federal and state leaders agreed the federal government will propose repealing BDSG § 38(1) by the end of 2026[^fma]. It still applies[^bdsg38].",
-        "**The role catalogs are moving.** NICE v2.2.0 added a supply chain risk role in April 2026[^nice]. ENISA plans to consult on a revised ECSF with proficiency levels at the end of 2026[^ecsf]. Map to the current 12 profiles now."
+        "**The role catalogs are moving.** NICE v2.2.0 added a supply chain risk role in April 2026[^nice]. ENISA plans a public consultation on a revised ECSF with proficiency levels for early 2027[^ecsf]. Map to the current 12 profiles now."
       ]
     },
     {
@@ -197,6 +197,11 @@
     }
   ],
   "changes": [
+    {
+      "date": "2027-01-01",
+      "version": "1.1",
+      "text": "Moved the ECSF revision's public consultation from the end of 2026 to early 2027, as ENISA now states. All other claims rechecked, no other changes."
+    },
     {
       "date": "2026-11-05",
       "version": "1.0",

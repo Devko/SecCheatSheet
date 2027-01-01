@@ -8,8 +8,8 @@
   "short": "Ship every build with the OpenSSF hardening flags and a bounds-checked standard library (0.3% overhead at Google), fuzz parsers under ASan and write new components in a memory-safe language.",
   "answer": "Before your next release, build with the OpenSSF hardening flags and a bounds-checked standard library, and run tests and fuzzers under ASan and UBSan in CI. Write new components in a memory-safe language, and judge each change by whether it checks the size, owner and lifetime of memory that outside data reaches.",
   "audience": "Developers and tech leads maintaining production C and C++, and the security people who review it",
-  "version": "1.0",
-  "lastReviewed": "2026-11-05",
+  "version": "1.1",
+  "lastReviewed": "2027-01-01",
   "reviewEveryDays": 30,
   "blocks": [
     {
@@ -103,7 +103,7 @@
       "items": [
         "**GCC 16 (30 April) zero-initializes locals under `-std=c++26`** and now defaults to `-std=gnu++20`[^gcc16][^gccopt].",
         "**Clang 23 added `-Wlifetime-safety`,** which detects use after free within a function. Add it to CI[^clang23].",
-        "**OpenSSL published 63 CVEs in 2026, against 6 in 2025;** all three High ones are memory-safety bugs[^openssl]. 3.0 and 3.6 are now out of support; 3.5 is supported until April 2030, 4.0 until May 2027[^opensslrel].",
+        "**OpenSSL published 86 CVEs in 2026, against 6 in 2025;** all three High ones are memory-safety bugs[^openssl]. 3.0 is out of support; 3.5 is supported until April 2030, 4.0 until May 2027 and 4.1 until November 2027[^opensslrel].",
         "**CISA added an exploited Brotli overflow on 27 October.** Update every copy, vendored ones too, to 1.0.10, 1.1.1 or 1.2.1[^cvebrotli][^kev]."
       ]
     },
@@ -162,6 +162,11 @@
     }
   ],
   "changes": [
+    {
+      "date": "2027-01-01",
+      "version": "1.1",
+      "text": "Updated OpenSSL's 2026 CVE count to 86 and its supported versions (4.1 added to 3.5 and 4.0; the 3.6 claim dropped because OpenSSL's release policy no longer lists it). C++26 is still not final, so that advice stands."
+    },
     {
       "date": "2026-11-05",
       "version": "1.0",
