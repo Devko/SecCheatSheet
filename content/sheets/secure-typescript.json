@@ -8,8 +8,8 @@
   "short": "Parse every input with a runtime schema, make `any` a lint error and check authorization in each handler, not only in middleware.",
   "answer": "Before your next release, parse every untrusted input with a runtime schema, make typescript-eslint's type-aware `no-unsafe-*` rules errors and check authorization in each handler, not only in middleware. Judge everything else by whether outside data can reach a shell, a query, a file path, a URL, an object merge, `eval` or raw HTML unchecked.",
   "audience": "Developers and tech leads writing production TypeScript for Node.js servers and React front ends, and the security people who review it",
-  "version": "1.1",
-  "lastReviewed": "2026-11-05",
+  "version": "1.2",
+  "lastReviewed": "2027-01-01",
   "reviewEveryDays": 30,
   "blocks": [
     {
@@ -28,15 +28,15 @@
         },
         {
           "title": "Authorize where the data is read.",
-          "text": "CVE-2025-29927 let attackers bypass authorization in Next.js middleware[^nextmw], and five more bypasses followed in 2026[^nextadv]. Check the user's right to each record in every handler and Server Action[^nextsec]."
+          "text": "CVE-2025-29927 let attackers bypass authorization in Next.js middleware[^nextmw], and more bypasses followed in 2026[^nextadv]. CISA listed the first as exploited on 16 December[^kev]. Check the user's right to each record in every handler and Server Action[^nextsec]."
         },
         {
           "title": "Keep input away from shells, SQL, `eval` and raw HTML.",
-          "text": "Cross-site scripting, SQL injection, OS command injection and code injection rank 1st, 2nd, 9th and 10th in the 2025 CWE Top 25[^cwe]. Use parameterized queries and `execFile` with an argument array, never `eval` input, and render user text as JSX children."
+          "text": "Cross-site scripting, SQL injection, OS command injection and code injection rank 1st, 3rd, 2nd and 6th in the 2026 CWE Top 25[^cwe]. Use parameterized queries and `execFile` with an argument array, never `eval` input, and render user text as JSX children."
         },
         {
           "title": "Patch the framework within days.",
-          "text": "CVE-2025-55182 (React2Shell), an unauthenticated remote code execution bug in React Server Components rated CVSS 10, was disclosed on 3 December 2025[^react2shell]. CISA listed it as exploited two days later and now flags known ransomware use[^kev]. Patch within the patching sheet's deadlines and run Node.js 22, 24 or 26[^noderel]."
+          "text": "CVE-2025-55182 (React2Shell), an unauthenticated remote code execution bug in React Server Components rated CVSS 10, was disclosed on 3 December 2025[^react2shell]. CISA listed it as exploited two days later and now flags known ransomware use[^kev]. Patch within the patching sheet's deadlines and run a patched Node.js 22, 24 or 26[^noderel]."
         }
       ]
     },
@@ -56,7 +56,7 @@
         },
         {
           "title": "Who may do this, to which record?",
-          "text": "Missing authorization ranks 4th in the CWE Top 25[^cwe]. Check ownership of the record, not just the login. Server Actions can be called with a direct POST, not just from your UI, so each one checks for itself[^nextsec]."
+          "text": "Missing authentication ranks 4th and missing authorization 10th in the CWE Top 25[^cwe]. Check ownership of the record, not just the login. Server Actions can be called with a direct POST, not just from your UI, so each one checks for itself[^nextsec]."
         },
         {
           "title": "Does it run code it didn't write?",
@@ -78,7 +78,7 @@
         "**`JSON.parse(body) as Order`.** The cast checks nothing, so a missing field or a wrong type flows on[^tseveryday]. Use `Order.parse(JSON.parse(body))` and treat `as` on outside data as a bug.",
         "**`exec(\"convert \" + file)`.** `exec` runs a shell, and Node.js says never to pass it unsanitized input[^nodechild]. Use `execFile(\"convert\", [file])`, or `spawn` without `shell: true`, and reject a `file` that starts with `-`. A React Native CLI command injection is on CISA's exploited list[^kev].",
         "**`merge(target, req.body)` and `obj[a][b] = value`.** `__proto__` or `constructor.prototype` keys in input can add properties to every object in the process. oRPC's deserializer polluted the prototype before Zod validation ran (CVE-2026-28794, critical)[^orpc]. Use a `Map` or `Object.create(null)`[^owasppp], and make merge code skip those keys.",
-        "**`path.join(root, req.query.name)`.** Path traversal ranks 6th in the CWE Top 25[^cwe]. Resolve the path with `path.resolve` or `fs.realpath` and reject it unless it starts with the root folder plus `path.sep`.",
+        "**`path.join(root, req.query.name)`.** Path traversal ranks 7th in the CWE Top 25[^cwe]. Resolve the path with `path.resolve` or `fs.realpath` and reject it unless it starts with the root folder plus `path.sep`.",
         "**`fetch(req.body.webhookUrl)`.** It can reach internal services and the cloud metadata address `169.254.169.254`. Allowlist hosts, validate the IP address you connect to and disable redirects[^owaspssrf] with `redirect: \"error\"`. WHATWG URL rules read `0127.0.0.1` as `87.0.0.1`, some OS resolvers as `127.0.0.1`[^nodeoct].",
         "**`new RegExp(input)` and nested quantifiers like `(a+)*`.** One crafted string can take exponential time and block the event loop. Cap the input length and use the `re2` package for patterns users supply[^nodeloop].",
         "**`eval`, `new Function` and `node:vm`.** `vm` is not a security mechanism[^nodevm]. Remote code execution through n8n's expression evaluation is on CISA's exploited list[^kev]. Run user code only in its own container. `--disallow-code-generation-from-strings` blocks `eval` and `new Function`[^nodecli].",
@@ -115,10 +115,9 @@
       "navTitle": "What changed",
       "items": [
         "**React Server Components had a second critical bug.** An unauthenticated remote code execution flaw, exploitable only in rare cases, was fixed on 14 October in 19.0.9, 19.1.10, 19.2.9 and 19.3.1[^rscoct].",
-        "**Next.js shipped more middleware bypasses and critical fixes.** Five middleware or proxy bypasses came in May and July, and five critical remote code execution fixes from August to October[^nextadv]. Run at least 16.4.1 or 15.5.28[^nextsvg].",
-        "**TypeScript turned `strict` on by default.** TypeScript 6.0 did so in March[^ts6]. TypeScript 7.0, the native compiler, has no API until 7.1, so typescript-eslint needs TypeScript 6 alongside[^ts7].",
-        "**Node.js 20 reached end of life on 30 April.** Node.js 26 has been Active LTS since 28 October, and 22 ends on 30 April 2027[^noderel].",
-        "**Trusted Types work in every major browser.** They became Baseline in February[^mdntt], and React passes `TrustedHTML` to the DOM unchanged[^reactdom]."
+        "**Next.js shipped more middleware bypasses and critical fixes.** Five middleware or proxy bypasses came in May and July, and five critical RCE fixes from August to October[^nextadv]. Run at least 16.5.2 or 15.5.31, which fix a 15 December bypass[^nextdec] and the October bug[^nextsvg].",
+        "**TypeScript turned `strict` on by default.** TypeScript 6.0 did so in March[^ts6]. TypeScript 7.1 has an API, but typescript-eslint still needs 6[^tsedeps].",
+        "**Node.js 20 is end of life** (30 April) and 22 ends on 30 April 2027[^noderel]. 26.x before 26.15.1 has a critical `JSON.parse` bug (CVE-2026-143945); 22 and 24 don't[^nodejson]."
       ],
       "span": "full"
     },
@@ -157,6 +156,11 @@
     }
   ],
   "changes": [
+    {
+      "date": "2027-01-01",
+      "version": "1.2",
+      "text": "CWE ranks now from the 2026 Top 25. Added Next.js 16.5.2 and 15.5.31, CISA's 16 December listing of CVE-2025-29927 and the Node.js 26.15.1 JSON.parse fix. Dropped the Trusted Types item."
+    },
     {
       "date": "2026-11-05",
       "version": "1.1",
@@ -201,13 +205,6 @@
       "publisher": "Microsoft",
       "date": "23 Mar 2026",
       "url": "https://devblogs.microsoft.com/typescript/announcing-typescript-6-0/"
-    },
-    {
-      "id": "ts7",
-      "title": "Announcing TypeScript 7.0",
-      "publisher": "Microsoft",
-      "date": "8 Jul 2026",
-      "url": "https://devblogs.microsoft.com/typescript/announcing-typescript-7-0/"
     },
     {
       "id": "tsconfig",
@@ -260,10 +257,10 @@
     },
     {
       "id": "cwe",
-      "title": "2025 CWE Top 25",
+      "title": "2026 CWE Top 25",
       "publisher": "MITRE CWE",
-      "date": "Dec 2025",
-      "url": "https://cwe.mitre.org/top25/archive/2025/2025_cwe_top25.html"
+      "date": "Dec 2026",
+      "url": "https://cwe.mitre.org/top25/archive/2026/2026_cwe_top25.html"
     },
     {
       "id": "react2shell",
@@ -283,14 +280,14 @@
       "id": "kev",
       "title": "Known Exploited Vulnerabilities Catalog",
       "publisher": "CISA",
-      "date": "checked 3 Nov 2026",
+      "date": "checked 1 Jan 2027",
       "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
     },
     {
       "id": "noderel",
       "title": "Node.js release schedule",
       "publisher": "Node.js",
-      "date": "checked 3 Nov 2026",
+      "date": "checked 1 Jan 2027",
       "url": "https://github.com/nodejs/Release"
     },
     {
@@ -390,6 +387,27 @@
       "publisher": "GitHub Docs",
       "date": "checked 5 Nov 2026",
       "url": "https://docs.github.com/en/code-security/concepts/code-scanning/codeql/codeql-cli"
+    },
+    {
+      "id": "nodejson",
+      "title": "Node.js 26.15.1 JSON.parse fix",
+      "publisher": "Node.js",
+      "date": "17 Dec 2026",
+      "url": "https://nodejs.org/en/blog/vulnerability/december-2026-json-parse-vulnerability"
+    },
+    {
+      "id": "nextdec",
+      "title": "Next.js advisory CVE-2026-154809",
+      "publisher": "Vercel",
+      "date": "15 Dec 2026",
+      "url": "https://github.com/vercel/next.js/security/advisories/GHSA-v3w4-h9c5-whmh"
+    },
+    {
+      "id": "tsedeps",
+      "title": "Dependency versions",
+      "publisher": "typescript-eslint",
+      "date": "checked 1 Jan 2027",
+      "url": "https://typescript-eslint.io/users/dependency-versions"
     }
   ]
 }
