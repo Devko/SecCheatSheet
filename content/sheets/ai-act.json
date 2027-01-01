@@ -8,8 +8,8 @@
   "short": "List every AI system with your role and its risk class; Annex III high-risk duties start 2 December 2027.",
   "answer": "This quarter, list every AI system you use, build or sell with your role and its risk class, and check that none is banned and that chatbots and AI content are disclosed as required since 2 August 2026. Then prepare the duties for any Annex III use, such as hiring or credit scoring, before they apply on 2 December 2027.",
   "audience": "Compliance, legal, security and IT leads in EU organizations that use or build AI, including providers of AI systems and models",
-  "version": "1.1",
-  "lastReviewed": "2026-11-04",
+  "version": "1.2",
+  "lastReviewed": "2027-01-01",
   "reviewEveryDays": 30,
   "blocks": [
     {
@@ -24,7 +24,7 @@
         },
         {
           "title": "Rule out the banned practices.",
-          "text": "Eight have applied since February 2025, including emotion recognition at work: tracking call center staff's emotions is banned, tracking customers' is high-risk[^aiact][^prohib]. AI that makes intimate deepfakes without consent is banned from 2 December 2026[^omnibus]."
+          "text": "Eight have applied since February 2025, including emotion recognition at work: tracking call center staff's emotions is banned, tracking customers' is high-risk[^aiact][^prohib]. AI that makes intimate deepfakes without consent has been banned since 2 December 2026[^omnibus]."
         },
         {
           "title": "Disclose AI where the law requires it.",
@@ -82,7 +82,7 @@
         {
           "title": "Providers of AI systems",
           "items": [
-            "**Chatbots and generative AI.** Say it is AI unless that is obvious. Mark generated content machine-readably; systems on the market before 2 August 2026 have until 2 December 2026[^aiact][^omnibus].",
+            "**Chatbots and generative AI.** Say it is AI unless that is obvious. Mark generated content machine-readably; systems on the market before 2 August 2026 had until 2 December 2026 (now passed)[^aiact][^omnibus].",
             "**High-risk, from 2 December 2027.** Risk management, data governance, documentation, logging, human oversight, accuracy and cybersecurity, a quality management system, conformity assessment, CE marking and registration[^aiact]; from 2 August 2028 in products under EU safety law[^omnibus].",
             "**Systems already on the market.** Covered only after a significant design change, or by 2 August 2030 if public authorities use them[^omnibus].",
             "**Incidents.** Report serious ones within 15 days, 10 days after a death and 2 days for a widespread infringement or critical infrastructure disruption[^aiact]."
@@ -191,6 +191,11 @@
     }
   ],
   "changes": [
+    {
+      "date": "2027-01-01",
+      "version": "1.2",
+      "text": "Reviewed. The 2 December 2026 dates have passed: the intimate-deepfake ban now applies, and the marking grace period for systems already on the market has ended. No new high-risk deadline found; Annex III stays at 2 December 2027."
+    },
     {
       "date": "2026-11-04",
       "version": "1.1",
