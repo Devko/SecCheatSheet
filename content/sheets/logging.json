@@ -8,8 +8,8 @@
   "short": "Send identity, cloud and server logs to a store your admins can't erase, keep 12 months and prove monthly that your alerts fire.",
   "answer": "This month, send Entra, Microsoft 365, cloud and server logs to a store that your everyday admin accounts can't change or delete, and keep 12 months of them, the first 6 searchable, matching the new baseline for US federal agencies[^m2614]. Then alert on the few events that are rarely harmless, give each alert a named owner and deputy, and prove every month that the alerts still reach them.",
   "audience": "IT and security teams in small and mid-size organizations without a 24/7 SOC, many on Microsoft 365 and Entra ID with some on-premises servers and cloud workloads",
-  "version": "1.0",
-  "lastReviewed": "2026-11-04",
+  "version": "1.1",
+  "lastReviewed": "2027-01-01",
   "reviewEveryDays": 30,
   "blocks": [
     {
@@ -117,7 +117,8 @@
         "**The US federal baseline was cut.** In May 2026, OMB's M-26-14 replaced M-21-31, whose retention of vast log volumes without clear utility proved neither feasible nor cost-effective for most agencies[^m2614].",
         "**CISA published a logging reference architecture.** Its August 2026 guide calls for health monitoring, synthetic tests and threat emulation[^lra].",
         "**CISA retired Logging Made Easy.** Support ended on 22 May 2026 and the repository is read-only[^lme]. If you run it, plan a replacement.",
-        "**Sysmon is built into Windows.** Windows 11 and Windows Server 2025 include it as an optional feature. Uninstall standalone Sysmon first, and parse the XML, as event text is now localized[^sysmon]."
+        "**Sysmon is built into Windows.** Windows 11 and Windows Server 2025 include it as an optional feature. Uninstall standalone Sysmon first, and parse the XML, as event text is now localized[^sysmon].",
+        "**Sentinel leaves the Azure portal.** After 31 March 2027, Microsoft Sentinel is supported only in the Defender portal[^sentbill]. Plan the move now if you still work in Azure."
       ]
     },
     {
@@ -178,6 +179,11 @@
     }
   ],
   "changes": [
+    {
+      "date": "2027-01-01",
+      "version": "1.1",
+      "text": "Added that Microsoft Sentinel is supported only in the Defender portal after 31 March 2027. Retention figures, M-26-14, the CISA reference architecture, LME retirement and Sysmon notes rechecked and unchanged."
+    },
     {
       "date": "2026-11-04",
       "version": "1.0",
@@ -243,7 +249,7 @@
       "id": "entraret",
       "title": "Microsoft Entra data retention",
       "publisher": "Microsoft Learn",
-      "date": "6 Jan 2026",
+      "date": "25 Mar 2026",
       "url": "https://learn.microsoft.com/en-us/entra/identity/monitoring-health/reference-reports-data-retention"
     },
     {
@@ -306,7 +312,7 @@
       "id": "sysmon",
       "title": "Sysmon overview",
       "publisher": "Microsoft Learn",
-      "date": "24 Feb 2026",
+      "date": "17 Nov 2026",
       "url": "https://learn.microsoft.com/en-us/windows/security/operating-system-security/sysmon/overview"
     },
     {
@@ -327,7 +333,7 @@
       "id": "sentbill",
       "title": "Plan costs and understand pricing and billing (Microsoft Sentinel)",
       "publisher": "Microsoft Learn",
-      "date": "1 Apr 2026",
+      "date": "5 Dec 2026",
       "url": "https://learn.microsoft.com/en-us/azure/sentinel/billing"
     },
     {
