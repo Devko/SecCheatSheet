@@ -8,8 +8,8 @@
   "short": "Make Specific people the default link, limit Anyone links to view-only and 30 days or turn them off, and check what's already shared every quarter.",
   "answer": "This month, make Specific people the default sharing link, turn Anyone links off or limit them to view-only links that expire within 30 days, and allow external sharing only on the sites, teams and shared drives set up for it. Then run the oversharing reports every quarter and fix the broadest exposure first: Anyone links, sites open to everyone in the organization, and guests nobody owns.",
   "audience": "IT, security and data protection leads in EU organizations on Microsoft 365 or Google Workspace who work with customers, partners and freelancers",
-  "version": "1.0",
-  "lastReviewed": "2026-11-05",
+  "version": "1.1",
+  "lastReviewed": "2027-01-01",
   "reviewEveryDays": 30,
   "blocks": [
     {
@@ -155,6 +155,11 @@
     }
   ],
   "changes": [
+    {
+      "date": "2027-01-01",
+      "version": "1.1",
+      "text": "Reviewed; no changes needed."
+    },
     {
       "date": "2026-11-05",
       "version": "1.0",
