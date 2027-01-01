@@ -8,8 +8,8 @@
   "short": "Check the caller's right to each object in code on every request, and replay every call with a second tenant's token before each release.",
   "answer": "Check in code, on every request, that the caller may act on the exact object and fields it names, and add tests this month that replay each endpoint with a second tenant's token. Use the gateway for token checks, rate limits, schema checks and the version inventory, and switch off any API that isn't in that inventory.",
   "audience": "Developers, architects and platform teams that build web, mobile or partner APIs (REST, GraphQL, gRPC, webhooks), and the security staff who review them",
-  "version": "1.0",
-  "lastReviewed": "2026-11-04",
+  "version": "1.1",
+  "lastReviewed": "2027-01-01",
   "reviewEveryDays": 30,
   "blocks": [
     {
@@ -145,7 +145,7 @@
       "id": "skip",
       "title": "What you can skip",
       "items": [
-        "**Waiting for OAuth 2.1.** It is still a draft, at version 17 in October 2026[^oauth21]. RFC 9700 already sets the rules[^rfc9700].",
+        "**Waiting for OAuth 2.1.** It is still a draft, at version 18 in December 2026[^oauth21]. RFC 9700 already sets the rules[^rfc9700].",
         "**Random IDs instead of checks.** CISA says UUIDs and GUIDs should not be used for security capabilities[^aa23208a]. Use them, and check access anyway.",
         "**An API security platform before an inventory and tests.** No traffic product knows that order 1042 belongs to tenant B.",
         "**Signing every message.** ASVS asks for per-message signatures only at its highest level, for highly sensitive requests[^asvs]."
@@ -186,6 +186,11 @@
     }
   ],
   "changes": [
+    {
+      "date": "2027-01-01",
+      "version": "1.1",
+      "text": "Reviewed. OAuth 2.1 is still a draft, now at version 18 (11 December 2026). Re-checked the CISA KEV entries cited (Versa, GitLab, SimpleHelp, Langflow, JFrog, LiteLLM); all match. No other changes needed."
+    },
     {
       "date": "2026-11-04",
       "version": "1.0",
@@ -251,7 +256,7 @@
       "id": "oauth21",
       "title": "The OAuth 2.1 Authorization Framework, draft 17",
       "publisher": "IETF",
-      "date": "31 Oct 2026",
+      "date": "11 Dec 2026",
       "url": "https://datatracker.ietf.org/doc/draft-ietf-oauth-v2-1/"
     },
     {
