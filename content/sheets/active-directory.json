@@ -8,8 +8,8 @@
   "short": "Run a free AD assessment this month, close every path an ordinary user has to Domain Admin, and rotate krbtgt every six months.",
   "answer": "This month, run PingCastle or Defender for Identity on every domain and close what lets any user reach Domain Admin: weak certificate templates, unconstrained delegation, loose permissions and a machine account quota above 0. Then retire NTLM, RC4 and stale accounts behind audit logs, and reassess quarterly.",
   "audience": "IT and security teams running Active Directory, with or without Entra Connect or Cloud Sync",
-  "version": "1.0",
-  "lastReviewed": "2026-11-05",
+  "version": "1.1",
+  "lastReviewed": "2027-01-01",
   "reviewEveryDays": 30,
   "blocks": [
     {
@@ -137,7 +137,7 @@
         "**DCs assume AES for accounts without set encryption types** since April 2026, with no rollback since July. A DC with its own `DefaultDomainSupportedEncTypes` keeps it and logs event 205 if it allows RC4[^rc4kb].",
         "**Connect Sync tenants are moving to Cloud Sync.** Microsoft notifies each tenant of its window from July 2026, simple setups first[^entranew].",
         "**Synced users can become cloud users.** Since January 2026 you can move a user's source of authority to Entra ID[^entranew].",
-        "**Defender for Identity's v3 sensor reached CA and Entra Connect servers** in September 2026, as a preview. October brought ESC1, ESC8 and ESC11 alerts[^mdinew]."
+        "**Defender for Identity's v3 sensor now covers CA and Entra Connect servers.** It was a preview in September 2026 and is generally available since October, with ESC1, ESC8 and ESC11 alerts[^mdinew]."
       ]
     },
     {
@@ -196,6 +196,11 @@
     }
   ],
   "changes": [
+    {
+      "date": "2027-01-01",
+      "version": "1.1",
+      "text": "Reviewed. Updated the Defender for Identity entry: the v3 sensor for CA and Entra Connect servers is generally available since October 2026, not a preview. Other claims re-checked and unchanged."
+    },
     {
       "date": "2026-11-05",
       "version": "1.0",
@@ -296,7 +301,7 @@
       "id": "mdinew",
       "title": "What's new in Microsoft Defender for Identity",
       "publisher": "Microsoft Learn",
-      "date": "28 Oct 2026",
+      "date": "updated 27 Dec 2026",
       "url": "https://learn.microsoft.com/en-us/defender-for-identity/whats-new"
     },
     {
