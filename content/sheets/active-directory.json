@@ -8,7 +8,7 @@
   "short": "Run a free AD assessment this month, close every path an ordinary user has to Domain Admin, and rotate krbtgt every six months.",
   "answer": "This month, run PingCastle or Defender for Identity on every domain and close what lets any user reach Domain Admin: weak certificate templates, unconstrained delegation, loose permissions and a machine account quota above 0. Then retire NTLM, RC4 and stale accounts behind audit logs, and reassess quarterly.",
   "audience": "IT and security teams running Active Directory, with or without Entra Connect or Cloud Sync",
-  "version": "1.1",
+  "version": "1.2",
   "lastReviewed": "2027-01-01",
   "reviewEveryDays": 30,
   "blocks": [
@@ -75,7 +75,7 @@
       "navTitle": "AD CS",
       "items": [
         "**Templates (ESC1 to ESC4, named by SpecterOps[^certified]).** Turn off **Supply in the request** or require approval, remove write rights for broad groups and unpublish unused templates[^mdicert].",
-        "**CA settings (ESC6, ESC11, ESC15, ESC16).** Clear `EDITF_ATTRIBUTESUBJECTALTNAME2`, set `IF_ENFORCEENCRYPTICERTREQUEST`, patch CVE-2024-49019[^mdicert] and keep the SID extension out of `DisableExtensionList`[^certipy].",
+        "**CA settings (ESC6, ESC11, ESC15, ESC16).** Clear `EDITF_ATTRIBUTESUBJECTALTNAME2`, set `IF_ENFORCEENCRYPTICERTREQUEST`, patch CVE-2024-49019[^mdicert] and CVE-2026-54121, which can let any user pose as a domain controller[^certighost], and keep the SID extension out of `DisableExtensionList`[^certipy].",
         "**Web enrollment (ESC8).** Require EPA and HTTPS[^kb5005413], or remove it if unused[^certipy].",
         "**Log it.** Turn on CA auditing, off by default, and alert on events 4886, 4887, 4899 and 4900[^asdad]."
       ]
@@ -99,7 +99,7 @@
       "items": [
         "**Log NTLM for the whole domain.** Check that **Log Enhanced Domain-wide NTLM Logs** is on for DCs. Events 4030 to 4033 show NTLM and NTLMv1 use; Server 2019 and 2022 got them in October 2026[^ntlmaudit].",
         "**Restrict it in stages.** After the audit, deny NTLM on CA, Entra Connect and Cloud Sync servers first, as Microsoft advises[^kb5005413][^connectprereq][^cloudsync]. Then deny it domain-wide with **Restrict NTLM** and server exceptions.",
-        "**Get ready for NTLM off by default** in the next major Windows Server release[^ntlmoff].",
+        "**Fix unsigned NTLM clients before May 2027.** Servers will then require NTLM signing by default. Check events 4022 and 4023[^ntlmsign]. The next major Windows Server release turns NTLM off by default[^ntlmoff].",
         "**Require LDAP signing and channel binding** once their audit events stop, as BSI expects[^bsiapp22]. Defender for Identity lists clear-text binds[^mdiacct]."
       ]
     },
@@ -198,8 +198,13 @@
   "changes": [
     {
       "date": "2027-01-01",
+      "version": "1.2",
+      "text": "Added the NTLM signing deadline: Windows servers require it by default from May 2027. Added the July 2026 AD CS fix for CVE-2026-54121, now confirmed from Microsoft's advisory."
+    },
+    {
+      "date": "2027-01-01",
       "version": "1.1",
-      "text": "Reviewed. Updated the Defender for Identity entry: the v3 sensor for CA and Entra Connect servers is generally available since October 2026, not a preview. Other claims re-checked and unchanged."
+      "text": "Reviewed. Updated the Defender for Identity entry: the v3 sensor for CA and Entra Connect servers is generally available since October 2026, not a preview. Other source links were opened; not every claim was re-read."
     },
     {
       "date": "2026-11-05",
@@ -213,6 +218,20 @@
     }
   ],
   "sources": [
+    {
+      "id": "ntlmsign",
+      "title": "KB5135557: NTLM signing security improvements",
+      "publisher": "Microsoft Support",
+      "date": "updated 24 Nov 2026",
+      "url": "https://support.microsoft.com/help/5135557"
+    },
+    {
+      "id": "certighost",
+      "title": "CVE-2026-54121: AD CS elevation of privilege",
+      "publisher": "Microsoft Security Response Center",
+      "date": "14 Jul 2026",
+      "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-54121"
+    },
     {
       "id": "asdad",
       "title": "Detecting and mitigating Active Directory compromises",
