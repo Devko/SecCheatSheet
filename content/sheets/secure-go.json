@@ -5,11 +5,11 @@
   "order": 39,
   "capability": "coding/go",
   "title": "Go: which habits still turn into vulnerabilities?",
-  "short": "Rebuild every binary with Go 1.27.3 or 1.26.10 now and on each point release, gate CI on govulncheck and gosec, and put a timeout and a size limit on every request.",
-  "answer": "Before your next release, rebuild every Go binary with Go 1.27.3 or 1.26.10, as Go 1.25 is unsupported[^policy][^release], and make `govulncheck` and `gosec` required CI checks. Judge everything else by whether outside data can reach SQL, a shell, a template, a path or a URL unchecked, or hold memory, a connection or a goroutine without a limit.",
+  "short": "Rebuild every binary with Go 1.27.5 or 1.26.12 now and on each point release, gate CI on govulncheck and gosec, and put a timeout and a size limit on every request.",
+  "answer": "Before your next release, rebuild every Go binary with Go 1.27.5 or 1.26.12, as Go 1.25 is unsupported[^policy][^release], and make `govulncheck` and `gosec` required CI checks. Judge everything else by whether outside data can reach SQL, a shell, a template, a path or a URL unchecked, or hold memory, a connection or a goroutine without a limit.",
   "audience": "Developers and tech leads writing production Go services and tools, and the security people who review them",
-  "version": "1.1",
-  "lastReviewed": "2026-11-05",
+  "version": "1.2",
+  "lastReviewed": "2027-01-01",
   "reviewEveryDays": 30,
   "blocks": [
     {
@@ -20,7 +20,7 @@
       "items": [
         {
           "title": "Run a supported Go and rebuild on every point release.",
-          "text": "Only the two newest major releases get security fixes[^policy]: today 1.27.3 and 1.26.10[^release]. Rebuild to apply them; `go version -m` shows which Go built a binary[^emudhra]."
+          "text": "Only the two newest major releases get security fixes[^policy]: today 1.27.5 and 1.26.12[^release]. Rebuild to apply them; `go version -m` shows which Go built a binary[^emudhra]."
         },
         {
           "title": "Make govulncheck and gosec required checks.",
@@ -107,6 +107,7 @@
         "**Go 1.27 shipped on 19 August,** ending support for Go 1.25[^release][^policy]. Old `go` lines no longer turn TLS 1.0 or 3DES back on by default[^go126][^go127].",
         "**Go made its first URGENT release.** Go 1.27.3 and 1.26.10, out on 19 October, distrust eMudhra intermediates whose keys were trivially weak[^emudhra].",
         "**Malicious proxies could bypass the checksum database** until fixes in May, August and October. Upgrade the installed Go, as pinning `GOTOOLCHAIN` isn't enough[^cmdgovulns]. The supply-chain sheet covers the rest.",
+        "**November and December point releases fixed `net/http`, `mime/multipart` and, on 1.27, `encoding/json`.** Go 1.27.4 and 1.26.11 (10 November) also fixed cgo, the `go` command, the compiler and the linker[^release].",
         "**A compiler bug dropped bounds checks.** Go 1.26.2 and 1.25.9 fixed loop arithmetic that could let code without `unsafe` corrupt memory (CVE-2026-27143)[^cve27143]."
       ]
     },
@@ -140,7 +141,7 @@
         {
           "title": "New project",
           "items": [
-            "For services, run `go get go@1.27.3` after `go mod init`, which writes an older `go` line[^go126], and use `encoding/json/v2` and `os.Root` from the start.",
+            "For services, run `go get go@1.27.5` after `go mod init`, which writes an older `go` line[^go126], and use `encoding/json/v2` and `os.Root` from the start.",
             "Give each `http.Server` timeouts, and put `http.NewCrossOriginProtection().Handler` in front of the mux against CSRF[^nethttp].",
             "Make `govulncheck`, `gosec` and `go test -race` required checks."
           ]
@@ -165,6 +166,11 @@
     }
   ],
   "changes": [
+    {
+      "date": "2027-01-01",
+      "version": "1.2",
+      "text": "Raised the minimum rebuild versions to Go 1.27.5 and 1.26.12 (8 December) and noted the November and December security fixes in net/http, mime/multipart and encoding/json."
+    },
     {
       "date": "2026-11-05",
       "version": "1.1",
