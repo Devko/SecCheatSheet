@@ -5,11 +5,11 @@
   "order": 38,
   "capability": "coding/java",
   "title": "Java: which APIs and framework defaults turn into vulnerabilities?",
-  "short": "Never let outside data name the class it becomes, keep input out of queries and expressions, and move off Spring Boot 3.5, whose free fixes ended in June 2026.",
-  "answer": "Before your next release, move to JDK 25 or 21 and Spring Boot 4.1[^sbsupport], stop deserializing outside data into classes it names, and require Find Security Bugs or CodeQL in CI. Judge everything else by whether outside data can pick a class, become SQL, an expression or a command, reach an XML parser, a path or a URL, or slip past an authorization rule.",
+  "short": "Never let outside data name the class it becomes, keep input out of queries and expressions, and move off Spring Boot 3.5 and 4.0, whose free fixes ended in June and December 2026.",
+  "answer": "Before your next release, move to JDK 25 or 21 and Spring Boot 4.1 or 4.2[^sbsupport], stop deserializing outside data into classes it names, and require Find Security Bugs or CodeQL in CI. Judge everything else by whether outside data can pick a class, become SQL, an expression or a command, reach an XML parser, a path or a URL, or slip past an authorization rule.",
   "audience": "Developers and tech leads writing production Java, including Spring Boot services, and the security people who review it",
-  "version": "1.1",
-  "lastReviewed": "2026-11-05",
+  "version": "1.2",
+  "lastReviewed": "2027-01-01",
   "reviewEveryDays": 30,
   "blocks": [
     {
@@ -20,7 +20,7 @@
       "items": [
         {
           "title": "Stay on supported lines and take every update.",
-          "text": "OpenJDK ships fixes each January, April, July and October, plus three extra releases in 2026[^ojvuln]. Spring Boot 3.5 lost free fixes in June 2026, 4.0 loses them in December and 4.1 in July 2027[^sbsupport]. Patch within the patching sheet's deadlines."
+          "text": "OpenJDK ships fixes each January, April, July and October, plus four extra releases in 2026[^ojvuln]. Spring Boot 3.5 lost free fixes in June 2026, 4.0 in December 2026 and 4.1 loses them in July 2027[^sbsupport]. Patch within the patching sheet's deadlines."
         },
         {
           "title": "Never let outside data name the class.",
@@ -114,11 +114,12 @@
       "title": "What changed in 2026",
       "navTitle": "What changed",
       "items": [
-        "**Oracle JDK 21 updates are no longer no-fee.** Releases since 20 October use the OTN license; Oracle JDK 25 updates stay no-fee through September 2028[^oracle]. Temurin supports 21 until at least December 2029[^temurin].",
+        "**Oracle JDK 21 updates are no longer no-fee.** Releases since 20 October use the OTN license; Oracle JDK 25 updates stay no-fee through September 2028[^oracle]. Temurin supports 21 until at least September 2031[^temurin].",
+        "**OpenJDK's 17 November release fixed 10 JDK CVEs,** the worst a 8.1 in the HotSpot compiler, in 25.0.5, 21.0.13, 17.0.21 and 11.0.33[^ojvuln].",
         "**Compromised eMudhra CA keys need another JDK update.** Install a runtime that fixes JDK-8395690 (CVE-2026-114820) in every image, even if you updated in October; on Debian and Ubuntu, also rebuild the Java keystore[^ojemudhra].",
         "**Spring Boot 4.0.0 to 4.0.5 could open every endpoint** in some apps on Boot's default web security (CVE-2026-40976, critical). 4.0.6 fixes it[^sp40976].",
         "**Free Spring fixes now skip Spring Security 6.5.** August's critical fix for its embedded LDAP server (CVE-2026-59270) shipped free only for 7.0 and 7.1[^sp59270].",
-        "**Spring Boot 4.1 added SSRF protection.** An `InetAddressFilter` bean limits the addresses its HTTP clients may call, except through a proxy[^sbclient]."
+        "**Spring Boot 4.1 added SSRF protection.** An `InetAddressFilter` bean limits the addresses its HTTP clients may call, except through a proxy[^sbclient]. Spring Boot 4.2 shipped on 19 November[^sb42]."
       ],
       "span": "full"
     },
@@ -132,7 +133,7 @@
         {
           "title": "New project",
           "items": [
-            "Start on JDK 25 and Spring Boot 4.1, with `.anyRequest().denyAll()` as the last rule.",
+            "Start on JDK 25 and Spring Boot 4.2, with `.anyRequest().denyAll()` as the last rule.",
             "Set `jdk.serialFilter=!*` and `jdk.xml.dtd.support=deny` if nothing needs serialization or DTDs.",
             "Bind every request to a record and keep entities out of controllers."
           ]
@@ -140,7 +141,7 @@
         {
           "title": "Existing codebase",
           "items": [
-            "Move Oracle JDK 21 to JDK 25 or an OpenJDK build, and leave JDK 11 and 17 before October 2027[^temurin].",
+            "Move Oracle JDK 21 to JDK 25 or an OpenJDK build, and plan to leave JDK 17, which Temurin supports until at least January 2029[^temurin].",
             "Search for `ObjectInputStream`, `activateDefaultTyping`, `parseExpression` and `exposure.include`.",
             "Remove Log4j 1, at end of life since 2015[^log4j]."
           ]
@@ -157,6 +158,11 @@
     }
   ],
   "changes": [
+    {
+      "date": "2027-01-01",
+      "version": "1.2",
+      "text": "Corrected Temurin support dates (JDK 21 to September 2031, JDK 17 to January 2029), replaced the JDK 11 and 17 deadline, updated Spring Boot 4.0 support end and added Spring Boot 4.2 and OpenJDK's 17 November security release."
+    },
     {
       "date": "2026-11-05",
       "version": "1.1",
@@ -397,6 +403,13 @@
       "publisher": "GitHub Docs",
       "date": "checked 5 Nov 2026",
       "url": "https://docs.github.com/en/code-security/concepts/code-scanning/codeql/codeql-cli"
+    },
+    {
+      "id": "sb42",
+      "title": "Spring Boot 4.2.0 available now",
+      "publisher": "Spring",
+      "date": "19 Nov 2026",
+      "url": "https://spring.io/blog/2026/11/19/spring-boot-4-2-0-available-now/"
     }
   ]
 }
