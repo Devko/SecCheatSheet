@@ -8,8 +8,8 @@
   "short": "Keep one backup copy attackers can't delete and time a full restore at least once a year.",
   "answer": "Keep at least one backup copy that your everyday admin accounts can't delete, and restore your most critical systems from it in a timed test this quarter. Judge every other ransomware measure by whether it keeps attackers away from your backups, identity systems and hypervisors or shortens that measured restore time.",
   "audience": "IT and security teams in small and mid-size organizations, including those on Microsoft 365",
-  "version": "1.1",
-  "lastReviewed": "2026-11-05",
+  "version": "1.2",
+  "lastReviewed": "2027-01-01",
   "reviewEveryDays": 30,
   "blocks": [
     {
@@ -131,7 +131,7 @@
         "**Don't count on payment.** It doesn't guarantee access to your data, and a promise to delete stolen data can't be trusted[^ncscpay]. In Verizon's 2026 DBIR, 69% of ransomware victims didn't pay and the median payment fell to $139,875[^dbir].",
         "**Screen for sanctions first.** Breaching UK financial sanctions is a serious criminal offense, and OFSI says ransomware payments are unlikely to get a license[^ofsi]. EU cyber sanctions forbid making funds available to listed persons, who include people behind Conti and TrickBot[^eu796].",
         "**Don't expect a lower ICO penalty.** The ICO doesn't count a ransom payment as risk mitigation or as a reason to reduce a penalty[^ncscpay].",
-        "**Watch for a UK ban.** The UK is developing a ban on payments by public sector bodies and regulated critical national infrastructure[^ukresp].",
+        "**Watch for a UK ban.** On 3 December 2026 the UK announced a ban on ransom payments by public bodies and critical national infrastructure providers, plus mandatory reporting for medium and large businesses, through the National Security Bill[^ukban].",
         "**Record each decision.** Keep a careful record of the response and each decision, and report the attack to your insurer or broker[^ncscpay]."
       ]
     },
@@ -191,6 +191,11 @@
     }
   ],
   "changes": [
+    {
+      "date": "2027-01-01",
+      "version": "1.2",
+      "text": "Replaced the \"UK is developing a ban\" line: on 3 December 2026 the UK government announced a ransom payment ban for public bodies and critical national infrastructure providers and mandatory reporting for medium and large businesses, through the National Security Bill."
+    },
     {
       "date": "2026-11-05",
       "version": "1.1",
@@ -321,11 +326,11 @@
       "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02019R0796-20260713"
     },
     {
-      "id": "ukresp",
-      "title": "Ransomware legislative proposals: government response",
-      "publisher": "Home Office (UK)",
-      "date": "22 Jul 2025",
-      "url": "https://assets.publishing.service.gov.uk/media/6899a4ddad0cbc0e276431e3/Government_Response_Ransomware_proposals_to_increase_incident_reporting_and_reduce_payments_to_criminals.pdf"
+      "id": "ukban",
+      "title": "Government to make UK hardest place in the world to conduct ransomware cyber attacks by introducing first-of-its-kind ban",
+      "publisher": "Cabinet Office and Home Office (UK)",
+      "date": "3 Dec 2026",
+      "url": "https://www.gov.uk/government/news/government-to-make-uk-hardest-place-in-the-world-to-conduct-ransomware-cyber-attacks-by-introducing-first-of-its-kind-ban"
     },
     {
       "id": "m365backup",
