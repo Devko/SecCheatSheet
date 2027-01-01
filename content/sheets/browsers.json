@@ -8,8 +8,8 @@
   "short": "Manage Edge and Chrome centrally, force every update to apply within 72 hours and allow sign-in only with work accounts.",
   "answer": "This month, put Edge and Chrome under central management, force every update to apply within 72 hours and allow browser sign-in only with work accounts. Judge every other browser setting by whether it keeps stolen sessions, unmanaged devices or unapproved AI tools away from company data.",
   "audience": "IT and security teams managing Windows and Mac computers, especially on Microsoft 365 or Google Workspace",
-  "version": "1.0",
-  "lastReviewed": "2026-11-05",
+  "version": "1.1",
+  "lastReviewed": "2027-01-01",
   "reviewEveryDays": 30,
   "blocks": [
     {
@@ -99,7 +99,7 @@
       "navTitle": "AI in the browser",
       "items": [
         "**Assume they are in use.** Microsoft saw AI browsers in daily use at over 40% of organizations in its data[^mddr]. For agent risks, see the agentic AI and AI input security sheets.",
-        "**Copilot in Edge.** EdgeEntraCopilotPageContext decides whether Copilot reads pages and history in work profiles; unset, it's off in the EU but users can turn it on[^edgecopilot]. Its browsing agent is a preview closed to EEA tenants[^bwc].",
+        "**Copilot in Edge.** EdgeEntraCopilotPageContext decides whether Copilot reads pages and history in work profiles; unset, it's off in the EU but users can turn it on[^edgecopilot]. Copilot's browser actions also need `CopilotCoworkToolActionsEnabled`; unset, users can turn them on[^bwc].",
         "**Gemini in Chrome.** Not offered in the EU yet. GeminiSettings turns it off. If you allow it, set GeminiActOnWebSettings to 1: Google calls auto browse off by default for managed users[^gic], but the policy list says unset allows it[^chromepol].",
         "**Other AI browsers.** Block them with application control until you've checked which of your policies they honor."
       ]
@@ -112,7 +112,7 @@
       "items": [
         "**Major releases every two weeks.** Edge 152 on 27 August and Chrome 153 on 8 September moved Stable to a two-week cycle; Extended Stable keeps eight weeks[^edgerelease][^chrome2w].",
         "**Session binding shipped.** DBSC became publicly available in Chrome 146 on Windows in April[^gdbsc]. Entra token protection gained a browser preview for Azure admin portals[^tpweb].",
-        "**Browser agents arrived.** Google says Chrome's auto browse is off by default for managed users[^gic]; Edge's browsing with Copilot needs an admin's allow list[^bwc]."
+        "**Browser agents arrived.** Google says Chrome's auto browse is off by default for managed users[^gic]; Edge's Copilot browser actions need a tenant setting and, from Edge 158, can be limited to listed sites[^bwc]."
       ]
     },
     {
@@ -172,6 +172,11 @@
     }
   ],
   "changes": [
+    {
+      "date": "2027-01-01",
+      "version": "1.1",
+      "text": "Replaced the Edge browsing-with-Copilot claim: Microsoft moved that page to Copilot Cowork, made AllowBrowsingWithCopilot obsolete and now uses CopilotCoworkToolActionsEnabled and a tenant setting. Other sources rechecked; no other changes needed."
+    },
     {
       "date": "2026-11-05",
       "version": "1.0",
@@ -354,10 +359,10 @@
     },
     {
       "id": "bwc",
-      "title": "Browsing with Copilot",
+      "title": "Manage local browser use for Copilot Cowork",
       "publisher": "Microsoft Learn",
-      "date": "1 Jun 2026",
-      "url": "https://learn.microsoft.com/en-us/deployedge/microsoft-edge-management-browsing-with-copilot"
+      "date": "18 Dec 2026",
+      "url": "https://learn.microsoft.com/en-us/copilot/cowork/cowork-manage-local-browser"
     },
     {
       "id": "gic",
