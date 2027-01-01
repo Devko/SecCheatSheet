@@ -8,8 +8,8 @@
   "short": "Scope tests around identity, internet-facing systems and critical apps, and fix and retest critical and high findings within 30 days, or 14 if internet-facing.",
   "answer": "Before the next test, write down the question it must answer and scope it around identity, internet-facing systems and critical apps, not an IP list. Judge each test by how many findings were fixed and retested on time.",
   "audience": "IT, security and engineering leads in EU organizations, many in Germany, who commission penetration tests or red team exercises, or must under DORA or PCI DSS",
-  "version": "1.0",
-  "lastReviewed": "2026-11-05",
+  "version": "1.1",
+  "lastReviewed": "2027-01-01",
   "reviewEveryDays": 30,
   "blocks": [
     {
@@ -241,6 +241,11 @@
   ],
   "changes": [
     {
+      "date": "2027-01-01",
+      "version": "1.1",
+      "text": "Reviewed; no changes needed. Cloud testing rules, the BSI list of 22 providers, CHECK, M-Trends 2026 figures, and the NCSC and CREST AI items rechecked. No new PCI DSS or DORA TLPT changes."
+    },
+    {
       "date": "2026-11-05",
       "version": "1.0",
       "text": "Published after a copy edit and a source-by-source fact check, which aligned fix deadlines with the patching sheet and narrowed 12 statements to what the sources say."
@@ -312,14 +317,14 @@
       "id": "bsilist",
       "title": "Liste IS-Penetrationstests",
       "publisher": "BSI",
-      "date": "checked 5 Nov 2026",
+      "date": "checked 1 Jan 2027",
       "url": "https://www.bsi.bund.de/DE/Themen/Unternehmen-und-Organisationen/Standards-und-Zertifizierung/Zertifizierung-und-Anerkennung/Listen/Liste-IT-Sicherheitsdienstleister-Pentester/liste-it-sicherheitsdienstleister-pentester_node.html"
     },
     {
       "id": "check",
       "title": "Information for CHECK buyers",
       "publisher": "NCSC (UK)",
-      "date": "checked 5 Nov 2026",
+      "date": "checked 1 Jan 2027",
       "url": "https://www.ncsc.gov.uk/schemes/check/information-for-buyers"
     },
     {
@@ -333,14 +338,14 @@
       "id": "aws",
       "title": "Penetration Testing",
       "publisher": "AWS",
-      "date": "checked 5 Nov 2026",
+      "date": "checked 1 Jan 2027",
       "url": "https://aws.amazon.com/security/penetration-testing/"
     },
     {
       "id": "gcp",
       "title": "Cloud Security FAQ",
       "publisher": "Google Cloud",
-      "date": "checked 5 Nov 2026",
+      "date": "checked 1 Jan 2027",
       "url": "https://support.google.com/cloud/answer/6262505?hl=en"
     },
     {
