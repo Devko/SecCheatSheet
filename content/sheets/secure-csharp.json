@@ -8,7 +8,7 @@
   "short": "Run only .NET 10 or 11: .NET 8 and 9 lost support on 10 November 2026. Never let data pick the type it deserializes into, and require authentication by default.",
   "answer": "Move every app off .NET 8 and 9 to .NET 10.0.16 or later now, as both lost support on 10 November 2026[^support][^net10016], and before your next release remove `BinaryFormatter` and set a fallback authorization policy. Judge everything else by whether outside data can pick a type, reach SQL, a command line, a path, a URL or raw HTML, or skip an authorization check.",
   "audience": "Developers and tech leads writing production C# on .NET and ASP.NET Core, including legacy .NET Framework code, and the security people who review it",
-  "version": "1.2",
+  "version": "1.3",
   "lastReviewed": "2027-01-01",
   "reviewEveryDays": 30,
   "blocks": [
@@ -103,8 +103,9 @@
       "navTitle": "What changed",
       "items": [
         "**.NET 8 and 9 reached end of support on 10 November**[^support], and .NET Framework 4.6.2 ends on 12 January 2027[^fwlife].",
-        "**.NET 10 patches keep coming.** October's releases fixed 46 CVEs, including critical Kestrel request smuggling (CVE-2026-88092)[^net1013][^kestrel], and December's 10.0.16 fixed 23 more, 4 of them remote code execution[^net10016]. Two October fixes were complete only in 10.0.14[^oob].",
-        "**Data Protection let attackers forge auth cookies** in the NuGet package 10.0.0 to 10.0.6, mainly outside the shared framework on Linux and macOS (CVE-2026-40372). If you ran it exposed, rotate the key ring and tokens issued meanwhile[^dataprot]."
+        "**.NET 10 fixed critical flaws:** Kestrel request smuggling in October (CVE-2026-88092)[^net1013][^kestrel] and four remote code execution flaws in December[^net10016].",
+        "**ASP.NET on .NET Framework is exploited.** CVE-2026-142748 runs code without a login; install December's updates[^netfx].",
+        "**Data Protection let attackers forge auth cookies** in NuGet package 10.0.0 to 10.0.6, mainly on Linux and macOS (CVE-2026-40372). If you ran it exposed, rotate the key ring and tokens[^dataprot]."
       ]
     },
     {
@@ -164,6 +165,11 @@
   "changes": [
     {
       "date": "2027-01-01",
+      "version": "1.3",
+      "text": "Added CVE-2026-142748, an exploited remote code execution flaw in ASP.NET on .NET Framework, fixed in December 2026."
+    },
+    {
+      "date": "2027-01-01",
       "version": "1.2",
       "text": "Updated for the 10 November end of support for .NET 8 and 9 and December's .NET 10.0.16 release, which fixed 23 CVEs including four remote code execution flaws."
     },
@@ -184,6 +190,13 @@
     }
   ],
   "sources": [
+    {
+      "id": "netfx",
+      "title": "CVE-2026-142748: .NET Framework remote code execution",
+      "publisher": "Microsoft Security Response Center",
+      "date": "8 Dec 2026, updated 23 Dec 2026",
+      "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-142748"
+    },
     {
       "id": "support",
       "title": ".NET and .NET Core Support Policy",
