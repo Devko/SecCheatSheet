@@ -8,8 +8,8 @@
   "short": "Take management interfaces off the internet, keep 12 months of device logs elsewhere and replace devices before support ends.",
   "answer": "This month, take every edge device's management interface off the internet and send its logs to a system the device can't erase, and replace anything past end of support within 12 months. When a flaw in one is exploited, assume the device is compromised: collect evidence, reset or rebuild it and rotate every credential it held, because a patch doesn't remove an attacker who is already in.",
   "audience": "IT and network teams running firewalls, VPN gateways, routers, load balancers, file-transfer appliances and other internet-facing devices, in organizations of any size",
-  "version": "1.1",
-  "lastReviewed": "2026-11-05",
+  "version": "1.2",
+  "lastReviewed": "2027-01-01",
   "reviewEveryDays": 30,
   "blocks": [
     {
@@ -65,7 +65,7 @@
         },
         {
           "title": "Rotate every secret the device held.",
-          "text": "Reset the domain, admin and local account passwords, reissue stored certificates and replace API keys and license server credentials[^cisaivanti]. End live sessions too, as Citrix's `kill` commands did after CVE-2025-5777[^citrix]."
+          "text": "Reset the domain, admin and local account passwords, reissue stored certificates and replace API keys and license server credentials[^cisaivanti]. End live sessions too, as Citrix's `kill` commands do after an upgrade[^citrix]."
         },
         {
           "title": "Hunt behind the device.",
@@ -115,7 +115,7 @@
       "id": "skip",
       "title": "What you can skip",
       "items": [
-        "**Country blocking as your main defense.** Attackers route through covert networks of compromised routers that can be rapidly reshaped[^ncsccovert]. Treat geo-blocks and static blocklists as noise filters, not protection.",
+        "**Static blocklists as your main defense.** Covert networks of compromised devices can be rapidly reshaped, which defeats static IP blocklists[^ncsccovert]. Treat geo-blocks as noise filters too.",
         "**A clean perimeter pen test as proof of safety.** Google counted 14 zero-days in edge devices in 2025 and thinks that undercounts[^gtig]. No test finds next month's flaw.",
         "**Ripping out the VPN in a hurry.** The NCSC advises keeping it until other controls give the same protection[^ncscvpn]. A ZTNA connector or cloud gateway is an edge device too, so inventory, harden and log it the same way."
       ]
@@ -166,6 +166,11 @@
     }
   ],
   "changes": [
+    {
+      "date": "2027-01-01",
+      "version": "1.2",
+      "text": "Aligned two statements with their sources: Citrix's kill commands follow the upgrade for CVE-2025-5349 and CVE-2025-5777 together, and the NCSC says covert networks make static IP blocklists ineffective but does not address country blocking. Ivanti, CISA, Fortinet, M-Trends, DBIR and Google sources re-checked; no new exploited-device guidance since November."
+    },
     {
       "date": "2026-11-05",
       "version": "1.1",
