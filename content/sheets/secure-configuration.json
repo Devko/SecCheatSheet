@@ -8,7 +8,7 @@
   "short": "Pick one baseline per server platform, audit each risky change for two to four weeks, enforce in rings and check drift weekly.",
   "answer": "This quarter, pick one published baseline per server platform, remove default and shared credentials and switch off the legacy protocols that relay attacks need, auditing each change before you enforce it. Then apply the baseline from code to every new and existing server and compare live settings with it every week, so drift becomes a finding with an owner.",
   "audience": "IT and platform teams running Windows and Linux servers, hypervisors, databases and other server software, on premises or on IaaS",
-  "version": "1.2",
+  "version": "1.3",
   "lastReviewed": "2027-01-01",
   "reviewEveryDays": 30,
   "blocks": [
@@ -101,8 +101,7 @@
       "span": "full",
       "items": [
         "**The Windows Server 2025 baseline turned on NTLM auditing** in version 2602, published in February 2026. It says to audit SMB clients on member servers before requiring signing or EPA[^wsbase2602].",
-        "**The 2011 Secure Boot certificates expired.** Servers without the 2023 certificates still boot but get no new boot-level protections[^secureboot].",
-        "**Broadcom's 9.1 hardening guide came out in June 2026,** for VCF and vSphere Foundation 9.1, with PowerCLI audit and remediation scripts[^vcfscg].",
+        "**vCenter is under attack.** CISA listed two unauthenticated login bypasses in November and December and a command injection on 30 December[^kev]. Update vCenter to 9.1.2.0100, 9.0.2.0400 or 8.0 U3n[^vmsa0012].",
         "**NTLM is going away in stages.** October 2026 updates added enhanced NTLM auditing to Server 2019 and 2022[^ntlmaudit] and block NTLMv1-derived single sign-on by default on Server 2025[^ntlmv1]. Microsoft plans to disable network NTLM by default in the next major Windows Server release[^ntlmoff]."
       ]
     },
@@ -165,6 +164,11 @@
   "changes": [
     {
       "date": "2027-01-01",
+      "version": "1.3",
+      "text": "Added three exploited vCenter flaws (CVE-2026-123890, CVE-2026-123903, CVE-2026-149566) with the versions that fix them. Dropped two weaker items, on the Secure Boot certificates and the hardening guide's release."
+    },
+    {
+      "date": "2027-01-01",
       "version": "1.2",
       "text": "Reviewed; no changes needed."
     },
@@ -185,6 +189,20 @@
     }
   ],
   "sources": [
+    {
+      "id": "kev",
+      "title": "Known Exploited Vulnerabilities Catalog",
+      "publisher": "CISA",
+      "date": "version 2026.12.31",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+    },
+    {
+      "id": "vmsa0012",
+      "title": "VMSA-2026-0012: VMware ESX, vCenter, Workstation, Fusion and Remote Console",
+      "publisher": "Broadcom",
+      "date": "17 Dec 2026",
+      "url": "https://support.broadcom.com/web/ecx/support-content-notification/-/external/content/SecurityAdvisories/0/39937"
+    },
     {
       "id": "sct",
       "title": "Microsoft Security Compliance Toolkit",
@@ -310,13 +328,6 @@
       "publisher": "Microsoft Learn",
       "date": "26 May 2026",
       "url": "https://learn.microsoft.com/en-us/defender-vulnerability-management/tvm-security-baselines"
-    },
-    {
-      "id": "secureboot",
-      "title": "KB5062710: Secure Boot certificate expiration and CA updates",
-      "publisher": "Microsoft Support",
-      "date": "updated 18 May 2026",
-      "url": "https://support.microsoft.com/en-us/servicing/os/secure-boot/2025/06/windows-secure-boot-certificate-expiration-and-ca-updates"
     },
     {
       "id": "rhel",
