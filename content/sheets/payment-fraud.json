@@ -8,8 +8,8 @@
   "short": "Confirm every bank detail change on a number you already have, wait two business days before paying it, and require two signatures at the bank.",
   "answer": "This quarter, write down how bank details may change (a call back to a number you already have, a second approver and a waiting period before the first payment) and have your bank require two signatures for payments. Then run Verification of Payee on your payment files too, and treat any request to skip the process as fraud, however senior the voice or face.",
   "audience": "Finance, accounts payable, payroll and treasury teams, with the IT and security staff who support them",
-  "version": "1.0",
-  "lastReviewed": "2026-11-05",
+  "version": "1.1",
+  "lastReviewed": "2027-01-01",
   "reviewEveryDays": 30,
   "blocks": [
     {
@@ -186,6 +186,11 @@
   ],
   "changes": [
     {
+      "date": "2027-01-01",
+      "version": "1.1",
+      "text": "Reviewed; no changes needed. FBI IC3, EBA-ECB, EPC, BaFin and Bundesbank figures and rules rechecked. The EU Payment Services Regulation (name check on all credit transfers, impersonation refunds) is agreed but not yet in force, so it stays out."
+    },
+    {
       "date": "2026-11-05",
       "version": "1.0",
       "text": "Published after a copy edit and a source-by-source fact check, which tied Verification of Payee claims to the regulation's articles, corrected the trend in FBI loss figures and replaced dated deepfake detection data with the GDV's current advice."
@@ -222,14 +227,14 @@
       "id": "bafinfaq",
       "title": "FAQ Echtzeitüberweisungen",
       "publisher": "BaFin",
-      "date": "checked 5 Nov 2026",
+      "date": "checked 1 Jan 2027",
       "url": "https://www.bafin.de/SharedDocs/Fragen-antworten/DE/faq-voechtzeitueberweisungen/faq-voechtzeitueberweisungen_node.html"
     },
     {
       "id": "bbkfaq",
       "title": "FAQ Empfängerüberprüfung",
       "publisher": "Bundesbank",
-      "date": "checked 5 Nov 2026",
+      "date": "checked 1 Jan 2027",
       "url": "https://www.bundesbank.de/de/aufgaben/unbarer-zahlungsverkehr/veroeffentlichungen/fragen-und-antworten-zu-echtzeitueberweisungen-und-empfaengerueberpruefung"
     },
     {
